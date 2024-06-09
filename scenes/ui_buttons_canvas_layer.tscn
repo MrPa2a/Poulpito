@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://b6i4iovj1ysgk"]
+
+[ext_resource type="Script" path="res://scripts/ui_buttons_canvas_layer.gd" id="1_257my"]
+[ext_resource type="Texture2D" uid="uid://ba557e6fsj74w" path="res://assets/background/pause_button.png" id="1_feh4q"]
+
+[node name="UiButtonsCanvasLayer" type="CanvasLayer"]
+script = ExtResource("1_257my")
+
+[node name="TouchScreenButton" type="TouchScreenButton" parent="."]
+self_modulate = Color(1, 1, 1, 0.462745)
+z_index = 100
+position = Vector2(606, 40)
+scale = Vector2(0.2, 0.2)
+texture_normal = ExtResource("1_feh4q")
+
+[connection signal="pressed" from="TouchScreenButton" to="." method="_on_touch_screen_button_pressed"]

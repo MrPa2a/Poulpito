@@ -1,0 +1,439 @@
+[gd_scene load_steps=29 format=3 uid="uid://dc6q361jids8s"]
+
+[ext_resource type="Script" path="res://scripts/game_manager.gd" id="1_6wqvh"]
+[ext_resource type="PackedScene" uid="uid://egfwmsktjq5e" path="res://scenes/octopus.tscn" id="1_11wsb"]
+[ext_resource type="PackedScene" uid="uid://dem3cc87oh5b4" path="res://scenes/game_over_screen.tscn" id="1_dqgfq"]
+[ext_resource type="Texture2D" uid="uid://dspdmtifarasl" path="res://assets/background/sea_background.png" id="1_wg5lm"]
+[ext_resource type="PackedScene" uid="uid://b6i4iovj1ysgk" path="res://scenes/ui_buttons_canvas_layer.tscn" id="1_ymq6e"]
+[ext_resource type="Texture2D" uid="uid://m2jtpj6anism" path="res://assets/background/underwater_titles_pixel_art.png" id="2_iv6af"]
+[ext_resource type="PackedScene" uid="uid://cs3wlj72poswh" path="res://scenes/killzone.tscn" id="4_bbrrr"]
+[ext_resource type="PackedScene" uid="uid://coc8noshsk5pb" path="res://scenes/jellyfish.tscn" id="5_5r36n"]
+[ext_resource type="Script" path="res://scripts/jelly_manager.gd" id="5_hq7u6"]
+[ext_resource type="AudioStream" uid="uid://cbo70ncghlqe" path="res://assets/sounds/touch_spikes.mp3" id="6_e1lh1"]
+[ext_resource type="Script" path="res://scripts/coin_manager.gd" id="7_hd5ng"]
+[ext_resource type="PackedScene" uid="uid://brhdddsewha1e" path="res://scenes/coin.tscn" id="7_qq6mu"]
+[ext_resource type="Script" path="res://scripts/shark_manager.gd" id="7_y0vnr"]
+[ext_resource type="PackedScene" uid="uid://b8oby55fbc41d" path="res://scenes/shark_path_follow.tscn" id="8_lqw4g"]
+[ext_resource type="FontFile" uid="uid://o3bpaisa7noi" path="res://assets/font/PixelOperator8.ttf" id="10_1mdul"]
+[ext_resource type="Texture2D" uid="uid://dq777624yx3tv" path="res://assets/background/background_controls.png" id="12_ko7pq"]
+[ext_resource type="Texture2D" uid="uid://ctt67ulxjbb7o" path="res://assets/background/shoot_button.png" id="13_4io4m"]
+[ext_resource type="Texture2D" uid="uid://dnvg1wuw74io1" path="res://assets/background/shield_button.png" id="14_lea86"]
+[ext_resource type="Texture2D" uid="uid://cihw4s4mnjdfx" path="res://assets/background/dash_button.png" id="15_3fvel"]
+[ext_resource type="PackedScene" uid="uid://bal1w3088wl23" path="res://scenes/game_pause_screen.tscn" id="15_cjc0f"]
+[ext_resource type="Texture2D" uid="uid://bbk7n3pbdxo7c" path="res://assets/background/magnet_button.png" id="16_wwu62"]
+[ext_resource type="Texture2D" uid="uid://cfw7kxnn5ifie" path="res://assets/background/background_expand.png" id="17_0asrk"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_31cx2"]
+texture = ExtResource("2_iv6af")
+texture_region_size = Vector2i(32, 32)
+1:0/0 = 0
+1:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+1:0/0/physics_layer_0/angular_velocity = 0.0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 10.715, -11.1118, 12.6992, -2.3811, 12.6992, 2, 11.5, 5.5, 12.75, 8.53228, 13.6913, 12.6992, 13.6913, 16, 13.6913, 16, -9.92126, 16, -16, -16, -16)
+2:0/0 = 0
+2:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+2:0/0/physics_layer_0/angular_velocity = 0.0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 13.6913, -11.1118, 12.6992, -2.3811, 12.8976, 3.1748, 11.9055, 10.715, 10.1197, 16, 10.715, 16, -9.92126, 16, -16, -16, -16)
+3:0/0 = 0
+3:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+3:0/0/physics_layer_0/angular_velocity = 0.0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 10.715, -9.72284, 10.5165, -4.25, 10.25, 1, 8.75, 7.34173, 10.5165, 16, 10.715, 16, -9.92126, 16, -16, -16, -16)
+0:1/0 = 0
+0:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:1/0/physics_layer_0/angular_velocity = 0.0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -10.715, -8.33386, -10.9134, -7.14331, -9.52441, -0.793701, -9.52441, 0.198425, -8.13543, 3.57165, -8.33386, 6.74645, -8.92913, 8.33385, -10.5165, 10.715, -10.5165, 16, -10.3181, 16, 9.92126, 16, 16, -16, 16)
+1:1/0 = 0
+1:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+1:1/0/physics_layer_0/angular_velocity = 0.0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -10.715, -11.1118, -12.6992, -2.3811, -12.6992, 2, -12.5, 5.5, -11.75, 8.53228, -13.6913, 12.6992, -13.6913, 16, -13.6913, 16, 9.92126, 16, 16, -16, 16)
+2:1/0 = 0
+2:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+2:1/0/physics_layer_0/angular_velocity = 0.0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -13.6913, -11.1118, -12.6992, -2.3811, -12.8976, 3.1748, -11.9055, 10.715, -10.1197, 16, -10.715, 16, 9.92126, 16, 16, -16, 16)
+3:1/0 = 0
+3:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+3:1/0/physics_layer_0/angular_velocity = 0.0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -10.715, -9.72284, -10.5165, -3.75, -9, 1.25, -8.5, 7.34173, -10.5165, 16, -10.715, 16, 9.92126, 16, 16, -16, 16)
+0:2/0 = 0
+0:2/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:2/0/physics_layer_0/angular_velocity = 0.0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-10.5, -16, 6.54803, -16, 16, -16, 16, 16, -14, 16)
+2:2/0 = 0
+2:2/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+2:2/0/physics_layer_0/angular_velocity = 0.0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 10.75, -16, 13.5, 16, -16, 16)
+1:3/0 = 0
+1:3/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+1:3/0/physics_layer_0/angular_velocity = 0.0
+1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 16, -4.75, -1, 2.75, -1, 16, 16)
+2:3/0 = 0
+2:3/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+2:3/0/physics_layer_0/angular_velocity = 0.0
+2:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 13.75, -16, 11, 16, -16, 16)
+0:3/0 = 0
+0:3/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:3/0/physics_layer_0/angular_velocity = 0.0
+0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-14, -16, 16, -16, 16, 16, -10.75, 16)
+0:0/0 = 0
+0:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:0/0/physics_layer_0/angular_velocity = 0.0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 10.715, -8.33386, 10.9134, -7.14331, 9.52441, -0.793701, 9.52441, 0.198425, 8.13543, 3.57165, 8.33386, 6.74645, 8.92913, 8.33385, 10.5165, 10.715, 10.5165, 16, 10.3181, 16, -9.92126, 16, -16, -16, -16)
+1:2/0 = 0
+1:2/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+1:2/0/physics_layer_0/angular_velocity = 0.0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, -4, 2.75, 2.25, 3.25, 16, -16)
+
+[sub_resource type="TileSet" id="TileSet_r50ew"]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_31cx2")
+
+[sub_resource type="Curve2D" id="Curve2D_wp6d3"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 108.5, -315, 0, 0, 0, 0, -43.529, -314.391)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_jv22w"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 5.5, -157.5, 0, 0, 0, 0, 166, -157.5)
+}
+point_count = 2
+
+[sub_resource type="GDScript" id="GDScript_f1quk"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_6mnb7"]
+
+[node name="Game" type="Node2D"]
+position = Vector2(128, -193)
+
+[node name="UiButtonsCanvasLayer" parent="." instance=ExtResource("1_ymq6e")]
+
+[node name="Backgrounds" type="Node" parent="."]
+
+[node name="BackgroundBotExpand2" type="Sprite2D" parent="Backgrounds"]
+z_index = -10
+z_as_relative = false
+position = Vector2(128, 122)
+scale = Vector2(0.333059, 0.332)
+texture = ExtResource("17_0asrk")
+
+[node name="BackgroundBotExpand" type="Sprite2D" parent="Backgrounds"]
+z_index = -10
+z_as_relative = false
+position = Vector2(128, 73)
+scale = Vector2(0.333059, 0.332)
+texture = ExtResource("17_0asrk")
+
+[node name="SeaBackground" type="Sprite2D" parent="Backgrounds"]
+z_index = -10
+z_as_relative = false
+position = Vector2(162, -193)
+scale = Vector2(0.358796, 0.355324)
+texture = ExtResource("1_wg5lm")
+
+[node name="BackgroundTopExpand" type="Sprite2D" parent="Backgrounds"]
+position = Vector2(125, -410)
+scale = Vector2(0.332, 0.332)
+texture = ExtResource("17_0asrk")
+
+[node name="BackgroundTopExpand2" type="Sprite2D" parent="Backgrounds"]
+position = Vector2(125, -459)
+scale = Vector2(0.332, 0.332)
+texture = ExtResource("17_0asrk")
+
+[node name="Map" type="Node" parent="."]
+
+[node name="KillzoneFloor" parent="Map" instance=ExtResource("4_bbrrr")]
+position = Vector2(128, -9)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Map/KillzoneFloor"]
+position = Vector2(-1, -6)
+polygon = PackedVector2Array(-84, 0, -80, -16, -74, -1, -64, 12, -54, 0, -48, -16, -43, 0, -32, 11, -21, 0, -17, -15, -10, -1, 0, 12, 10, 2, 16, -15, 21, 0, 32, 12, 43, 1, 48, -16, 54, -1, 64, 11, 75, 0, 80, -15, 85, 0, 98, 14, -97, 14)
+
+[node name="KillzoneRoof" parent="Map" instance=ExtResource("4_bbrrr")]
+position = Vector2(128, -376)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Map/KillzoneRoof"]
+polygon = PackedVector2Array(-88, 4, -81, 17, -75, 6, -64, -7, -55, 6, -49, 18, -43, 6, -32, -7, -22, 7, -17, 18, -11, 8, 0, -7, 9, 7, 15, 19, 21, 6, 32, -7, 42, 6, 47, 19, 52, 6, 64, -7, 74, 6, 79, 20, 85, 7, 96, -9, -97, -9)
+
+[node name="TileMap" type="TileMap" parent="Map"]
+position = Vector2(128, -193)
+tile_set = SubResource("TileSet_r50ew")
+rendering_quadrant_size = 32
+format = 2
+layer_0/tile_data = PackedInt32Array(327683, 0, 2, 262147, 0, 3, 196611, 0, 2, 131075, 0, 3, 65539, 0, 2, 3, 0, 3, -65533, 0, 2, -131069, 0, 3, -196605, 0, 2, -262141, 0, 3, -327677, 0, 2, -393213, 0, 3, 393212, 131072, 2, 327676, 131072, 3, 262140, 131072, 2, 196604, 131072, 3, 131068, 131072, 2, 65532, 131072, 3, -4, 131072, 2, -65540, 131072, 3, -131076, 131072, 2, -196612, 131072, 3, -262148, 131072, 2, -327684, 131072, 3, -393214, 65536, 2, 327682, 65536, 3, 393213, 65536, 3, -327683, 65536, 2, 393214, 65536, 3, 393215, 65536, 3, 327680, 65536, 3, 327681, 65536, 3, -327682, 65536, 2, -327681, 65536, 2, -393216, 65536, 2, -393215, 65536, 2)
+
+[node name="SoundEffect" type="AudioStreamPlayer" parent="Map"]
+stream = ExtResource("6_e1lh1")
+
+[node name="GameManager" type="Node" parent="." groups=["game_manager"]]
+unique_name_in_owner = true
+script = ExtResource("1_6wqvh")
+
+[node name="CoinManager" type="Node2D" parent="GameManager"]
+unique_name_in_owner = true
+position = Vector2(128, -193)
+script = ExtResource("7_hd5ng")
+
+[node name="Coin" parent="GameManager/CoinManager" instance=ExtResource("7_qq6mu")]
+position = Vector2(41, -39)
+
+[node name="JellyManager" type="Node2D" parent="GameManager"]
+unique_name_in_owner = true
+position = Vector2(128, -193)
+script = ExtResource("5_hq7u6")
+
+[node name="Jelly" parent="GameManager/JellyManager" instance=ExtResource("5_5r36n")]
+position = Vector2(85, -4)
+
+[node name="SharkManager" type="Node2D" parent="GameManager"]
+unique_name_in_owner = true
+position = Vector2(-39, -334)
+script = ExtResource("7_y0vnr")
+
+[node name="Timer" type="Timer" parent="GameManager/SharkManager"]
+wait_time = 10.0
+autostart = true
+
+[node name="Path2DToLeft" type="Path2D" parent="GameManager/SharkManager"]
+position = Vector2(102, 620)
+scale = Vector2(2.12303, 2)
+curve = SubResource("Curve2D_wp6d3")
+
+[node name="SharkPathFollow" parent="GameManager/SharkManager/Path2DToLeft" instance=ExtResource("8_lqw4g")]
+position = Vector2(108.5, -315)
+rotation = 3.13759
+
+[node name="Path2DToRight" type="Path2D" parent="GameManager/SharkManager"]
+position = Vector2(-10, 605)
+scale = Vector2(2, 2)
+curve = SubResource("Curve2D_jv22w")
+
+[node name="SharkPathFollow" parent="GameManager/SharkManager/Path2DToRight" instance=ExtResource("8_lqw4g")]
+position = Vector2(5.5, -157.5)
+
+[node name="ScoreLabel" type="Label" parent="." groups=["score_label"]]
+offset_left = -154.0
+offset_top = 50.0
+offset_right = 154.0
+offset_bottom = 148.0
+pivot_offset = Vector2(154, 44)
+theme_override_colors/font_color = Color(0.156863, 0.882353, 1, 0.537255)
+theme_override_fonts/font = ExtResource("10_1mdul")
+theme_override_font_sizes/font_size = 88
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(0, 25)
+zoom = Vector2(3, 3)
+
+[node name="GameOverScreen" parent="." groups=["ui_screens"] instance=ExtResource("1_dqgfq")]
+unique_name_in_owner = true
+
+[node name="GamePauseScreen" parent="." groups=["ui_screens"] instance=ExtResource("15_cjc0f")]
+unique_name_in_owner = true
+
+[node name="Controls" type="Node" parent="."]
+
+[node name="BackgroundControls" type="Sprite2D" parent="Controls"]
+position = Vector2(127.958, 23.875)
+scale = Vector2(0.332436, 0.331667)
+texture = ExtResource("12_ko7pq")
+
+[node name="ShootButton" type="TouchScreenButton" parent="Controls"]
+position = Vector2(34, 7)
+scale = Vector2(0.189655, 0.194382)
+texture_normal = ExtResource("13_4io4m")
+action = "shoot"
+
+[node name="TextureButton" type="TextureButton" parent="Controls/ShootButton"]
+modulate = Color(0.156863, 0.156863, 0.156863, 0.666667)
+offset_right = 174.0
+offset_bottom = 180.0
+
+[node name="ShootProgressBar" type="TextureProgressBar" parent="Controls/ShootButton/TextureButton" groups=["cooldown_bars"]]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+fill_mode = 5
+script = SubResource("GDScript_f1quk")
+
+[node name="MarginContainer" type="MarginContainer" parent="Controls/ShootButton"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -56.0
+offset_top = -64.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="ShootButtonLabel" type="Label" parent="Controls/ShootButton/MarginContainer" groups=["cooldown_labels"]]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("10_1mdul")
+theme_override_font_sizes/font_size = 56
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="ShieldButton" type="TouchScreenButton" parent="Controls"]
+position = Vector2(85, 7)
+scale = Vector2(0.189655, 0.194382)
+texture_normal = ExtResource("14_lea86")
+action = "shield"
+
+[node name="TextureButton" type="TextureButton" parent="Controls/ShieldButton"]
+modulate = Color(0.156863, 0.156863, 0.156863, 0.666667)
+offset_right = 174.0
+offset_bottom = 180.0
+
+[node name="ShieldProgressBar" type="TextureProgressBar" parent="Controls/ShieldButton/TextureButton" groups=["cooldown_bars"]]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+fill_mode = 5
+script = SubResource("GDScript_f1quk")
+
+[node name="MarginContainer" type="MarginContainer" parent="Controls/ShieldButton"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -56.0
+offset_top = -64.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="ShieldButtonLabel" type="Label" parent="Controls/ShieldButton/MarginContainer" groups=["cooldown_labels"]]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("10_1mdul")
+theme_override_font_sizes/font_size = 56
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="DashButton" type="TouchScreenButton" parent="Controls"]
+position = Vector2(135, 6)
+scale = Vector2(0.194253, 0.2)
+texture_normal = ExtResource("15_3fvel")
+action = "dash"
+
+[node name="TextureButton" type="TextureButton" parent="Controls/DashButton"]
+modulate = Color(0.156863, 0.156863, 0.156863, 0.666667)
+offset_right = 174.0
+offset_bottom = 180.0
+
+[node name="DashProgressBar" type="TextureProgressBar" parent="Controls/DashButton/TextureButton" groups=["cooldown_bars"]]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+fill_mode = 5
+script = SubResource("GDScript_f1quk")
+
+[node name="MarginContainer" type="MarginContainer" parent="Controls/DashButton"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -56.0
+offset_top = -64.0
+offset_bottom = -1.52588e-05
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="DashButtonLabel" type="Label" parent="Controls/DashButton/MarginContainer" groups=["cooldown_labels"]]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("10_1mdul")
+theme_override_font_sizes/font_size = 56
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="MagnetButton" type="TouchScreenButton" parent="Controls"]
+position = Vector2(186, 7)
+scale = Vector2(0.189655, 0.194382)
+texture_normal = ExtResource("16_wwu62")
+action = "magnet"
+
+[node name="TextureButton" type="TextureButton" parent="Controls/MagnetButton"]
+modulate = Color(0.156863, 0.156863, 0.156863, 0.666667)
+offset_right = 174.0
+offset_bottom = 180.0
+
+[node name="MagnetProgressBar" type="TextureProgressBar" parent="Controls/MagnetButton/TextureButton" groups=["cooldown_bars"]]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+fill_mode = 5
+script = SubResource("GDScript_f1quk")
+
+[node name="MarginContainer" type="MarginContainer" parent="Controls/MagnetButton"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -56.0001
+offset_top = -64.0
+offset_right = -6.10352e-05
+offset_bottom = -3.05176e-05
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="MagnetButtonLabel" type="Label" parent="Controls/MagnetButton/MarginContainer" groups=["cooldown_labels"]]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("10_1mdul")
+theme_override_font_sizes/font_size = 56
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="JumpButton" type="TouchScreenButton" parent="Controls"]
+modulate = Color(0, 0, 0, 0)
+position = Vector2(0, -385)
+scale = Vector2(256, 384)
+texture_normal = SubResource("CanvasTexture_6mnb7")
+passby_press = true
+action = "jump"
+
+[node name="JumpButtonBottom" type="TouchScreenButton" parent="Controls"]
+modulate = Color(0, 0, 0, 0)
+position = Vector2(1, 48)
+scale = Vector2(256, 98)
+texture_normal = SubResource("CanvasTexture_6mnb7")
+passby_press = true
+action = "jump"
+
+[node name="Octopus" parent="." instance=ExtResource("1_11wsb")]
+unique_name_in_owner = true
+scale = Vector2(0.7, 0.7)
+
+[connection signal="timeout" from="GameManager/SharkManager/Timer" to="GameManager/SharkManager" method="_on_timer_timeout"]

@@ -1,0 +1,158 @@
+[gd_scene load_steps=16 format=3 uid="uid://dc6q361jids8s"]
+
+[ext_resource type="Script" path="res://scripts/game_manager.gd" id="1_6wqvh"]
+[ext_resource type="PackedScene" uid="uid://egfwmsktjq5e" path="res://scenes/octopus.tscn" id="1_11wsb"]
+[ext_resource type="PackedScene" uid="uid://dem3cc87oh5b4" path="res://scenes/game_over_screen.tscn" id="1_dqgfq"]
+[ext_resource type="Texture2D" uid="uid://dspdmtifarasl" path="res://assets/background/sea_background.png" id="1_wg5lm"]
+[ext_resource type="Texture2D" uid="uid://m2jtpj6anism" path="res://assets/background/underwater_titles_pixel_art.png" id="2_iv6af"]
+[ext_resource type="PackedScene" uid="uid://cs3wlj72poswh" path="res://scenes/killzone.tscn" id="4_bbrrr"]
+[ext_resource type="PackedScene" uid="uid://coc8noshsk5pb" path="res://scenes/jellyfish.tscn" id="5_5r36n"]
+[ext_resource type="Script" path="res://scripts/jelly_manager.gd" id="5_hq7u6"]
+[ext_resource type="Script" path="res://scripts/coin_manager.gd" id="7_hd5ng"]
+[ext_resource type="PackedScene" uid="uid://brhdddsewha1e" path="res://scenes/coin.tscn" id="7_qq6mu"]
+[ext_resource type="FontFile" uid="uid://o3bpaisa7noi" path="res://assets/font/PixelOperator8.ttf" id="10_1mdul"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_l1mmh"]
+distance = -2.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ang04"]
+normal = Vector2(0, 1)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_31cx2"]
+texture = ExtResource("2_iv6af")
+texture_region_size = Vector2i(32, 32)
+1:0/0 = 0
+1:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+1:0/0/physics_layer_0/angular_velocity = 0.0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 10.715, -11.3102, 10.1197, -11.1118, 12.6992, -2.3811, 12.6992, -1.98425, 9.52441, 1.38897, 10.3181, 6.15118, 10.5165, 8.53228, 13.6913, 12.6992, 13.6913, 16, 13.6913, 16, -9.92126, 16, -16, -16, -16)
+2:0/0 = 0
+2:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+2:0/0/physics_layer_0/angular_velocity = 0.0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 13.6913, -11.1118, 12.6992, -2.3811, 12.8976, 3.1748, 11.9055, 10.715, 10.1197, 16, 10.715, 16, -9.92126, 16, -16, -16, -16)
+3:0/0 = 0
+3:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+3:0/0/physics_layer_0/angular_velocity = 0.0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 10.715, -9.72284, 10.5165, -1.98425, 6.94488, 3.1748, 5.95275, 7.34173, 10.5165, 16, 10.715, 16, -9.92126, 16, -16, -16, -16)
+0:1/0 = 0
+0:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:1/0/physics_layer_0/angular_velocity = 0.0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -10.715, -8.33386, -10.9134, -7.14331, -9.52441, -0.793701, -9.52441, 0.198425, -8.13543, 3.57165, -8.33386, 6.74645, -8.92913, 8.33385, -10.5165, 10.715, -10.5165, 16, -10.3181, 16, 9.92126, 16, 16, -16, 16)
+1:1/0 = 0
+1:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+1:1/0/physics_layer_0/angular_velocity = 0.0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -10.715, -11.3102, -10.1197, -11.1118, -12.6992, -2.3811, -12.6992, -1.98425, -9.52441, 1.38897, -10.3181, 6.15118, -10.5165, 8.53228, -13.6913, 12.6992, -13.6913, 16, -13.6913, 16, 9.92126, 16, 16, -16, 16)
+2:1/0 = 0
+2:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+2:1/0/physics_layer_0/angular_velocity = 0.0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -13.6913, -11.1118, -12.6992, -2.3811, -12.8976, 3.1748, -11.9055, 10.715, -10.1197, 16, -10.715, 16, 9.92126, 16, 16, -16, 16)
+3:1/0 = 0
+3:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+3:1/0/physics_layer_0/angular_velocity = 0.0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -10.715, -9.72284, -10.5165, -1.98425, -6.94488, 3.1748, -5.95275, 7.34173, -10.5165, 16, -10.715, 16, 9.92126, 16, 16, -16, 16)
+0:2/0 = 0
+0:2/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:2/0/physics_layer_0/angular_velocity = 0.0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-10.715, -7.73858, -10.3181, -16, 6.54803, -16, 16, -16, 16, 16, -13.6913, 16, -13.6913, 4.76221, -12.8976, -2.97638)
+2:2/0 = 0
+2:2/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+2:2/0/physics_layer_0/angular_velocity = 0.0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 9.92126, -16, 10.1197, -10.3181, 12.1039, -4.7622, 12.8976, -0.396851, 13.2945, 3.77008, 13.8898, 10.715, 13.4929, 16, -16, 16)
+1:3/0 = 0
+1:3/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+1:3/0/physics_layer_0/angular_velocity = 0.0
+1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5.5559, -2.77795, -7.14331, -7.93701, -7.73858, -12.5008, -4.16693, -16, 6.54803, -16, 8.73071, -12.6992, 8.33385, -8.33386, 3.1748, -1.5874, 2.3811, 3.77008, 0.793697, 9.12756, -1.5874, 9.72283, -3.1748, 5.75433, -4.56378, 1.19055)
+2:3/0 = 0
+2:3/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+2:3/0/physics_layer_0/angular_velocity = 0.0
+2:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 13.3292, -16, 14.7323, -12.0665, 11.2246, -4.91077, 11.0843, 0.982155, 12.9083, 3.36739, 12.6277, 9.82154, 10.8037, 16, -16, 16)
+0:3/0 = 0
+0:3/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:3/0/physics_layer_0/angular_velocity = 0.0
+0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-10.3181, 0.793701, -10.3181, -4.36535, -14.0882, -9.92126, -13.8898, -16, 6.54803, -16, 16, -16, 16, 16, -10.3181, 16, -12.5008, 9.52441, -12.3024, 2.3811)
+0:0/0 = 0
+0:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:0/0/physics_layer_0/angular_velocity = 0.0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 10.715, -8.33386, 10.9134, -7.14331, 9.52441, -0.793701, 9.52441, 0.198425, 8.13543, 3.57165, 8.33386, 6.74645, 8.92913, 8.33385, 10.5165, 10.715, 10.5165, 16, 10.3181, 16, -9.92126, 16, -16, -16, -16)
+1:2/0 = 0
+1:2/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+1:2/0/physics_layer_0/angular_velocity = 0.0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5.5559, -2.77795, -7.14331, -7.93701, -7.73858, -12.5008, -4.16693, -16, 6.54803, -16, 8.73071, -12.6992, 8.33385, -8.33386, 3.1748, -1.5874, 2.3811, 3.77008, 0.793697, 9.12756, -1.5874, 9.72283, -3.1748, 5.75433, -4.56378, 1.19055)
+
+[sub_resource type="TileSet" id="TileSet_r50ew"]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_31cx2")
+
+[node name="Game" type="Node2D"]
+position = Vector2(130, -193)
+
+[node name="GameOverScreen" parent="." instance=ExtResource("1_dqgfq")]
+
+[node name="SeaBackground" type="Sprite2D" parent="."]
+position = Vector2(34, 1)
+scale = Vector2(0.358796, 0.358796)
+texture = ExtResource("1_wg5lm")
+
+[node name="GameManager" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("1_6wqvh")
+
+[node name="CoinManager" type="Node2D" parent="GameManager"]
+unique_name_in_owner = true
+position = Vector2(130, -193)
+script = ExtResource("7_hd5ng")
+
+[node name="Coin" parent="GameManager/CoinManager" instance=ExtResource("7_qq6mu")]
+position = Vector2(41, -39)
+
+[node name="JellyManager" type="Node2D" parent="GameManager"]
+unique_name_in_owner = true
+position = Vector2(130, -193)
+script = ExtResource("5_hq7u6")
+
+[node name="Jelly" parent="GameManager/JellyManager" instance=ExtResource("5_5r36n")]
+position = Vector2(85, -4)
+
+[node name="Map" type="Node" parent="."]
+
+[node name="KillzoneFloor" parent="Map" instance=ExtResource("4_bbrrr")]
+position = Vector2(130, -30)
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/KillzoneFloor"]
+position = Vector2(0, -3)
+shape = SubResource("WorldBoundaryShape2D_l1mmh")
+
+[node name="KillzoneRoof" parent="Map" instance=ExtResource("4_bbrrr")]
+position = Vector2(130, -357)
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/KillzoneRoof"]
+shape = SubResource("WorldBoundaryShape2D_ang04")
+
+[node name="TileMap" type="TileMap" parent="Map"]
+position = Vector2(130, -193)
+tile_set = SubResource("TileSet_r50ew")
+rendering_quadrant_size = 32
+format = 2
+layer_0/tile_data = PackedInt32Array(327683, 0, 2, 262147, 0, 3, 196611, 0, 2, 131075, 0, 3, 65539, 0, 2, 3, 0, 3, -65533, 0, 2, -131069, 0, 3, -196605, 0, 2, -262141, 0, 3, -327677, 0, 2, -393213, 0, 3, 393212, 131072, 2, 327676, 131072, 3, 262140, 131072, 2, 196604, 131072, 3, 131068, 131072, 2, 65532, 131072, 3, -4, 131072, 2, -65540, 131072, 3, -131076, 131072, 2, -196612, 131072, 3, -262148, 131072, 2, -327684, 131072, 3, -393214, 65536, 2, 327682, 65536, 3, 393213, 65536, 3, -327683, 65536, 2, 393214, 65536, 3, 393215, 65536, 3, 327680, 65536, 3, 327681, 65536, 3, -327682, 65536, 2, -327681, 65536, 2, -393216, 65536, 2, -393215, 65536, 2)
+
+[node name="Label" type="Label" parent="."]
+offset_left = -154.0
+offset_top = 50.0
+offset_right = 154.0
+offset_bottom = 148.0
+pivot_offset = Vector2(154, 44)
+theme_override_colors/font_color = Color(0.156863, 0.882353, 1, 0.537255)
+theme_override_fonts/font = ExtResource("10_1mdul")
+theme_override_font_sizes/font_size = 88
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Octopus" parent="." instance=ExtResource("1_11wsb")]
+unique_name_in_owner = true
+scale = Vector2(0.7, 0.7)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(3, 3)

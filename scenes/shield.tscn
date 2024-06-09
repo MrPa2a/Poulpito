@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://b7eqk2rufrlsn"]
+
+[ext_resource type="Texture2D" uid="uid://ctb2448n7jsxk" path="res://assets/sprites/bullet/bubble.png" id="1_0mxfy"]
+[ext_resource type="Script" path="res://scripts/shield.gd" id="1_yfjqa"]
+[ext_resource type="AudioStream" uid="uid://bsdhp3qpo2rns" path="res://assets/sounds/shield_bubble.mp3" id="3_8u87c"]
+
+[node name="Shield" type="Area2D"]
+script = ExtResource("1_yfjqa")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+self_modulate = Color(1, 1, 1, 0.313726)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("1_0mxfy")
+
+[node name="Timer" type="Timer" parent="."]
+
+[node name="ShieldSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_8u87c")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

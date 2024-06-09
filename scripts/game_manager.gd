@@ -1,0 +1,71 @@
+extends Node
+
+@onready var jelly_manager = %JellyManager
+@onready var shark_manager = %SharkManager
+
+@onready var label = $"../ScoreLabel"
+
+# inital number of jellies
+var nb_jellies = 1
+
+# map of coins range and jellies number
+var jellies_map = {
+	[0,2]: 1,
+	[3,5]: 2,
+	[6,10]: 3,
+	[11,16]: 4,
+	[17,25]: 5,
+	[26,32]: 6,
+	[33,40]: 7,
+	[41,1000]: 8
+}
+
+# inital number of sharks
+var nb_sharks = 0
+
+# map of coins range and shark cooldown
+var shark_map = {
+	[0,5]: 0,
+	[6,15]: 1,
+	[16,25]: 2,
+	[26,40]: 3,
+	[41,1000]: 4,
+}
+
+func _ready():
+	GameVariables.score = 0
+	jelly_manager.clear_and_generate_jellies(-1, nb_jellies)
+	jelly_manager.clear_and_generate_jellies(1, nb_jellies)
+	shark_manager.play = true;
+
+
+# add a point when coin is grabbed, update best score
+func add_point():
+	GameVariables.score += 1
+	if GameVariables.score > GameVariables.best_score:
+		GameVariables.best_score = GameVariables.score
+	label.text = str(GameVariables.score) 
+	print("score: ", GameVariables.score)
+	
+	update_jelly_number()
+	update_shark_number()
+
+
+# update number of jellies generated
+func update_jelly_number():
+	for key in jellies_map:
+		var min_range = key[0]
+		var max_range = key[1]
+		if GameVariables.score >= min_range && GameVariables.score <= max_range:
+			nb_jellies = jellies_map[key]
+
+
+# update time of sharks generation
+func update_shark_number():
+	for key in shark_map:
+		var min_range = key[0]
+		var max_range = key[1]
+		if GameVariables.score >= min_range && GameVariables.score <= max_range:
+			nb_sharks = shark_map[key]
+			print("update shark nb : ", nb_sharks)
+
