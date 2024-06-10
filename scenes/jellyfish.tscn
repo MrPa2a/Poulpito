@@ -95,7 +95,7 @@ height = 22.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gg2j8"]
 radius = 6.0
-height = 22.0
+height = 24.0
 
 [node name="Jelly" type="Node2D" groups=["mobs"]]
 script = ExtResource("1_ug0r4")
@@ -109,7 +109,7 @@ autoplay = "idle"
 position = Vector2(1, 2)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone"]
-position = Vector2(0, -1)
+position = Vector2(0, -2)
 shape = SubResource("CapsuleShape2D_uhjs0")
 
 [node name="Hitbox" type="Area2D" parent="."]
