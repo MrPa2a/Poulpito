@@ -5,7 +5,7 @@ extends Area2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	timer.start(10)
+	timer.start(7)
 	magnet_sound.play()
 
 func _on_timer_timeout():

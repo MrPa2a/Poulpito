@@ -61,12 +61,12 @@ theme_override_fonts/font = ExtResource("4_ss23o")
 theme_override_font_sizes/font_size = 24
 text = "   RESUME   "
 
-[node name="MenuButton" type="Button" parent="FullScreenContainer/CardMarginContainer/CardContainer/ContentMarginContainer/Rows/CenterContainer/RowsButton"]
+[node name="RestartButton" type="Button" parent="FullScreenContainer/CardMarginContainer/CardContainer/ContentMarginContainer/Rows/CenterContainer/RowsButton"]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("4_ss23o")
 theme_override_font_sizes/font_size = 24
-text = "  MENU   "
+text = "  RESTART  "
 
 [node name="QuitButton" type="Button" parent="FullScreenContainer/CardMarginContainer/CardContainer/ContentMarginContainer/Rows/CenterContainer/RowsButton"]
 custom_minimum_size = Vector2(0, 50)
@@ -76,5 +76,5 @@ theme_override_font_sizes/font_size = 24
 text = "QUIT"
 
 [connection signal="pressed" from="FullScreenContainer/CardMarginContainer/CardContainer/ContentMarginContainer/Rows/CenterContainer/RowsButton/ResumeButton" to="." method="_on_resume_button_pressed"]
-[connection signal="pressed" from="FullScreenContainer/CardMarginContainer/CardContainer/ContentMarginContainer/Rows/CenterContainer/RowsButton/MenuButton" to="." method="_on_menu_button_pressed"]
+[connection signal="pressed" from="FullScreenContainer/CardMarginContainer/CardContainer/ContentMarginContainer/Rows/CenterContainer/RowsButton/RestartButton" to="." method="_on_restart_button_pressed"]
 [connection signal="pressed" from="FullScreenContainer/CardMarginContainer/CardContainer/ContentMarginContainer/Rows/CenterContainer/RowsButton/QuitButton" to="." method="_on_quit_button_pressed"]

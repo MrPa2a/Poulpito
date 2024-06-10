@@ -1,16 +1,35 @@
-[gd_scene load_steps=3 format=3 uid="uid://b6i4iovj1ysgk"]
+[gd_scene load_steps=5 format=3 uid="uid://b6i4iovj1ysgk"]
 
 [ext_resource type="Script" path="res://scripts/ui_buttons_canvas_layer.gd" id="1_257my"]
 [ext_resource type="Texture2D" uid="uid://ba557e6fsj74w" path="res://assets/background/pause_button.png" id="1_feh4q"]
+[ext_resource type="Texture2D" path="res://assets/background/volume_play.png" id="3_pe5lf"]
+[ext_resource type="Texture2D" path="res://assets/background/volume_mute.png" id="4_6uscy"]
 
 [node name="UiButtonsCanvasLayer" type="CanvasLayer"]
 script = ExtResource("1_257my")
 
-[node name="TouchScreenButton" type="TouchScreenButton" parent="."]
+[node name="TouchScreenButtonPause" type="TouchScreenButton" parent="." groups=["ui_buttons"]]
 self_modulate = Color(1, 1, 1, 0.462745)
 z_index = 100
 position = Vector2(606, 40)
 scale = Vector2(0.2, 0.2)
 texture_normal = ExtResource("1_feh4q")
 
-[connection signal="pressed" from="TouchScreenButton" to="." method="_on_touch_screen_button_pressed"]
+[node name="TouchScreenButtonSoundPlay" type="TouchScreenButton" parent="." groups=["ui_buttons"]]
+self_modulate = Color(1, 1, 1, 0.462745)
+z_index = 100
+position = Vector2(46, 40)
+scale = Vector2(0.123047, 0.126953)
+texture_normal = ExtResource("3_pe5lf")
+
+[node name="TouchScreenButtonSoundMute" type="TouchScreenButton" parent="." groups=["ui_buttons"]]
+visible = false
+self_modulate = Color(1, 1, 1, 0.462745)
+z_index = 100
+position = Vector2(46, 40)
+scale = Vector2(0.123047, 0.126953)
+texture_normal = ExtResource("4_6uscy")
+
+[connection signal="pressed" from="TouchScreenButtonPause" to="." method="_on_touch_screen_button_pause_pressed"]
+[connection signal="pressed" from="TouchScreenButtonSoundPlay" to="." method="_on_touch_screen_button_sound_play_pressed"]
+[connection signal="pressed" from="TouchScreenButtonSoundMute" to="." method="_on_touch_screen_button_sound_mute_pressed"]

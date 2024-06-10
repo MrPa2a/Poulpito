@@ -34,6 +34,8 @@ var shark_map = {
 
 func _ready():
 	GameVariables.score = 0
+	Engine.time_scale = 1
+	get_tree().paused = false
 	jelly_manager.clear_and_generate_jellies(-1, nb_jellies)
 	jelly_manager.clear_and_generate_jellies(1, nb_jellies)
 	shark_manager.play = true;
