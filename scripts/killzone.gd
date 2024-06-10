@@ -44,6 +44,10 @@ func _on_body_entered(body):
 	timer.start()
 
 func _on_timer_timeout():
+	# remove player from scene
+	if global_body:
+		global_body.queue_free()
+		
 	timer.stop()
 	
 	# add jump action
@@ -51,9 +55,5 @@ func _on_timer_timeout():
 		InputMap.action_add_event("jump", input_event)
 		
 	Engine.time_scale = 1.0
-	
-	# remove player from scene
-	if global_body:
-		global_body.queue_free()
 		
 	get_tree().get_nodes_in_group("ui_screens")[0].visible = true

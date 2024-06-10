@@ -153,8 +153,20 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_tr4lv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tr4lv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tr4lv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tr4lv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tr4lv")
 }],
-"loop": true,
+"loop": false,
 "name": &"death",
 "speed": 10.0
 }, {
@@ -225,9 +237,8 @@ script = ExtResource("1_ad2do")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_t28s7")
-animation = &"fall"
+animation = &"death"
 autoplay = "idle"
-frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionPolygon2D" parent="."]
 polygon = PackedVector2Array(-23, 0, -19, -4, -16, -4, -16, -10, -13, -13, -8, -13, -3, -8, 2, -12, 7, -12, 12, -7, 12, -1, 5, 1, 4, 11, -16, 14, -23, 6)
