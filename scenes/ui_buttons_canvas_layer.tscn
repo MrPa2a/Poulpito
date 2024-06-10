@@ -8,21 +8,21 @@
 [node name="UiButtonsCanvasLayer" type="CanvasLayer"]
 script = ExtResource("1_257my")
 
-[node name="TouchScreenButtonPause" type="TouchScreenButton" parent="."]
+[node name="TouchScreenButtonPause" type="TouchScreenButton" parent="." groups=["ui_buttons"]]
 self_modulate = Color(1, 1, 1, 0.462745)
 z_index = 100
 position = Vector2(606, 40)
 scale = Vector2(0.2, 0.2)
 texture_normal = ExtResource("1_feh4q")
 
-[node name="TouchScreenButtonSoundPlay" type="TouchScreenButton" parent="."]
+[node name="TouchScreenButtonSoundPlay" type="TouchScreenButton" parent="." groups=["ui_buttons"]]
 self_modulate = Color(1, 1, 1, 0.462745)
 z_index = 100
 position = Vector2(46, 40)
 scale = Vector2(0.123047, 0.126953)
 texture_normal = ExtResource("3_pe5lf")
 
-[node name="TouchScreenButtonSoundMute" type="TouchScreenButton" parent="."]
+[node name="TouchScreenButtonSoundMute" type="TouchScreenButton" parent="." groups=["ui_buttons"]]
 visible = false
 self_modulate = Color(1, 1, 1, 0.462745)
 z_index = 100

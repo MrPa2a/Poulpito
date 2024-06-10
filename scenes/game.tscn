@@ -21,7 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://bal1w3088wl23" path="res://scenes/game_pause_screen.tscn" id="15_cjc0f"]
 [ext_resource type="Texture2D" uid="uid://bbk7n3pbdxo7c" path="res://assets/background/magnet_button.png" id="16_wwu62"]
 [ext_resource type="Texture2D" uid="uid://cfw7kxnn5ifie" path="res://assets/background/background_expand.png" id="17_0asrk"]
-[ext_resource type="Texture2D" uid="uid://b5ctb6to7kai5" path="res://assets/background/background_controls_wide.png" id="17_tnou3"]
+[ext_resource type="Texture2D" path="res://assets/background/background_controls_wide.png" id="17_tnou3"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_31cx2"]
 texture = ExtResource("2_iv6af")

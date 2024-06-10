@@ -16,6 +16,8 @@ func _on_body_entered(body):
 		await get_tree().create_timer(0.3).timeout
 		body.get_node("Shield").queue_free()
 		return
+	
+	get_tree().get_first_node_in_group("ui_buttons").queue_free()
 		
 	global_body = body
 	
