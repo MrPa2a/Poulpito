@@ -258,14 +258,20 @@ action = "shoot"
 
 [node name="TextureButton" type="TextureButton" parent="Controls/ShootButton"]
 modulate = Color(0.156863, 0.156863, 0.156863, 0.666667)
-offset_right = 174.0
-offset_bottom = 180.0
+offset_left = -17.0
+offset_top = -7.0
+offset_right = 188.0
+offset_bottom = 189.0
 
 [node name="ShootProgressBar" type="TextureProgressBar" parent="Controls/ShootButton/TextureButton" groups=["cooldown_bars"]]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 17.0
+offset_top = 7.0
+offset_right = -14.0
+offset_bottom = -11.0
 grow_horizontal = 2
 grow_vertical = 2
 fill_mode = 5
@@ -301,7 +307,7 @@ action = "shield"
 [node name="TextureButton" type="TextureButton" parent="Controls/ShieldButton"]
 modulate = Color(0.156863, 0.156863, 0.156863, 0.666667)
 offset_right = 174.0
-offset_bottom = 180.0
+offset_bottom = 178.0
 
 [node name="ShieldProgressBar" type="TextureProgressBar" parent="Controls/ShieldButton/TextureButton" groups=["cooldown_bars"]]
 layout_mode = 1
@@ -343,7 +349,7 @@ action = "dash"
 [node name="TextureButton" type="TextureButton" parent="Controls/DashButton"]
 modulate = Color(0.156863, 0.156863, 0.156863, 0.666667)
 offset_right = 174.0
-offset_bottom = 180.0
+offset_bottom = 178.0
 
 [node name="DashProgressBar" type="TextureProgressBar" parent="Controls/DashButton/TextureButton" groups=["cooldown_bars"]]
 layout_mode = 1
@@ -394,6 +400,7 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_bottom = -2.0
 grow_horizontal = 2
 grow_vertical = 2
 fill_mode = 5
@@ -425,15 +432,15 @@ vertical_alignment = 2
 [node name="JumpButton" type="TouchScreenButton" parent="Controls"]
 modulate = Color(0, 0, 0, 0)
 position = Vector2(0, -385)
-scale = Vector2(256, 384)
+scale = Vector2(256, 390)
 texture_normal = SubResource("CanvasTexture_6mnb7")
 passby_press = true
 action = "jump"
 
 [node name="JumpButtonBottom" type="TouchScreenButton" parent="Controls"]
 modulate = Color(0, 0, 0, 0)
-position = Vector2(1, 60)
-scale = Vector2(256, 86)
+position = Vector2(0, 55)
+scale = Vector2(257, 91)
 texture_normal = SubResource("CanvasTexture_6mnb7")
 passby_press = true
 action = "jump"

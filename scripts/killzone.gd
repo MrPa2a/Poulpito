@@ -11,7 +11,7 @@ func _on_body_entered(body):
 		return
 		
 	# only applies if no shield
-	if body.has_node("Shield"):
+	if body.get_node("Shield"):
 		#wait and remove shield if had one
 		await get_tree().create_timer(0.3).timeout
 		body.get_node("Shield").queue_free()
