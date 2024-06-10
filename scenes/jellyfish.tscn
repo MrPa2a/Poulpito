@@ -104,7 +104,6 @@ script = ExtResource("1_ug0r4")
 sprite_frames = SubResource("SpriteFrames_84cue")
 animation = &"idle"
 autoplay = "idle"
-frame_progress = 0.708335
 
 [node name="Killzone" parent="." instance=ExtResource("2_orpvj")]
 position = Vector2(1, 2)

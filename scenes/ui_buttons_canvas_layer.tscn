@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" path="res://scripts/ui_buttons_canvas_layer.gd" id="1_257my"]
 [ext_resource type="Texture2D" uid="uid://ba557e6fsj74w" path="res://assets/background/pause_button.png" id="1_feh4q"]
-[ext_resource type="Texture2D" uid="uid://dhh2ibcjig8rq" path="res://assets/background/volume_play.png" id="3_pe5lf"]
-[ext_resource type="Texture2D" uid="uid://8pisnoyo38ku" path="res://assets/background/volume_mute.png" id="4_6uscy"]
+[ext_resource type="Texture2D" path="res://assets/background/volume_play.png" id="3_pe5lf"]
+[ext_resource type="Texture2D" path="res://assets/background/volume_mute.png" id="4_6uscy"]
 
 [node name="UiButtonsCanvasLayer" type="CanvasLayer"]
 script = ExtResource("1_257my")

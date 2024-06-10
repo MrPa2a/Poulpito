@@ -15,13 +15,13 @@
 [ext_resource type="Script" path="res://scripts/shark_manager.gd" id="7_y0vnr"]
 [ext_resource type="PackedScene" uid="uid://b8oby55fbc41d" path="res://scenes/shark_path_follow.tscn" id="8_lqw4g"]
 [ext_resource type="FontFile" uid="uid://o3bpaisa7noi" path="res://assets/font/PixelOperator8.ttf" id="10_1mdul"]
-[ext_resource type="Texture2D" uid="uid://dq777624yx3tv" path="res://assets/background/background_controls.png" id="12_ko7pq"]
 [ext_resource type="Texture2D" uid="uid://ctt67ulxjbb7o" path="res://assets/background/shoot_button.png" id="13_4io4m"]
 [ext_resource type="Texture2D" uid="uid://dnvg1wuw74io1" path="res://assets/background/shield_button.png" id="14_lea86"]
 [ext_resource type="Texture2D" uid="uid://cihw4s4mnjdfx" path="res://assets/background/dash_button.png" id="15_3fvel"]
 [ext_resource type="PackedScene" uid="uid://bal1w3088wl23" path="res://scenes/game_pause_screen.tscn" id="15_cjc0f"]
 [ext_resource type="Texture2D" uid="uid://bbk7n3pbdxo7c" path="res://assets/background/magnet_button.png" id="16_wwu62"]
 [ext_resource type="Texture2D" uid="uid://cfw7kxnn5ifie" path="res://assets/background/background_expand.png" id="17_0asrk"]
+[ext_resource type="Texture2D" uid="uid://b5ctb6to7kai5" path="res://assets/background/background_controls_wide.png" id="17_tnou3"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_31cx2"]
 texture = ExtResource("2_iv6af")
@@ -240,13 +240,19 @@ unique_name_in_owner = true
 [node name="Controls" type="Node" parent="."]
 
 [node name="BackgroundControls" type="Sprite2D" parent="Controls"]
+visible = false
 position = Vector2(127.958, 23.875)
 scale = Vector2(0.332436, 0.331667)
-texture = ExtResource("12_ko7pq")
+texture = ExtResource("17_tnou3")
+
+[node name="BackgroundControlsWide" type="Sprite2D" parent="Controls"]
+position = Vector2(128, 30.25)
+scale = Vector2(0.355556, 0.352778)
+texture = ExtResource("17_tnou3")
 
 [node name="ShootButton" type="TouchScreenButton" parent="Controls"]
-position = Vector2(34, 7)
-scale = Vector2(0.189655, 0.194382)
+position = Vector2(14, 5)
+scale = Vector2(0.287356, 0.280899)
 texture_normal = ExtResource("13_4io4m")
 action = "shoot"
 
@@ -287,8 +293,8 @@ horizontal_alignment = 2
 vertical_alignment = 2
 
 [node name="ShieldButton" type="TouchScreenButton" parent="Controls"]
-position = Vector2(85, 7)
-scale = Vector2(0.189655, 0.194382)
+position = Vector2(73, 5)
+scale = Vector2(0.293103, 0.280899)
 texture_normal = ExtResource("14_lea86")
 action = "shield"
 
@@ -329,8 +335,8 @@ horizontal_alignment = 2
 vertical_alignment = 2
 
 [node name="DashButton" type="TouchScreenButton" parent="Controls"]
-position = Vector2(135, 6)
-scale = Vector2(0.194253, 0.2)
+position = Vector2(133, 5)
+scale = Vector2(0.287356, 0.280899)
 texture_normal = ExtResource("15_3fvel")
 action = "dash"
 
@@ -373,8 +379,8 @@ horizontal_alignment = 2
 vertical_alignment = 2
 
 [node name="MagnetButton" type="TouchScreenButton" parent="Controls"]
-position = Vector2(186, 7)
-scale = Vector2(0.189655, 0.194382)
+position = Vector2(193, 5)
+scale = Vector2(0.287356, 0.280899)
 texture_normal = ExtResource("16_wwu62")
 action = "magnet"
 
@@ -426,8 +432,8 @@ action = "jump"
 
 [node name="JumpButtonBottom" type="TouchScreenButton" parent="Controls"]
 modulate = Color(0, 0, 0, 0)
-position = Vector2(1, 48)
-scale = Vector2(256, 98)
+position = Vector2(1, 60)
+scale = Vector2(256, 86)
 texture_normal = SubResource("CanvasTexture_6mnb7")
 passby_press = true
 action = "jump"
