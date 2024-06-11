@@ -2,6 +2,8 @@ extends Node
 
 const file_path = "user://savefile.save"
 
+@export var has_died = false
+
 @export var score = 0
 @export var best_score = 0
 

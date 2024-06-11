@@ -17,7 +17,7 @@ func _physics_process(delta):
 			dead = true
 			node.queue_free()
 			if killzone != null:
-				killzone.get_child(1).queue_free()
+				killzone.get_child(1).disabled = true
 			animated_sprite.stop()
 			animated_sprite.play("death")
 

@@ -66,7 +66,7 @@ func _physics_process(delta):
 		#direction = 1
 		#global_scale.y = global_scale.y
 		#scale.x = 1
-	if ray_cast_right.is_colliding():
+	if ray_cast_right.is_colliding() && not GameVariables.has_died:
 		direction *= -1
 		scale.x *= -1
 		velocity.x = direction * SPEED
