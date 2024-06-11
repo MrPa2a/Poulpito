@@ -69,7 +69,7 @@ func _physics_process(delta):
 		jelly_manager.clear_and_generate_jellies(direction, game_manager.nb_jellies)
 
 	# Handle jump.
-	if Input.is_action_just_pressed("jump"):
+	if Input.is_action_just_pressed("jump") && not GameVariables.has_died:
 		started = true
 		gravity = 200
 		animated_sprite.stop()
@@ -79,7 +79,7 @@ func _physics_process(delta):
 		velocity.x = direction * SPEED
 		
 	# Handle shoot
-	if started && Input.is_action_just_pressed("shoot") && !shoot_on_cd:
+	if started && Input.is_action_just_pressed("shoot") && !shoot_on_cd && not GameVariables.has_died:
 		if direction == -1:
 			marker_2d.rotation_degrees = 180
 		if direction == 1:
@@ -90,7 +90,7 @@ func _physics_process(delta):
 		shoot_timer.timeout.connect(on_shoot_cd_timeout)
 			
 	# Handle shield
-	if started && Input.is_action_just_pressed("shield") && !shield_on_cd:
+	if started && Input.is_action_just_pressed("shield") && !shield_on_cd && not GameVariables.has_died:
 		if !has_node("Shield"):
 			var shield = SHIELD.instantiate()
 			add_child(shield)
@@ -99,7 +99,7 @@ func _physics_process(delta):
 			shield_timer.timeout.connect(on_shield_cd_timeout)
 	
 	# Handle dash
-	if started && Input.is_action_just_pressed("dash") && !dash_on_cd:
+	if started && Input.is_action_just_pressed("dash") && !dash_on_cd && not GameVariables.has_died:
 		animated_sprite.play("dash")
 		dash_sound.play()
 		gravity = 0
@@ -110,7 +110,7 @@ func _physics_process(delta):
 		dash_timer.timeout.connect(on_dash_cd_timeout)
 			
 	# Handle magnet
-	if started && Input.is_action_just_pressed("magnet") && !magnet_on_cd:
+	if started && Input.is_action_just_pressed("magnet") && !magnet_on_cd && not GameVariables.has_died:
 		if !has_node("Magnet"):
 			var magnet = MAGNET.instantiate()
 			add_child(magnet)
