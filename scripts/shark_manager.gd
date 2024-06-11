@@ -100,5 +100,5 @@ func apply_pos(current_path, current_path_follow):
 
 func _on_shark_indicator_timer_timeout():
 	for current_indicator in current_indicators:
-		current_indicator.visible = false
-		current_indicators.erase(current_indicator)
+		current_indicator.queue_free()
+	current_indicators = []

@@ -16,7 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://b8oby55fbc41d" path="res://scenes/shark_path_follow.tscn" id="8_lqw4g"]
 [ext_resource type="FontFile" uid="uid://o3bpaisa7noi" path="res://assets/font/PixelOperator8.ttf" id="10_1mdul"]
 [ext_resource type="Texture2D" uid="uid://ctt67ulxjbb7o" path="res://assets/background/shoot_button.png" id="13_4io4m"]
-[ext_resource type="Texture2D" uid="uid://bkr0bkefpvafs" path="res://assets/background/shark_indicator_hd_sprites.png" id="14_ckyjy"]
+[ext_resource type="Texture2D" path="res://assets/background/shark_indicator_hd_sprites.png" id="14_ckyjy"]
 [ext_resource type="Texture2D" uid="uid://dnvg1wuw74io1" path="res://assets/background/shield_button.png" id="14_lea86"]
 [ext_resource type="Texture2D" uid="uid://cihw4s4mnjdfx" path="res://assets/background/dash_button.png" id="15_3fvel"]
 [ext_resource type="PackedScene" uid="uid://bal1w3088wl23" path="res://scenes/game_pause_screen.tscn" id="15_cjc0f"]
@@ -293,7 +293,7 @@ autoplay = "default"
 frame_progress = 0.991656
 
 [node name="SharkIndicatorTimer" type="Timer" parent="GameManager/SharkManager"]
-wait_time = 2.0
+wait_time = 0.5
 
 [node name="ScoreLabel" type="Label" parent="." groups=["score_label"]]
 offset_left = -154.0
