@@ -23,7 +23,7 @@ var jellies_map = {
 # inital number of sharks
 var nb_sharks = 0
 
-# map of coins range and shark cooldown
+# map of coins range and shark number
 var shark_map = {
 	[0,5]: 0,
 	[6,15]: 1,
@@ -34,6 +34,7 @@ var shark_map = {
 
 func _ready():
 	GameVariables.score = 0
+	GameVariables.has_died = false
 	Engine.time_scale = 1
 	get_tree().paused = false
 	jelly_manager.clear_and_generate_jellies(-1, nb_jellies)
@@ -70,4 +71,3 @@ func update_shark_number():
 		if GameVariables.score >= min_range && GameVariables.score <= max_range:
 			nb_sharks = shark_map[key]
 			print("update shark nb : ", nb_sharks)
-

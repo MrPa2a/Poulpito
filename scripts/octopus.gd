@@ -32,10 +32,10 @@ var progress_bars
 @onready var water_jump_sound = $WaterJumpSound
 @onready var dash_sound = $DashSound
 
-@onready var shoot_button = $"../Controls/ShootButton"
-@onready var shield_button = $"../Controls/ShieldButton"
-@onready var dash_button = $"../Controls/DashButton"
-@onready var magnet_button = $"../Controls/MagnetButton"
+@onready var shoot_button = %ShootButton
+@onready var shield_button = %ShieldButton
+@onready var dash_button = %DashButton
+@onready var magnet_button = %MagnetButton
 
 const BULLET = preload("res://scenes/bullet.tscn")
 const SHIELD = preload("res://scenes/shield.tscn")
@@ -59,14 +59,9 @@ func _physics_process(delta):
 		velocity.y += gravity * delta
 		
 	# Handle wall collision
-	#if ray_cast_left == null || ray_cast_right == null :
 	if ray_cast_right == null :
 		return
-	#if ray_cast_left.is_colliding():
-		#direction = 1
-		#global_scale.y = global_scale.y
-		#scale.x = 1
-	if ray_cast_right.is_colliding():
+	if ray_cast_right.is_colliding() && not GameVariables.has_died:
 		direction *= -1
 		scale.x *= -1
 		velocity.x = direction * SPEED
@@ -74,7 +69,7 @@ func _physics_process(delta):
 		jelly_manager.clear_and_generate_jellies(direction, game_manager.nb_jellies)
 
 	# Handle jump.
-	if Input.is_action_just_pressed("jump"):
+	if Input.is_action_just_pressed("jump") && not GameVariables.has_died:
 		started = true
 		gravity = 200
 		animated_sprite.stop()
@@ -84,7 +79,7 @@ func _physics_process(delta):
 		velocity.x = direction * SPEED
 		
 	# Handle shoot
-	if started && Input.is_action_just_pressed("shoot") && !shoot_on_cd:
+	if started && Input.is_action_just_pressed("shoot") && !shoot_on_cd && not GameVariables.has_died:
 		if direction == -1:
 			marker_2d.rotation_degrees = 180
 		if direction == 1:
@@ -95,7 +90,7 @@ func _physics_process(delta):
 		shoot_timer.timeout.connect(on_shoot_cd_timeout)
 			
 	# Handle shield
-	if started && Input.is_action_just_pressed("shield") && !shield_on_cd:
+	if started && Input.is_action_just_pressed("shield") && !shield_on_cd && not GameVariables.has_died:
 		if !has_node("Shield"):
 			var shield = SHIELD.instantiate()
 			add_child(shield)
@@ -104,7 +99,7 @@ func _physics_process(delta):
 			shield_timer.timeout.connect(on_shield_cd_timeout)
 	
 	# Handle dash
-	if started && Input.is_action_just_pressed("dash") && !dash_on_cd:
+	if started && Input.is_action_just_pressed("dash") && !dash_on_cd && not GameVariables.has_died:
 		animated_sprite.play("dash")
 		dash_sound.play()
 		gravity = 0
@@ -115,7 +110,7 @@ func _physics_process(delta):
 		dash_timer.timeout.connect(on_dash_cd_timeout)
 			
 	# Handle magnet
-	if started && Input.is_action_just_pressed("magnet") && !magnet_on_cd:
+	if started && Input.is_action_just_pressed("magnet") && !magnet_on_cd && not GameVariables.has_died:
 		if !has_node("Magnet"):
 			var magnet = MAGNET.instantiate()
 			add_child(magnet)
