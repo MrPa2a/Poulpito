@@ -32,10 +32,10 @@ var progress_bars
 @onready var water_jump_sound = $WaterJumpSound
 @onready var dash_sound = $DashSound
 
-@onready var shoot_button = $"../Controls/ShootButton"
-@onready var shield_button = $"../Controls/ShieldButton"
-@onready var dash_button = $"../Controls/DashButton"
-@onready var magnet_button = $"../Controls/MagnetButton"
+@onready var shoot_button = %ShootButton
+@onready var shield_button = %ShieldButton
+@onready var dash_button = %DashButton
+@onready var magnet_button = %MagnetButton
 
 const BULLET = preload("res://scenes/bullet.tscn")
 const SHIELD = preload("res://scenes/shield.tscn")
