@@ -71,4 +71,3 @@ func update_shark_number():
 		if GameVariables.score >= min_range && GameVariables.score <= max_range:
 			nb_sharks = shark_map[key]
 			print("update shark nb : ", nb_sharks)
-

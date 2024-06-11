@@ -6,6 +6,10 @@ var jump_input_events
 
 var global_body
 
+func _on_body_exited(body):
+	pass
+
+
 func _on_body_entered(body):
 	global_body = body
 	
@@ -13,11 +17,12 @@ func _on_body_entered(body):
 	if !body.is_in_group("player"):
 		return
 		
-	# only applies if no shield
+	# not apply if has shield
 	if body.has_node("Shield"):
-		#wait and remove shield if had one
+		#wait and remove shield if still had one
 		await get_tree().create_timer(0.3).timeout
-		body.get_node("Shield").queue_free()
+		if body.has_node("Shield"):
+			body.get_node("Shield").queue_free()
 		return
 	
 	GameVariables.has_died = true
@@ -32,6 +37,8 @@ func _on_body_entered(body):
 	# remove jump action
 	jump_input_events = InputMap.action_get_events("jump")
 	InputMap.action_erase_events("jump")
+	
+	# play enemy kill sound
 	var sound_effect = get_parent().get_node("SoundEffect")
 	if sound_effect:
 		sound_effect.play()

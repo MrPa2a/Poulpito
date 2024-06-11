@@ -59,13 +59,8 @@ func _physics_process(delta):
 		velocity.y += gravity * delta
 		
 	# Handle wall collision
-	#if ray_cast_left == null || ray_cast_right == null :
 	if ray_cast_right == null :
 		return
-	#if ray_cast_left.is_colliding():
-		#direction = 1
-		#global_scale.y = global_scale.y
-		#scale.x = 1
 	if ray_cast_right.is_colliding() && not GameVariables.has_died:
 		direction *= -1
 		scale.x *= -1
