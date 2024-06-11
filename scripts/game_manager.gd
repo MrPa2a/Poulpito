@@ -21,11 +21,11 @@ var jellies_map = {
 }
 
 # inital number of sharks
-var nb_sharks = 0
+var nb_sharks = 1
 
-# map of coins range and shark cooldown
+# map of coins range and shark number
 var shark_map = {
-	[0,5]: 0,
+	[0,5]: 1,
 	[6,15]: 1,
 	[16,25]: 2,
 	[26,40]: 3,

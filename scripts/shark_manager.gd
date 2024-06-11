@@ -2,7 +2,9 @@ extends Node2D
 
 @onready var path_right = $Path2DToRight
 @onready var path_left = $Path2DToLeft
+
 @onready var timer = $Timer
+@onready var shark_indicator_timer = $SharkIndicatorTimer
 
 @onready var game_manager = %GameManager
 
@@ -10,6 +12,8 @@ const SHARK = preload("res://scenes/shark.tscn")
 const PATH_FOLLOW = preload("res://scenes/shark_path_follow.tscn")
 
 @export var play = false;
+
+var current_indicators = []
 
 # Current Path2D and PathFollow2D
 var current_paths = []
@@ -38,7 +42,6 @@ func _ready():
 		current_paths_follow.append(new_current_path_follow)
 		current_paths.append(new_path)
 		add_child(new_path)
-	print_tree_pretty()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -60,22 +63,19 @@ func _on_timer_timeout():
 			remove_child(current_path)
 			current_path.queue_free()
 			current_paths.erase(current_path)
-			
-		#for number in range(game_manager.nb_sharks):
-			
 		
 		print("number of sharks to generate :", game_manager.nb_sharks)
+		shark_indicator_timer.start()
 		for number in range(game_manager.nb_sharks):
 			# get random shark path generator
 			var random_node_id = randi_range(1, 2)
 			var current_path = get_child(random_node_id)
 			var new_path = current_path.duplicate()
-			#if random_node_id == 0:
-				#new_path.name = str(new_path.name) + "Left"
-			#else:
-				#new_path.name = str(new_path.name) + "Right"
 			var current_path_follow = new_path.get_child(0)
+			var current_shark_indicator = new_path.get_child(1)
 			apply_pos(new_path, current_path_follow)
+			current_shark_indicator.visible = true
+			current_indicators.append(current_shark_indicator)
 			current_path_follow.play = true
 			current_paths_follow.append(current_path_follow)
 			current_paths.append(new_path)
@@ -96,3 +96,9 @@ func apply_pos(current_path, current_path_follow):
 	else : 
 		new_pos_y = randi_range(right_min_y, right_max_y)
 	current_path.position.y = new_pos_y
+
+
+func _on_shark_indicator_timer_timeout():
+	for current_indicator in current_indicators:
+		current_indicator.visible = false
+		current_indicators.erase(current_indicator)
