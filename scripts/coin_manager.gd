@@ -5,15 +5,17 @@ extends Node2D
 const COIN_SCENE = preload("res://scenes/coin.tscn")
 const COIN_SCRIPT = preload("res://scripts/coin.gd")
 
+@export var double_coin = false
+
 # max and min spawn locations
 const min_x = -70
 const max_x = 70
 const min_y = -150
 const max_y = 150
 
-func generate_coin():
+func generate_coin(is_doubled = false):
 	var coin = COIN_SCENE.instantiate()
-	coin.set_script(COIN_SCRIPT)
+	coin.doubled = is_doubled
 	
 	# generate random position in range
 	var rand_x = randi_range(min_x, max_x)
@@ -29,7 +31,7 @@ func _ready():
 	# remove default coin added to the world
 	var current_coin = get_child(0)
 	current_coin.queue_free()
-	generate_coin()
+	generate_coin(double_coin)
 	
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -37,4 +39,8 @@ func _process(delta):
 	# generate coin if no coin in the world
 	var nb_coins = get_child_count()
 	if nb_coins == 0:
-		generate_coin()
+		generate_coin(double_coin)
+ 
+func change_coins():
+	for coin in get_children():
+		coin.doubled = !coin.doubled

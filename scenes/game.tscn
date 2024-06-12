@@ -304,12 +304,12 @@ position = Vector2(128, -193)
 script = ExtResource("15_pipfd")
 
 [node name="Timer" type="Timer" parent="GameManager/PickableManager"]
-wait_time = 20.0
+wait_time = 5.0
 
 [node name="Pickables" type="Node2D" parent="GameManager/PickableManager"]
 
 [node name="Clock" parent="GameManager/PickableManager/Pickables" instance=ExtResource("16_64dgb")]
-position = Vector2(81, -146)
+position = Vector2(-41, -40)
 
 [node name="ScoreLabel" type="Label" parent="." groups=["score_label"]]
 offset_left = -154.0

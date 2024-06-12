@@ -1,14 +1,17 @@
 extends Node2D
 
 @onready var game_manager = %GameManager
+@onready var coin_manager = %CoinManager
 
 @onready var timer = $Timer
 @onready var pickables = $Pickables
 
 const CLOCK_SCENE = preload("res://scenes/pickable_clock.tscn")
+const DOUBLE_SCENE = preload("res://scenes/pickable_double.tscn")
 
 const PICKABLE_SCENES = [
-	CLOCK_SCENE
+	CLOCK_SCENE,
+	DOUBLE_SCENE
 ]
 
 # max and min spawn locations
@@ -27,6 +30,10 @@ func generate_pickable():
 	# generate random position in range
 	var rand_x = randi_range(min_x, max_x)
 	var rand_y = randi_range(min_y, max_y)
+	while is_colliding_other_coin(rand_x, rand_y):
+		rand_x = randi_range(min_x, max_x)
+		rand_y = randi_range(min_y, max_y)
+	# check if jelly is collinding with other jelly spawn position
 	pickable.position.x = rand_x
 	pickable.position.y = rand_y
 	
@@ -53,3 +60,12 @@ func _on_timer_timeout():
 	timer.stop()
 	if pickables.get_child_count() == 0:
 		generate_pickable()
+
+
+func is_colliding_other_coin(rand_x, rand_y):
+	var coins = coin_manager.get_children()
+	for coin in coins:
+		# if distance between coins is below accepted margin, return colliding
+		if (abs(rand_y - coin.position.y) < 20) || (abs(rand_x - coin.position.x) < 20) :
+			return true
+	return false

@@ -2,9 +2,13 @@ extends Node
 
 @onready var jelly_manager = %JellyManager
 @onready var shark_manager = %SharkManager
+@onready var coin_manager = %CoinManager
+
 @onready var octopus = %Octopus
 
 @onready var label = $"../ScoreLabel"
+
+var double_coin_timer : Timer
 
 # inital number of jellies
 var nb_jellies = 1
@@ -44,8 +48,8 @@ func _ready():
 
 
 # add a point when coin is grabbed, update best score
-func add_point():
-	GameVariables.score += 1
+func add_point(score):
+	GameVariables.score += score
 	if GameVariables.score > GameVariables.best_score:
 		GameVariables.best_score = GameVariables.score
 	label.text = str(GameVariables.score) 
@@ -75,3 +79,26 @@ func update_shark_number():
 
 func reset_cooldown():
 	octopus.reset_all_cooldown()
+
+func double_coin():
+	#if we pickup a double bonus while bonus already applied
+	if double_coin_timer != null && double_coin_timer.time_left > 0:
+		#restart the timer and quit context
+		double_coin_timer.stop()
+		double_coin_timer.start()
+		return
+	
+	coin_manager.double_coin = true
+	coin_manager.change_coins()
+	
+	double_coin_timer = Timer.new()
+	add_child(double_coin_timer)
+	double_coin_timer.wait_time = 5
+	double_coin_timer.one_shot = true
+	double_coin_timer.start()
+	double_coin_timer.timeout.connect(_on_coin_timer_timeout)
+
+func _on_coin_timer_timeout():
+	coin_manager.double_coin = false
+	coin_manager.change_coins()
+	double_coin_timer = null
