@@ -66,6 +66,7 @@ func _physics_process(delta):
 		scale.x *= -1
 		velocity.x = direction * SPEED
 		gravity = 200
+		game_manager.update_jelly_number()
 		jelly_manager.clear_and_generate_jellies(direction, game_manager.nb_jellies)
 
 	# Handle jump.

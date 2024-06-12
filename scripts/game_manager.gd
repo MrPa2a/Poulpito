@@ -65,7 +65,18 @@ func update_jelly_number():
 		var min_range = key[0]
 		var max_range = key[1]
 		if GameVariables.score >= min_range && GameVariables.score <= max_range:
-			nb_jellies = jellies_map[key]
+			var tmp_number = jellies_map[key] 
+			var final_number = tmp_number
+			if tmp_number == 2:
+				var numbers = [tmp_number-1, tmp_number]
+				var weights = [3, 6]
+				final_number = weighted_random(numbers, weights)
+			elif tmp_number >= 3:
+				var numbers = [tmp_number-2, tmp_number-1, tmp_number]
+				var weights = [1, 3, 6]
+				final_number = weighted_random(numbers, weights)
+			nb_jellies = final_number
+			print("update jelly nb : ", nb_jellies)
 
 
 # update time of sharks generation
@@ -93,7 +104,7 @@ func double_coin():
 	
 	double_coin_timer = Timer.new()
 	add_child(double_coin_timer)
-	double_coin_timer.wait_time = 5
+	double_coin_timer.wait_time = 7
 	double_coin_timer.one_shot = true
 	double_coin_timer.start()
 	double_coin_timer.timeout.connect(_on_coin_timer_timeout)
@@ -102,3 +113,14 @@ func _on_coin_timer_timeout():
 	coin_manager.double_coin = false
 	coin_manager.change_coins()
 	double_coin_timer = null
+
+func weighted_random(items, weights):
+	# Accumulate the weights
+	for i in range(1, weights.size()):
+		weights[i] += weights[i - 1]
+	# Generate a random number between 0 and the sum of weights
+	var random = randi_range(0, weights[weights.size() - 1])
+	# Find the index of the first weight that is greater than the random number
+	for j in range(weights.size()):
+		if weights[j] >= random:
+			return items[j]
