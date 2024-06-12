@@ -304,7 +304,7 @@ position = Vector2(128, -193)
 script = ExtResource("15_pipfd")
 
 [node name="Timer" type="Timer" parent="GameManager/PickableManager"]
-wait_time = 5.0
+wait_time = 20.0
 
 [node name="Pickables" type="Node2D" parent="GameManager/PickableManager"]
 
