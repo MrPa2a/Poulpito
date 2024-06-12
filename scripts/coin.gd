@@ -1,6 +1,9 @@
 extends Area2D
 
 @onready var animation_player = $AnimationPlayer
+@onready var animated_sprite_2d = $AnimatedSprite2D
+
+@export var doubled = false;
 
 var game_manager
 
@@ -10,6 +13,11 @@ func _ready():
 	game_manager = get_tree().get_first_node_in_group("game_manager")
 
 func _physics_process(delta):
+	if animated_sprite_2d.animation != "double_coin" && doubled:
+		animated_sprite_2d.animation = "double_coin"
+	elif animated_sprite_2d.animation != "default" && !doubled:
+		animated_sprite_2d.animation = "default"
+		
 	# Get nodes overlapping the coin
 	var nodes = get_overlapping_areas()
 	for node in nodes:
@@ -18,7 +26,8 @@ func _physics_process(delta):
 			position += (node.get_parent().position - position) / magnet_speed
 
 func _on_body_entered(body):
+	var nb_point = 2 if doubled else 1
 	if body.is_in_group("player"):
-		print("+1 coin !")
-		game_manager.add_point()
+		print("+", nb_point, " coin !")
+		game_manager.add_point(nb_point)
 		animation_player.play("pickup_animation")

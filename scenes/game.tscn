@@ -1,4 +1,4 @@
-[gd_scene load_steps=38 format=3 uid="uid://dc6q361jids8s"]
+[gd_scene load_steps=39 format=3 uid="uid://dc6q361jids8s"]
 
 [ext_resource type="Script" path="res://scripts/game_manager.gd" id="1_6wqvh"]
 [ext_resource type="PackedScene" uid="uid://egfwmsktjq5e" path="res://scenes/octopus.tscn" id="1_11wsb"]
@@ -16,14 +16,15 @@
 [ext_resource type="PackedScene" uid="uid://b8oby55fbc41d" path="res://scenes/shark_path_follow.tscn" id="8_lqw4g"]
 [ext_resource type="FontFile" uid="uid://o3bpaisa7noi" path="res://assets/font/PixelOperator8.ttf" id="10_1mdul"]
 [ext_resource type="Texture2D" uid="uid://ctt67ulxjbb7o" path="res://assets/background/shoot_button.png" id="13_4io4m"]
-[ext_resource type="Texture2D" path="res://assets/background/shark_indicator_hd_sprites.png" id="14_ckyjy"]
+[ext_resource type="Texture2D" uid="uid://bkr0bkefpvafs" path="res://assets/background/shark_indicator_hd_sprites.png" id="14_ckyjy"]
 [ext_resource type="Texture2D" uid="uid://dnvg1wuw74io1" path="res://assets/background/shield_button.png" id="14_lea86"]
 [ext_resource type="Texture2D" uid="uid://cihw4s4mnjdfx" path="res://assets/background/dash_button.png" id="15_3fvel"]
 [ext_resource type="PackedScene" uid="uid://bal1w3088wl23" path="res://scenes/game_pause_screen.tscn" id="15_cjc0f"]
+[ext_resource type="Script" path="res://scripts/pickable_manager.gd" id="15_pipfd"]
+[ext_resource type="PackedScene" uid="uid://cetas7w63a6bd" path="res://scenes/pickable_clock.tscn" id="16_64dgb"]
 [ext_resource type="Texture2D" uid="uid://bbk7n3pbdxo7c" path="res://assets/background/magnet_button.png" id="16_wwu62"]
-[ext_resource type="Texture2D" uid="uid://cfw7kxnn5ifie" path="res://assets/background/background_expand.png" id="17_0asrk"]
-[ext_resource type="Texture2D" path="res://assets/background/background_controls_wide.png" id="17_tnou3"]
 [ext_resource type="Texture2D" uid="uid://dsbjk5tmea4sn" path="res://assets/background/wrapper_button.png" id="19_v35wm"]
+[ext_resource type="Texture2D" uid="uid://md7e88tgwgtd" path="res://assets/background/background_at_scale.png" id="25_gxfd5"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_31cx2"]
 texture = ExtResource("2_iv6af")
@@ -67,7 +68,7 @@ texture_region_size = Vector2i(32, 32)
 1:3/0 = 0
 1:3/0/physics_layer_0/linear_velocity = Vector2(0, 0)
 1:3/0/physics_layer_0/angular_velocity = 0.0
-1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 16, -4.75, -1, 2.75, -1, 16, 16)
+1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 16, -2.75, -1, 2, -1.25, 16, 16)
 2:3/0 = 0
 2:3/0/physics_layer_0/linear_velocity = Vector2(0, 0)
 2:3/0/physics_layer_0/angular_velocity = 0.0
@@ -83,7 +84,7 @@ texture_region_size = Vector2i(32, 32)
 1:2/0 = 0
 1:2/0/physics_layer_0/linear_velocity = Vector2(0, 0)
 1:2/0/physics_layer_0/angular_velocity = 0.0
-1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, -4, 2.75, 2.25, 3.25, 16, -16)
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 2.65165, -0.486137, -3.62392, -0.662914)
 
 [sub_resource type="TileSet" id="TileSet_r50ew"]
 tile_size = Vector2i(32, 32)
@@ -175,36 +176,12 @@ position = Vector2(128, -193)
 
 [node name="Backgrounds" type="Node" parent="."]
 
-[node name="BackgroundBotExpand2" type="Sprite2D" parent="Backgrounds"]
-z_index = -10
-z_as_relative = false
-position = Vector2(128, 122)
-scale = Vector2(0.333059, 0.332)
-texture = ExtResource("17_0asrk")
-
-[node name="BackgroundBotExpand" type="Sprite2D" parent="Backgrounds"]
-z_index = -10
-z_as_relative = false
-position = Vector2(128, 73)
-scale = Vector2(0.333059, 0.332)
-texture = ExtResource("17_0asrk")
-
 [node name="SeaBackground" type="Sprite2D" parent="Backgrounds"]
 z_index = -10
 z_as_relative = false
 position = Vector2(162, -193)
 scale = Vector2(0.358796, 0.355324)
 texture = ExtResource("1_wg5lm")
-
-[node name="BackgroundTopExpand" type="Sprite2D" parent="Backgrounds"]
-position = Vector2(125, -410)
-scale = Vector2(0.332, 0.332)
-texture = ExtResource("17_0asrk")
-
-[node name="BackgroundTopExpand2" type="Sprite2D" parent="Backgrounds"]
-position = Vector2(125, -459)
-scale = Vector2(0.332, 0.332)
-texture = ExtResource("17_0asrk")
 
 [node name="Map" type="Node" parent="."]
 
@@ -213,13 +190,13 @@ position = Vector2(128, -9)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Map/KillzoneFloor"]
 position = Vector2(-1, -6)
-polygon = PackedVector2Array(-84, 0, -80, -16, -74, -1, -64, 12, -54, 0, -48, -16, -43, 0, -32, 11, -21, 0, -17, -15, -10, -1, 0, 12, 10, 2, 16, -15, 21, 0, 32, 12, 43, 1, 48, -16, 54, -1, 64, 11, 75, 0, 80, -15, 85, 0, 98, 14, -97, 14)
+polygon = PackedVector2Array(-84, 0, -80, -7, -73, 1, -63, 12, -54, 1, -48, -7, -39, 3, -31, 12, -21, 0, -16, -7, -8, 2, 1, 11, 10, 2, 16, -7, 25, 3, 33, 11, 43, 1, 48, -7, 57, 3, 65, 11, 75, 0, 80, -7, 88, 2, 99, 14, -97, 14)
 
 [node name="KillzoneRoof" parent="Map" instance=ExtResource("4_bbrrr")]
 position = Vector2(128, -376)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Map/KillzoneRoof"]
-polygon = PackedVector2Array(-88, 4, -81, 17, -75, 6, -64, -7, -55, 6, -49, 18, -43, 6, -32, -7, -22, 7, -17, 18, -11, 8, 0, -7, 9, 7, 15, 19, 21, 6, 32, -7, 42, 6, 47, 19, 52, 6, 64, -7, 74, 6, 79, 20, 85, 7, 96, -9, -97, -9)
+polygon = PackedVector2Array(-89, 0, -81, 12, -73, 3, -64, -7, -55, 3, -49, 12, -41, 2, -32, -7, -23, 3, -17, 12, -10, 4, 0, -7, 9, 3, 15, 12, 23, 3, 32, -7, 41, 3, 47, 12, 55, 3, 64, -7, 73, 3, 79, 12, 87, 3, 98, -9, -98, -9)
 
 [node name="TileMap" type="TileMap" parent="Map"]
 position = Vector2(128, -193)
@@ -296,6 +273,19 @@ frame_progress = 0.991656
 [node name="SharkIndicatorTimer" type="Timer" parent="GameManager/SharkManager"]
 wait_time = 0.5
 
+[node name="PickableManager" type="Node2D" parent="GameManager"]
+unique_name_in_owner = true
+position = Vector2(128, -193)
+script = ExtResource("15_pipfd")
+
+[node name="Timer" type="Timer" parent="GameManager/PickableManager"]
+wait_time = 20.0
+
+[node name="Pickables" type="Node2D" parent="GameManager/PickableManager"]
+
+[node name="Clock" parent="GameManager/PickableManager/Pickables" instance=ExtResource("16_64dgb")]
+position = Vector2(-41, -40)
+
 [node name="ScoreLabel" type="Label" parent="." groups=["score_label"]]
 offset_left = -154.0
 offset_top = 50.0
@@ -322,13 +312,8 @@ unique_name_in_owner = true
 
 [node name="Controls" type="Node" parent="."]
 
-[node name="BackgroundControlsWide" type="Sprite2D" parent="Controls"]
-position = Vector2(128, 30.25)
-scale = Vector2(0.355556, 0.352778)
-texture = ExtResource("17_tnou3")
-
 [node name="ShootWrapperButton" type="TouchScreenButton" parent="Controls"]
-position = Vector2(9, 1)
+position = Vector2(9, 19)
 scale = Vector2(0.352941, 0.347059)
 texture_normal = ExtResource("19_v35wm")
 passby_press = true
@@ -379,7 +364,7 @@ horizontal_alignment = 2
 vertical_alignment = 2
 
 [node name="ShieldWrapperButton" type="TouchScreenButton" parent="Controls"]
-position = Vector2(69, 1)
+position = Vector2(69, 19)
 scale = Vector2(0.347059, 0.347059)
 texture_normal = ExtResource("19_v35wm")
 passby_press = true
@@ -430,7 +415,7 @@ horizontal_alignment = 2
 vertical_alignment = 2
 
 [node name="DashWrapperButton" type="TouchScreenButton" parent="Controls"]
-position = Vector2(128, 1)
+position = Vector2(128, 19)
 scale = Vector2(0.352941, 0.347059)
 texture_normal = ExtResource("19_v35wm")
 passby_press = true
@@ -482,7 +467,7 @@ horizontal_alignment = 2
 vertical_alignment = 2
 
 [node name="MagnetWrapperButton" type="TouchScreenButton" parent="Controls"]
-position = Vector2(188, 1)
+position = Vector2(188, 19)
 scale = Vector2(0.352941, 0.347059)
 texture_normal = ExtResource("19_v35wm")
 passby_press = true
@@ -537,15 +522,15 @@ vertical_alignment = 2
 [node name="JumpButton" type="TouchScreenButton" parent="Controls"]
 modulate = Color(0, 0, 0, 0)
 position = Vector2(0, -385)
-scale = Vector2(256, 386)
+scale = Vector2(256, 404)
 texture_normal = SubResource("CanvasTexture_6mnb7")
 passby_press = true
 action = "jump"
 
 [node name="JumpButtonBottom" type="TouchScreenButton" parent="Controls"]
 modulate = Color(0, 0, 0, 0)
-position = Vector2(0, 60)
-scale = Vector2(257, 86)
+position = Vector2(0, 80)
+scale = Vector2(257, 66)
 texture_normal = SubResource("CanvasTexture_6mnb7")
 passby_press = true
 action = "jump"
@@ -554,5 +539,15 @@ action = "jump"
 unique_name_in_owner = true
 scale = Vector2(0.7, 0.7)
 
+[node name="BackgroundAtScale" type="Sprite2D" parent="."]
+position = Vector2(0, -288)
+texture = ExtResource("25_gxfd5")
+flip_v = true
+
+[node name="BackgroundAtScale2" type="Sprite2D" parent="."]
+position = Vector2(0, 288)
+texture = ExtResource("25_gxfd5")
+
 [connection signal="timeout" from="GameManager/SharkManager/Timer" to="GameManager/SharkManager" method="_on_timer_timeout"]
 [connection signal="timeout" from="GameManager/SharkManager/SharkIndicatorTimer" to="GameManager/SharkManager" method="_on_shark_indicator_timer_timeout"]
+[connection signal="timeout" from="GameManager/PickableManager/Timer" to="GameManager/PickableManager" method="_on_timer_timeout"]

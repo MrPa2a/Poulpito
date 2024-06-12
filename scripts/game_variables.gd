@@ -20,7 +20,6 @@ func _ready():
 func load_score():
 	print("Loading...")
 
-	var save_file = FileAccess
 	if not FileAccess.file_exists(file_path):
 		print("Aborting, no savefile")
 		return

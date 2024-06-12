@@ -1,7 +1,8 @@
-[gd_scene load_steps=14 format=3 uid="uid://brhdddsewha1e"]
+[gd_scene load_steps=20 format=3 uid="uid://brhdddsewha1e"]
 
 [ext_resource type="Texture2D" uid="uid://flrjc7wvlxw1" path="res://assets/sprites/coin/coin_gold.png" id="1_0gcpc"]
 [ext_resource type="Script" path="res://scripts/coin.gd" id="1_tbvlg"]
+[ext_resource type="Texture2D" uid="uid://ca3c6nmss4asx" path="res://assets/sprites/coin/coin_red.png" id="3_ftypr"]
 [ext_resource type="AudioStream" uid="uid://bycmhl8jmywjd" path="res://assets/sounds/coin_pickup.wav" id="3_wb5eb"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_f5nap"]
@@ -24,6 +25,26 @@ region = Rect2(48, 0, 16, 16)
 atlas = ExtResource("1_0gcpc")
 region = Rect2(64, 0, 16, 16)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_wks0i"]
+atlas = ExtResource("3_ftypr")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fi3rg"]
+atlas = ExtResource("3_ftypr")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iiqsl"]
+atlas = ExtResource("3_ftypr")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cr2jp"]
+atlas = ExtResource("3_ftypr")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f16wn"]
+atlas = ExtResource("3_ftypr")
+region = Rect2(64, 0, 16, 16)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_5b46d"]
 animations = [{
 "frames": [{
@@ -44,6 +65,26 @@ animations = [{
 }],
 "loop": true,
 "name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wks0i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fi3rg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iiqsl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cr2jp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f16wn")
+}],
+"loop": true,
+"name": &"double_coin",
 "speed": 5.0
 }]
 
@@ -155,11 +196,10 @@ script = ExtResource("1_tbvlg")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_5b46d")
 autoplay = "default"
-frame = 2
-frame_progress = 0.557289
+frame_progress = 0.0352725
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-visibility_layer = 0
+visibility_layer = 2
 shape = SubResource("CircleShape2D_k65vp")
 
 [node name="PickupSound" type="AudioStreamPlayer2D" parent="."]

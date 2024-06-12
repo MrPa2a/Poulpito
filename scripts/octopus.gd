@@ -66,6 +66,7 @@ func _physics_process(delta):
 		scale.x *= -1
 		velocity.x = direction * SPEED
 		gravity = 200
+		game_manager.update_jelly_number()
 		jelly_manager.clear_and_generate_jellies(direction, game_manager.nb_jellies)
 
 	# Handle jump.
@@ -157,22 +158,39 @@ func shoot():
 	bullet.transform = marker_2d.transform
 
 func on_shoot_cd_timeout():
+	reset_shoot_cd()
+
+func reset_shoot_cd():
 	shoot_on_cd = false
 	shoot_timer = null
 	progress_bars[0].value = 0
 	
 func on_shield_cd_timeout():
+	reset_shield_cooldown()
+
+func reset_shield_cooldown():
 	shield_on_cd = false
 	shield_timer = null
 	progress_bars[1].value = 0
 	
 func on_dash_cd_timeout():
+	reset_dash_cooldown()
+	
+func reset_dash_cooldown():
 	dash_on_cd = false
 	dash_timer = null
 	progress_bars[2].value = 0
 
 func on_magnet_cd_timeout():
+	reset_magnet_cooldown()
+	
+func reset_magnet_cooldown():
 	magnet_on_cd = false
 	magnet_timer = null
 	progress_bars[3].value = 0
-	
+
+func reset_all_cooldown():
+	reset_shoot_cd()
+	reset_shield_cooldown()
+	reset_dash_cooldown()
+	reset_magnet_cooldown()
