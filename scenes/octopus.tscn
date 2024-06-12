@@ -5,9 +5,9 @@
 [ext_resource type="Texture2D" uid="uid://btvq16bgm8m2u" path="res://assets/sprites/octopus/Dash.png" id="2_2intt"]
 [ext_resource type="Texture2D" uid="uid://cwkshp10224o8" path="res://assets/sprites/octopus/Walk.png" id="2_l300o"]
 [ext_resource type="Texture2D" uid="uid://o8scwy3omnad" path="res://assets/sprites/octopus/Death.png" id="2_yj2f3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/octopus/Idle_solo.png" id="4_8l6u1"]
+[ext_resource type="Texture2D" uid="uid://iiyyep2i27ia" path="res://assets/sprites/octopus/Idle_solo.png" id="4_8l6u1"]
 [ext_resource type="Script" path="res://scripts/marker.gd" id="5_f8ldl"]
-[ext_resource type="Texture2D" path="res://assets/sprites/octopus/Walk_shifted.png" id="7_27j2y"]
+[ext_resource type="Texture2D" uid="uid://bphh0ool06n36" path="res://assets/sprites/octopus/Walk_shifted.png" id="7_27j2y"]
 [ext_resource type="AudioStream" uid="uid://iyqy0oafihej" path="res://assets/sounds/water_jump.wav" id="8_5k2hv"]
 [ext_resource type="AudioStream" uid="uid://md0qf7t4ojbe" path="res://assets/sounds/dash.mp3" id="11_rfbm0"]
 

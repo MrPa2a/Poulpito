@@ -28,7 +28,7 @@ func generate_coin():
 func _ready():
 	# remove default coin added to the world
 	var current_coin = get_child(0)
-	remove_child(current_coin)
+	current_coin.queue_free()
 	generate_coin()
 	
 

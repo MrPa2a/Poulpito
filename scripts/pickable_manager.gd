@@ -1,0 +1,55 @@
+extends Node2D
+
+@onready var game_manager = %GameManager
+
+@onready var timer = $Timer
+@onready var pickables = $Pickables
+
+const CLOCK_SCENE = preload("res://scenes/pickable_clock.tscn")
+
+const PICKABLE_SCENES = [
+	CLOCK_SCENE
+]
+
+# max and min spawn locations
+const min_x = -70
+const max_x = 70
+const min_y = -150
+const max_y = 150
+
+func get_random_pickable_scene():
+	return PICKABLE_SCENES.pick_random()
+
+func generate_pickable():
+	var random_scene = get_random_pickable_scene()
+	var pickable = random_scene.instantiate()
+	
+	# generate random position in range
+	var rand_x = randi_range(min_x, max_x)
+	var rand_y = randi_range(min_y, max_y)
+	pickable.position.x = rand_x
+	pickable.position.y = rand_y
+	
+	# add coin to the manager
+	pickables.add_child(pickable)
+	
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	# remove default coin added to the world
+	var current_pickable = pickables.get_child(0)
+	pickables.remove_child(current_pickable)
+	timer.start()
+	
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta):
+	# generate coin if no coin in the world
+	var nb_pickables = pickables.get_child_count()
+	if nb_pickables == 0 && timer.time_left == 0:
+		timer.start()
+
+
+func _on_timer_timeout():
+	timer.stop()
+	if pickables.get_child_count() == 0:
+		generate_pickable()

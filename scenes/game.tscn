@@ -1,4 +1,4 @@
-[gd_scene load_steps=38 format=3 uid="uid://dc6q361jids8s"]
+[gd_scene load_steps=40 format=3 uid="uid://dc6q361jids8s"]
 
 [ext_resource type="Script" path="res://scripts/game_manager.gd" id="1_6wqvh"]
 [ext_resource type="PackedScene" uid="uid://egfwmsktjq5e" path="res://scenes/octopus.tscn" id="1_11wsb"]
@@ -16,13 +16,15 @@
 [ext_resource type="PackedScene" uid="uid://b8oby55fbc41d" path="res://scenes/shark_path_follow.tscn" id="8_lqw4g"]
 [ext_resource type="FontFile" uid="uid://o3bpaisa7noi" path="res://assets/font/PixelOperator8.ttf" id="10_1mdul"]
 [ext_resource type="Texture2D" uid="uid://ctt67ulxjbb7o" path="res://assets/background/shoot_button.png" id="13_4io4m"]
-[ext_resource type="Texture2D" path="res://assets/background/shark_indicator_hd_sprites.png" id="14_ckyjy"]
+[ext_resource type="Texture2D" uid="uid://bkr0bkefpvafs" path="res://assets/background/shark_indicator_hd_sprites.png" id="14_ckyjy"]
 [ext_resource type="Texture2D" uid="uid://dnvg1wuw74io1" path="res://assets/background/shield_button.png" id="14_lea86"]
 [ext_resource type="Texture2D" uid="uid://cihw4s4mnjdfx" path="res://assets/background/dash_button.png" id="15_3fvel"]
 [ext_resource type="PackedScene" uid="uid://bal1w3088wl23" path="res://scenes/game_pause_screen.tscn" id="15_cjc0f"]
+[ext_resource type="Script" path="res://scripts/pickable_manager.gd" id="15_pipfd"]
+[ext_resource type="PackedScene" uid="uid://cetas7w63a6bd" path="res://scenes/pickable_clock.tscn" id="16_64dgb"]
 [ext_resource type="Texture2D" uid="uid://bbk7n3pbdxo7c" path="res://assets/background/magnet_button.png" id="16_wwu62"]
 [ext_resource type="Texture2D" uid="uid://cfw7kxnn5ifie" path="res://assets/background/background_expand.png" id="17_0asrk"]
-[ext_resource type="Texture2D" path="res://assets/background/background_controls_wide.png" id="17_tnou3"]
+[ext_resource type="Texture2D" uid="uid://b5ctb6to7kai5" path="res://assets/background/background_controls_wide.png" id="17_tnou3"]
 [ext_resource type="Texture2D" uid="uid://dsbjk5tmea4sn" path="res://assets/background/wrapper_button.png" id="19_v35wm"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_31cx2"]
@@ -296,6 +298,19 @@ frame_progress = 0.991656
 [node name="SharkIndicatorTimer" type="Timer" parent="GameManager/SharkManager"]
 wait_time = 0.5
 
+[node name="PickableManager" type="Node2D" parent="GameManager"]
+unique_name_in_owner = true
+position = Vector2(128, -193)
+script = ExtResource("15_pipfd")
+
+[node name="Timer" type="Timer" parent="GameManager/PickableManager"]
+wait_time = 20.0
+
+[node name="Pickables" type="Node2D" parent="GameManager/PickableManager"]
+
+[node name="Clock" parent="GameManager/PickableManager/Pickables" instance=ExtResource("16_64dgb")]
+position = Vector2(81, -146)
+
 [node name="ScoreLabel" type="Label" parent="." groups=["score_label"]]
 offset_left = -154.0
 offset_top = 50.0
@@ -556,3 +571,4 @@ scale = Vector2(0.7, 0.7)
 
 [connection signal="timeout" from="GameManager/SharkManager/Timer" to="GameManager/SharkManager" method="_on_timer_timeout"]
 [connection signal="timeout" from="GameManager/SharkManager/SharkIndicatorTimer" to="GameManager/SharkManager" method="_on_shark_indicator_timer_timeout"]
+[connection signal="timeout" from="GameManager/PickableManager/Timer" to="GameManager/PickableManager" method="_on_timer_timeout"]

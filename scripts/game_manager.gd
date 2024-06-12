@@ -2,6 +2,7 @@ extends Node
 
 @onready var jelly_manager = %JellyManager
 @onready var shark_manager = %SharkManager
+@onready var octopus = %Octopus
 
 @onready var label = $"../ScoreLabel"
 
@@ -71,3 +72,6 @@ func update_shark_number():
 		if GameVariables.score >= min_range && GameVariables.score <= max_range:
 			nb_sharks = shark_map[key]
 			print("update shark nb : ", nb_sharks)
+
+func reset_cooldown():
+	octopus.reset_all_cooldown()

@@ -155,11 +155,10 @@ script = ExtResource("1_tbvlg")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_5b46d")
 autoplay = "default"
-frame = 2
-frame_progress = 0.557289
+frame_progress = 0.132012
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-visibility_layer = 0
+visibility_layer = 2
 shape = SubResource("CircleShape2D_k65vp")
 
 [node name="PickupSound" type="AudioStreamPlayer2D" parent="."]
