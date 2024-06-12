@@ -82,7 +82,6 @@ func _on_timer_timeout():
 			new_path.add_child(current_path_follow)
 			add_child(new_path)
 	print("after change")
-	print_tree_pretty()
 	timer.start()
 
 
