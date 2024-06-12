@@ -13,7 +13,7 @@ const max_x = 70
 const min_y = -150
 const max_y = 150
 
-func generate_coin(is_doubled = false):
+func generate_coin(is_doubled = false, first_time=false):
 	var coin = COIN_SCENE.instantiate()
 	coin.doubled = is_doubled
 	
@@ -23,6 +23,11 @@ func generate_coin(is_doubled = false):
 	coin.position.x = rand_x
 	coin.position.y = rand_y
 	
+	if first_time:
+		if abs(coin.position.x) - 20 < 0 && abs(coin.position.y) - 20 < 0:
+			coin.position.x = coin.position.x + 20 if coin.position.x > 0 else coin.position.x - 20
+			coin.position.y = coin.position.y + 20 if coin.position.y > 0 else coin.position.y - 20
+	
 	# add coin to the manager
 	add_child(coin)
 	
@@ -31,7 +36,7 @@ func _ready():
 	# remove default coin added to the world
 	var current_coin = get_child(0)
 	current_coin.queue_free()
-	generate_coin(double_coin)
+	generate_coin(double_coin, true)
 	
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

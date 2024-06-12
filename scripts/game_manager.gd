@@ -42,7 +42,6 @@ func _ready():
 	GameVariables.has_died = false
 	Engine.time_scale = 1
 	get_tree().paused = false
-	jelly_manager.clear_and_generate_jellies(-1, nb_jellies)
 	jelly_manager.clear_and_generate_jellies(1, nb_jellies)
 	shark_manager.play = true;
 
