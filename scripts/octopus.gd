@@ -8,16 +8,16 @@ var started = false
 var direction = 1
 
 var shoot_on_cd = false
-var shoot_timer
+var shoot_timer : Timer
 
 var shield_on_cd = false
-var shield_timer
+var shield_timer : Timer
 
 var dash_on_cd = false
-var dash_timer
+var dash_timer : Timer
 
 var magnet_on_cd = false
-var magnet_timer
+var magnet_timer : Timer
 
 var progress_bars
 
@@ -42,6 +42,31 @@ const SHIELD = preload("res://scenes/shield.tscn")
 const MAGNET = preload("res://scenes/magnet.tscn")
 
 func _ready():
+	# handle spell timers
+	shoot_timer = Timer.new()
+	shoot_timer.wait_time = GameVariables.SHOOT_CD
+	shoot_timer.one_shot = true
+	shoot_timer.timeout.connect(on_shoot_cd_timeout)
+	add_child(shoot_timer)
+	
+	shield_timer = Timer.new()
+	shield_timer.wait_time = GameVariables.SHIELD_CD
+	shield_timer.one_shot = true
+	shield_timer.timeout.connect(on_shield_cd_timeout)
+	add_child(shield_timer)
+	
+	dash_timer = Timer.new()
+	dash_timer.wait_time = GameVariables.DASH_CD
+	dash_timer.one_shot = true
+	dash_timer.timeout.connect(on_dash_cd_timeout)
+	add_child(dash_timer)
+	
+	magnet_timer = Timer.new()
+	magnet_timer.wait_time = GameVariables.MAGNET_CD
+	magnet_timer.one_shot = true
+	magnet_timer.timeout.connect(on_magnet_cd_timeout)
+	add_child(magnet_timer)
+	
 	# handle spells texture in spell bar
 	progress_bars = get_tree().get_nodes_in_group("cooldown_bars")
 	progress_bars[0].texture_progress = shoot_button.texture_normal
@@ -87,8 +112,7 @@ func _physics_process(delta):
 			marker_2d.rotation_degrees = 0
 		shoot()
 		shoot_on_cd = true
-		shoot_timer = get_tree().create_timer(GameVariables.SHOOT_CD)
-		shoot_timer.timeout.connect(on_shoot_cd_timeout)
+		shoot_timer.start()
 			
 	# Handle shield
 	if started && Input.is_action_just_pressed("shield") && !shield_on_cd && not GameVariables.has_died:
@@ -96,8 +120,7 @@ func _physics_process(delta):
 			var shield = SHIELD.instantiate()
 			add_child(shield)
 			shield_on_cd = true
-			shield_timer = get_tree().create_timer(GameVariables.SHIELD_CD)
-			shield_timer.timeout.connect(on_shield_cd_timeout)
+			shield_timer.start()
 	
 	# Handle dash
 	if started && Input.is_action_just_pressed("dash") && !dash_on_cd && not GameVariables.has_died:
@@ -107,8 +130,7 @@ func _physics_process(delta):
 		velocity.y = 0
 		velocity.x = direction * SPEED * 3
 		dash_on_cd = true
-		dash_timer = get_tree().create_timer(GameVariables.DASH_CD)
-		dash_timer.timeout.connect(on_dash_cd_timeout)
+		dash_timer.start()
 			
 	# Handle magnet
 	if started && Input.is_action_just_pressed("magnet") && !magnet_on_cd && not GameVariables.has_died:
@@ -116,8 +138,7 @@ func _physics_process(delta):
 			var magnet = MAGNET.instantiate()
 			add_child(magnet)
 			magnet_on_cd = true
-			magnet_timer = get_tree().create_timer(GameVariables.MAGNET_CD)
-			magnet_timer.timeout.connect(on_magnet_cd_timeout)
+			magnet_timer.start()
 	
 	# Handle cooldown display
 	var labels = get_tree().get_nodes_in_group("cooldown_labels")
@@ -140,7 +161,7 @@ func _physics_process(delta):
 			"MagnetButtonLabel":
 				currTimer = magnet_timer
 				currCD = GameVariables.MAGNET_CD
-		if currTimer:
+		if currTimer && currTimer.time_left > 0:
 			label.text = str(int(currTimer.time_left + 1))
 			currBar.value = int((currTimer.time_left / currCD) * 100)
 		else:
@@ -162,7 +183,7 @@ func on_shoot_cd_timeout():
 
 func reset_shoot_cd():
 	shoot_on_cd = false
-	shoot_timer = null
+	shoot_timer.stop()
 	progress_bars[0].value = 0
 	
 func on_shield_cd_timeout():
@@ -170,7 +191,7 @@ func on_shield_cd_timeout():
 
 func reset_shield_cooldown():
 	shield_on_cd = false
-	shield_timer = null
+	shield_timer.stop()
 	progress_bars[1].value = 0
 	
 func on_dash_cd_timeout():
@@ -178,15 +199,16 @@ func on_dash_cd_timeout():
 	
 func reset_dash_cooldown():
 	dash_on_cd = false
-	dash_timer = null
+	dash_timer.stop()
 	progress_bars[2].value = 0
 
 func on_magnet_cd_timeout():
 	reset_magnet_cooldown()
 	
 func reset_magnet_cooldown():
+	print('reset magnet octopus')
 	magnet_on_cd = false
-	magnet_timer = null
+	magnet_timer.stop()
 	progress_bars[3].value = 0
 
 func reset_all_cooldown():

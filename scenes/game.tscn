@@ -278,7 +278,7 @@ unique_name_in_owner = true
 position = Vector2(128, -193)
 script = ExtResource("15_pipfd")
 
-[node name="Timer" type="Timer" parent="GameManager/PickableManager"]
+[node name="PickableTimer" type="Timer" parent="GameManager/PickableManager"]
 wait_time = 20.0
 
 [node name="Pickables" type="Node2D" parent="GameManager/PickableManager"]
@@ -550,4 +550,4 @@ texture = ExtResource("25_gxfd5")
 
 [connection signal="timeout" from="GameManager/SharkManager/Timer" to="GameManager/SharkManager" method="_on_timer_timeout"]
 [connection signal="timeout" from="GameManager/SharkManager/SharkIndicatorTimer" to="GameManager/SharkManager" method="_on_shark_indicator_timer_timeout"]
-[connection signal="timeout" from="GameManager/PickableManager/Timer" to="GameManager/PickableManager" method="_on_timer_timeout"]
+[connection signal="timeout" from="GameManager/PickableManager/PickableTimer" to="GameManager/PickableManager" method="_on_timer_timeout"]

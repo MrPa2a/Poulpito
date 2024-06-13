@@ -3,7 +3,7 @@ extends Node2D
 @onready var game_manager = %GameManager
 @onready var coin_manager = %CoinManager
 
-@onready var timer = $Timer
+@onready var pickable_timer = $PickableTimer
 @onready var pickables = $Pickables
 
 const CLOCK_SCENE = preload("res://scenes/pickable_clock.tscn")
@@ -11,7 +11,7 @@ const DOUBLE_SCENE = preload("res://scenes/pickable_double.tscn")
 
 const PICKABLE_SCENES = [
 	CLOCK_SCENE,
-	DOUBLE_SCENE
+	#DOUBLE_SCENE
 ]
 
 # max and min spawn locations
@@ -45,19 +45,19 @@ func _ready():
 	# remove default coin added to the world
 	var current_pickable = pickables.get_child(0)
 	pickables.remove_child(current_pickable)
-	timer.start()
+	pickable_timer.start()
 	
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	# generate coin if no coin in the world
 	var nb_pickables = pickables.get_child_count()
-	if nb_pickables == 0 && timer.time_left == 0:
-		timer.start()
+	if nb_pickables == 0 && pickable_timer.time_left == 0:
+		pickable_timer.start()
 
 
 func _on_timer_timeout():
-	timer.stop()
+	pickable_timer.stop()
 	if pickables.get_child_count() == 0:
 		generate_pickable()
 
