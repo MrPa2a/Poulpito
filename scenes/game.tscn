@@ -1,4 +1,4 @@
-[gd_scene load_steps=39 format=3 uid="uid://dc6q361jids8s"]
+[gd_scene load_steps=41 format=3 uid="uid://dc6q361jids8s"]
 
 [ext_resource type="Script" path="res://scripts/game_manager.gd" id="1_6wqvh"]
 [ext_resource type="PackedScene" uid="uid://egfwmsktjq5e" path="res://scenes/octopus.tscn" id="1_11wsb"]
@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://b6i4iovj1ysgk" path="res://scenes/ui_buttons_canvas_layer.tscn" id="1_ymq6e"]
 [ext_resource type="Texture2D" uid="uid://m2jtpj6anism" path="res://assets/background/underwater_titles_pixel_art.png" id="2_iv6af"]
 [ext_resource type="PackedScene" uid="uid://cs3wlj72poswh" path="res://scenes/killzone.tscn" id="4_bbrrr"]
+[ext_resource type="Script" path="res://scripts/floor_and-roof_protect.gd" id="5_4lxjy"]
 [ext_resource type="PackedScene" uid="uid://coc8noshsk5pb" path="res://scenes/jellyfish.tscn" id="5_5r36n"]
 [ext_resource type="Script" path="res://scripts/jelly_manager.gd" id="5_hq7u6"]
 [ext_resource type="AudioStream" uid="uid://cbo70ncghlqe" path="res://assets/sounds/touch_spikes.mp3" id="6_e1lh1"]
@@ -25,6 +26,9 @@
 [ext_resource type="Texture2D" uid="uid://bbk7n3pbdxo7c" path="res://assets/background/magnet_button.png" id="16_wwu62"]
 [ext_resource type="Texture2D" uid="uid://dsbjk5tmea4sn" path="res://assets/background/wrapper_button.png" id="19_v35wm"]
 [ext_resource type="Texture2D" uid="uid://md7e88tgwgtd" path="res://assets/background/background_at_scale.png" id="25_gxfd5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0rqhe"]
+size = Vector2(198, 14)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_31cx2"]
 texture = ExtResource("2_iv6af")
@@ -183,6 +187,15 @@ position = Vector2(162, -193)
 scale = Vector2(0.358796, 0.355324)
 texture = ExtResource("1_wg5lm")
 
+[node name="BackgroundTop" type="Sprite2D" parent="Backgrounds"]
+position = Vector2(128, -481)
+texture = ExtResource("25_gxfd5")
+flip_v = true
+
+[node name="BackgroundBottom" type="Sprite2D" parent="Backgrounds"]
+position = Vector2(128, 95)
+texture = ExtResource("25_gxfd5")
+
 [node name="Map" type="Node" parent="."]
 
 [node name="KillzoneFloor" parent="Map" instance=ExtResource("4_bbrrr")]
@@ -192,11 +205,29 @@ position = Vector2(128, -9)
 position = Vector2(-1, -6)
 polygon = PackedVector2Array(-84, 0, -80, -7, -73, 1, -63, 12, -54, 1, -48, -7, -39, 3, -31, 12, -21, 0, -16, -7, -8, 2, 1, 11, 10, 2, 16, -7, 25, 3, 33, 11, 43, 1, 48, -7, 57, 3, 65, 11, 75, 0, 80, -7, 88, 2, 99, 14, -97, 14)
 
+[node name="FloorProtect" type="Area2D" parent="Map/KillzoneFloor"]
+position = Vector2(-128, 9)
+collision_mask = 2
+script = ExtResource("5_4lxjy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/KillzoneFloor/FloorProtect"]
+position = Vector2(128, -8)
+shape = SubResource("RectangleShape2D_0rqhe")
+
 [node name="KillzoneRoof" parent="Map" instance=ExtResource("4_bbrrr")]
 position = Vector2(128, -376)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Map/KillzoneRoof"]
 polygon = PackedVector2Array(-89, 0, -81, 12, -73, 3, -64, -7, -55, 3, -49, 12, -41, 2, -32, -7, -23, 3, -17, 12, -10, 4, 0, -7, 9, 3, 15, 12, 23, 3, 32, -7, 41, 3, 47, 12, 55, 3, 64, -7, 73, 3, 79, 12, 87, 3, 98, -9, -98, -9)
+
+[node name="RoofProtect" type="Area2D" parent="Map/KillzoneRoof"]
+position = Vector2(-128, 9)
+collision_mask = 2
+script = ExtResource("5_4lxjy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/KillzoneRoof/RoofProtect"]
+position = Vector2(128, -8)
+shape = SubResource("RectangleShape2D_0rqhe")
 
 [node name="TileMap" type="TileMap" parent="Map"]
 position = Vector2(128, -193)
@@ -544,15 +575,10 @@ action = "jump"
 unique_name_in_owner = true
 scale = Vector2(0.7, 0.7)
 
-[node name="BackgroundAtScale" type="Sprite2D" parent="."]
-position = Vector2(0, -288)
-texture = ExtResource("25_gxfd5")
-flip_v = true
-
-[node name="BackgroundAtScale2" type="Sprite2D" parent="."]
-position = Vector2(0, 288)
-texture = ExtResource("25_gxfd5")
-
+[connection signal="body_entered" from="Map/KillzoneFloor/FloorProtect" to="Map/KillzoneFloor/FloorProtect" method="_on_body_entered"]
+[connection signal="body_exited" from="Map/KillzoneFloor/FloorProtect" to="Map/KillzoneFloor/FloorProtect" method="_on_body_exited"]
+[connection signal="body_entered" from="Map/KillzoneRoof/RoofProtect" to="Map/KillzoneRoof/RoofProtect" method="_on_body_entered"]
+[connection signal="body_exited" from="Map/KillzoneRoof/RoofProtect" to="Map/KillzoneRoof/RoofProtect" method="_on_body_exited"]
 [connection signal="timeout" from="GameManager/SharkManager/Timer" to="GameManager/SharkManager" method="_on_timer_timeout"]
 [connection signal="timeout" from="GameManager/SharkManager/SharkIndicatorTimer" to="GameManager/SharkManager" method="_on_shark_indicator_timer_timeout"]
 [connection signal="timeout" from="GameManager/PickableManager/PickableSpawnTimer" to="GameManager/PickableManager" method="_on_pickable_spawn_timer_timeout"]
