@@ -14,7 +14,7 @@ const CLOCK_SCENE = preload("res://scenes/pickable_clock.tscn")
 const DOUBLE_SCENE = preload("res://scenes/pickable_double.tscn")
 
 const PICKABLE_SCENES = [
-	#CLOCK_SCENE,
+	CLOCK_SCENE,
 	DOUBLE_SCENE
 ]
 
