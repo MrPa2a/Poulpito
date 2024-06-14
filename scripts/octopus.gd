@@ -7,6 +7,8 @@ var gravity = 200
 var started = false
 var direction = 1
 
+var button_transparent_overlay = null;
+
 var shoot_on_cd = false
 var shoot_timer : Timer
 
@@ -41,6 +43,8 @@ const BULLET = preload("res://scenes/bullet.tscn")
 const SHIELD = preload("res://scenes/shield.tscn")
 const MAGNET = preload("res://scenes/magnet.tscn")
 
+const TRANSPARENT_BLACK_BACKGROUND = preload("res://assets/background/transparent_black_background.png")
+
 func _ready():
 	# handle spell timers
 	shoot_timer = Timer.new()
@@ -66,6 +70,14 @@ func _ready():
 	magnet_timer.one_shot = true
 	magnet_timer.timeout.connect(on_magnet_cd_timeout)
 	add_child(magnet_timer)
+	
+	# handle black transparent texture
+	button_transparent_overlay = TRANSPARENT_BLACK_BACKGROUND
+	
+	shoot_button.get_node('TextureButton').texture_normal = null
+	shield_button.get_node('TextureButton').texture_normal = null
+	dash_button.get_node('TextureButton').texture_normal = null
+	magnet_button.get_node('TextureButton').texture_normal = null
 	
 	# handle spells texture in spell bar
 	progress_bars = get_tree().get_nodes_in_group("cooldown_bars")
@@ -113,6 +125,7 @@ func _physics_process(delta):
 		shoot()
 		shoot_on_cd = true
 		shoot_timer.start()
+		shoot_button.get_node('TextureButton').texture_normal = button_transparent_overlay
 			
 	# Handle shield
 	if started && Input.is_action_just_pressed("shield") && !shield_on_cd && not GameVariables.has_died:
@@ -121,6 +134,7 @@ func _physics_process(delta):
 			add_child(shield)
 			shield_on_cd = true
 			shield_timer.start()
+			shield_button.get_node('TextureButton').texture_normal = button_transparent_overlay
 	
 	# Handle dash
 	if started && Input.is_action_just_pressed("dash") && !dash_on_cd && not GameVariables.has_died:
@@ -131,6 +145,7 @@ func _physics_process(delta):
 		velocity.x = direction * SPEED * 3
 		dash_on_cd = true
 		dash_timer.start()
+		dash_button.get_node('TextureButton').texture_normal = button_transparent_overlay
 			
 	# Handle magnet
 	if started && Input.is_action_just_pressed("magnet") && !magnet_on_cd && not GameVariables.has_died:
@@ -139,6 +154,7 @@ func _physics_process(delta):
 			add_child(magnet)
 			magnet_on_cd = true
 			magnet_timer.start()
+			magnet_button.get_node('TextureButton').texture_normal = button_transparent_overlay
 	
 	# Handle cooldown display
 	var labels = get_tree().get_nodes_in_group("cooldown_labels")
@@ -185,6 +201,7 @@ func reset_shoot_cd():
 	shoot_on_cd = false
 	shoot_timer.stop()
 	progress_bars[0].value = 0
+	shoot_button.get_node("TextureButton").texture_normal = null
 	
 func on_shield_cd_timeout():
 	reset_shield_cooldown()
@@ -193,6 +210,7 @@ func reset_shield_cooldown():
 	shield_on_cd = false
 	shield_timer.stop()
 	progress_bars[1].value = 0
+	shield_button.get_node("TextureButton").texture_normal = null
 	
 func on_dash_cd_timeout():
 	reset_dash_cooldown()
@@ -201,6 +219,7 @@ func reset_dash_cooldown():
 	dash_on_cd = false
 	dash_timer.stop()
 	progress_bars[2].value = 0
+	dash_button.get_node("TextureButton").texture_normal = null
 
 func on_magnet_cd_timeout():
 	reset_magnet_cooldown()
@@ -210,6 +229,7 @@ func reset_magnet_cooldown():
 	magnet_on_cd = false
 	magnet_timer.stop()
 	progress_bars[3].value = 0
+	magnet_button.get_node("TextureButton").texture_normal = null
 
 func reset_all_cooldown():
 	reset_shoot_cd()

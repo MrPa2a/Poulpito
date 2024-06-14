@@ -1,4 +1,4 @@
-[gd_scene load_steps=41 format=3 uid="uid://dc6q361jids8s"]
+[gd_scene load_steps=42 format=3 uid="uid://dc6q361jids8s"]
 
 [ext_resource type="Script" path="res://scripts/game_manager.gd" id="1_6wqvh"]
 [ext_resource type="PackedScene" uid="uid://egfwmsktjq5e" path="res://scenes/octopus.tscn" id="1_11wsb"]
@@ -25,6 +25,7 @@
 [ext_resource type="PackedScene" uid="uid://cetas7w63a6bd" path="res://scenes/pickable_clock.tscn" id="16_64dgb"]
 [ext_resource type="Texture2D" uid="uid://bbk7n3pbdxo7c" path="res://assets/background/magnet_button.png" id="16_wwu62"]
 [ext_resource type="Texture2D" uid="uid://dsbjk5tmea4sn" path="res://assets/background/wrapper_button.png" id="19_v35wm"]
+[ext_resource type="Texture2D" uid="uid://cn65e1dx2tuwv" path="res://assets/background/transparent_black_background.png" id="23_joufs"]
 [ext_resource type="Texture2D" uid="uid://md7e88tgwgtd" path="res://assets/background/background_at_scale.png" id="25_gxfd5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0rqhe"]
@@ -367,6 +368,8 @@ action = "shoot"
 modulate = Color(0.156863, 0.156863, 0.156863, 0.666667)
 offset_right = 174.0
 offset_bottom = 178.0
+texture_normal = ExtResource("23_joufs")
+stretch_mode = 0
 
 [node name="ShootProgressBar" type="TextureProgressBar" parent="Controls/ShootWrapperButton/ShootButton/TextureButton" groups=["cooldown_bars"]]
 layout_mode = 1
@@ -417,7 +420,9 @@ action = "shield"
 [node name="TextureButton" type="TextureButton" parent="Controls/ShieldWrapperButton/ShieldButton"]
 modulate = Color(0.156863, 0.156863, 0.156863, 0.666667)
 offset_right = 174.0
-offset_bottom = 179.0
+offset_bottom = 178.0
+texture_normal = ExtResource("23_joufs")
+stretch_mode = 0
 
 [node name="ShieldProgressBar" type="TextureProgressBar" parent="Controls/ShieldWrapperButton/ShieldButton/TextureButton" groups=["cooldown_bars"]]
 layout_mode = 1
@@ -469,6 +474,8 @@ action = "dash"
 modulate = Color(0.156863, 0.156863, 0.156863, 0.666667)
 offset_right = 174.0
 offset_bottom = 178.0
+texture_normal = ExtResource("23_joufs")
+stretch_mode = 0
 
 [node name="DashProgressBar" type="TextureProgressBar" parent="Controls/DashWrapperButton/DashButton/TextureButton" groups=["cooldown_bars"]]
 layout_mode = 1
@@ -512,7 +519,7 @@ action = "magnet"
 [node name="MagnetButton" type="TouchScreenButton" parent="Controls/MagnetWrapperButton"]
 unique_name_in_owner = true
 position = Vector2(14.1666, 14.1667)
-scale = Vector2(0.814177, 0.779963)
+scale = Vector2(0.814177, 0.794531)
 texture_normal = ExtResource("16_wwu62")
 passby_press = true
 action = "magnet"
@@ -521,6 +528,8 @@ action = "magnet"
 modulate = Color(0.156863, 0.156863, 0.156863, 0.666667)
 offset_right = 174.0
 offset_bottom = 178.0
+texture_normal = ExtResource("23_joufs")
+stretch_mode = 0
 
 [node name="MagnetProgressBar" type="TextureProgressBar" parent="Controls/MagnetWrapperButton/MagnetButton/TextureButton" groups=["cooldown_bars"]]
 layout_mode = 1
