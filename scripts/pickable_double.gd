@@ -1,6 +1,7 @@
 extends Area2D
 
 @onready var animated_sprite_2d = $AnimatedSprite2D
+@onready var animation_player = $AnimationPlayer
 
 var game_manager
 
@@ -11,5 +12,5 @@ func _ready():
 func _on_body_entered(body):
 	if body.is_in_group("player"):
 		print("double_coin")
+		animation_player.play("double_pickup_animation")
 		game_manager.double_coin()
-		queue_free()
