@@ -11,7 +11,7 @@ const DOUBLE_SCENE = preload("res://scenes/pickable_double.tscn")
 
 const PICKABLE_SCENES = [
 	CLOCK_SCENE,
-	#DOUBLE_SCENE
+	DOUBLE_SCENE
 ]
 
 # max and min spawn locations
