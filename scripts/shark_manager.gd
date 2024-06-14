@@ -52,8 +52,6 @@ func _process(delta):
 func _on_timer_timeout():
 	timer.stop()
 	if (play):
-		print("before change")
-		print_tree_pretty()
 		for current_path_follow in current_paths_follow:
 			# remove current shark pathing
 			current_path_follow.queue_free()
@@ -81,7 +79,6 @@ func _on_timer_timeout():
 			current_paths.append(new_path)
 			new_path.add_child(current_path_follow)
 			add_child(new_path)
-	print("after change")
 	timer.start()
 
 

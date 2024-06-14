@@ -23,6 +23,8 @@ GameVariables="*res://scripts/game_variables.gd"
 
 window/size/viewport_width=720
 window/size/viewport_height=1300
+window/size/window_width_override=480
+window/size/window_height_override=1000
 window/stretch/mode="viewport"
 window/stretch/aspect="keep_width"
 window/handheld/orientation=1

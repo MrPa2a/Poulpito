@@ -1,4 +1,4 @@
-[gd_scene load_steps=39 format=3 uid="uid://dc6q361jids8s"]
+[gd_scene load_steps=42 format=3 uid="uid://dc6q361jids8s"]
 
 [ext_resource type="Script" path="res://scripts/game_manager.gd" id="1_6wqvh"]
 [ext_resource type="PackedScene" uid="uid://egfwmsktjq5e" path="res://scenes/octopus.tscn" id="1_11wsb"]
@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://b6i4iovj1ysgk" path="res://scenes/ui_buttons_canvas_layer.tscn" id="1_ymq6e"]
 [ext_resource type="Texture2D" uid="uid://m2jtpj6anism" path="res://assets/background/underwater_titles_pixel_art.png" id="2_iv6af"]
 [ext_resource type="PackedScene" uid="uid://cs3wlj72poswh" path="res://scenes/killzone.tscn" id="4_bbrrr"]
+[ext_resource type="Script" path="res://scripts/floor_and-roof_protect.gd" id="5_4lxjy"]
 [ext_resource type="PackedScene" uid="uid://coc8noshsk5pb" path="res://scenes/jellyfish.tscn" id="5_5r36n"]
 [ext_resource type="Script" path="res://scripts/jelly_manager.gd" id="5_hq7u6"]
 [ext_resource type="AudioStream" uid="uid://cbo70ncghlqe" path="res://assets/sounds/touch_spikes.mp3" id="6_e1lh1"]
@@ -24,7 +25,11 @@
 [ext_resource type="PackedScene" uid="uid://cetas7w63a6bd" path="res://scenes/pickable_clock.tscn" id="16_64dgb"]
 [ext_resource type="Texture2D" uid="uid://bbk7n3pbdxo7c" path="res://assets/background/magnet_button.png" id="16_wwu62"]
 [ext_resource type="Texture2D" uid="uid://dsbjk5tmea4sn" path="res://assets/background/wrapper_button.png" id="19_v35wm"]
+[ext_resource type="Texture2D" uid="uid://cn65e1dx2tuwv" path="res://assets/background/transparent_black_background.png" id="23_joufs"]
 [ext_resource type="Texture2D" uid="uid://md7e88tgwgtd" path="res://assets/background/background_at_scale.png" id="25_gxfd5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0rqhe"]
+size = Vector2(198, 14)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_31cx2"]
 texture = ExtResource("2_iv6af")
@@ -172,8 +177,6 @@ point_count = 2
 [node name="Game" type="Node2D"]
 position = Vector2(128, -193)
 
-[node name="UiButtonsCanvasLayer" parent="." instance=ExtResource("1_ymq6e")]
-
 [node name="Backgrounds" type="Node" parent="."]
 
 [node name="SeaBackground" type="Sprite2D" parent="Backgrounds"]
@@ -182,6 +185,15 @@ z_as_relative = false
 position = Vector2(162, -193)
 scale = Vector2(0.358796, 0.355324)
 texture = ExtResource("1_wg5lm")
+
+[node name="BackgroundTop" type="Sprite2D" parent="Backgrounds"]
+position = Vector2(128, -481)
+texture = ExtResource("25_gxfd5")
+flip_v = true
+
+[node name="BackgroundBottom" type="Sprite2D" parent="Backgrounds"]
+position = Vector2(128, 95)
+texture = ExtResource("25_gxfd5")
 
 [node name="Map" type="Node" parent="."]
 
@@ -192,11 +204,29 @@ position = Vector2(128, -9)
 position = Vector2(-1, -6)
 polygon = PackedVector2Array(-84, 0, -80, -7, -73, 1, -63, 12, -54, 1, -48, -7, -39, 3, -31, 12, -21, 0, -16, -7, -8, 2, 1, 11, 10, 2, 16, -7, 25, 3, 33, 11, 43, 1, 48, -7, 57, 3, 65, 11, 75, 0, 80, -7, 88, 2, 99, 14, -97, 14)
 
+[node name="FloorProtect" type="Area2D" parent="Map/KillzoneFloor"]
+position = Vector2(-128, 9)
+collision_mask = 2
+script = ExtResource("5_4lxjy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/KillzoneFloor/FloorProtect"]
+position = Vector2(128, -8)
+shape = SubResource("RectangleShape2D_0rqhe")
+
 [node name="KillzoneRoof" parent="Map" instance=ExtResource("4_bbrrr")]
 position = Vector2(128, -376)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Map/KillzoneRoof"]
 polygon = PackedVector2Array(-89, 0, -81, 12, -73, 3, -64, -7, -55, 3, -49, 12, -41, 2, -32, -7, -23, 3, -17, 12, -10, 4, 0, -7, 9, 3, 15, 12, 23, 3, 32, -7, 41, 3, 47, 12, 55, 3, 64, -7, 73, 3, 79, 12, 87, 3, 98, -9, -98, -9)
+
+[node name="RoofProtect" type="Area2D" parent="Map/KillzoneRoof"]
+position = Vector2(-128, 9)
+collision_mask = 2
+script = ExtResource("5_4lxjy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/KillzoneRoof/RoofProtect"]
+position = Vector2(128, -8)
+shape = SubResource("RectangleShape2D_0rqhe")
 
 [node name="TileMap" type="TileMap" parent="Map"]
 position = Vector2(128, -193)
@@ -278,10 +308,15 @@ unique_name_in_owner = true
 position = Vector2(128, -193)
 script = ExtResource("15_pipfd")
 
-[node name="Timer" type="Timer" parent="GameManager/PickableManager"]
-wait_time = 20.0
+[node name="PickableSpawnTimer" type="Timer" parent="GameManager/PickableManager"]
+wait_time = 30.0
+
+[node name="PickableDecayTimer" type="Timer" parent="GameManager/PickableManager"]
+wait_time = 10.0
+one_shot = true
 
 [node name="Pickables" type="Node2D" parent="GameManager/PickableManager"]
+unique_name_in_owner = true
 
 [node name="Clock" parent="GameManager/PickableManager/Pickables" instance=ExtResource("16_64dgb")]
 position = Vector2(-41, -40)
@@ -304,22 +339,33 @@ metadata/_edit_use_anchors_ = true
 position = Vector2(0, 25)
 zoom = Vector2(3, 3)
 
-[node name="GameOverScreen" parent="." groups=["ui_screens"] instance=ExtResource("1_dqgfq")]
+[node name="UiElements" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="UiButtonsCanvasLayer" parent="UiElements" instance=ExtResource("1_ymq6e")]
+
+[node name="FullScreenContainer" type="Control" parent="UiElements/UiButtonsCanvasLayer"]
 unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="GamePauseScreen" parent="." groups=["ui_screens"] instance=ExtResource("15_cjc0f")]
+[node name="ShootWrapperButton" type="TouchScreenButton" parent="UiElements/UiButtonsCanvasLayer/FullScreenContainer"]
 unique_name_in_owner = true
-
-[node name="Controls" type="Node" parent="."]
-
-[node name="ShootWrapperButton" type="TouchScreenButton" parent="Controls"]
-position = Vector2(9, 19)
-scale = Vector2(0.352941, 0.347059)
+position = Vector2(19, 1114)
 texture_normal = ExtResource("19_v35wm")
 passby_press = true
 action = "shoot"
 
-[node name="ShootButton" type="TouchScreenButton" parent="Controls/ShootWrapperButton"]
+[node name="ShootButton" type="TouchScreenButton" parent="UiElements/UiButtonsCanvasLayer/FullScreenContainer/ShootWrapperButton"]
 unique_name_in_owner = true
 position = Vector2(14.1667, 14.4068)
 scale = Vector2(0.814176, 0.793182)
@@ -327,12 +373,14 @@ texture_normal = ExtResource("13_4io4m")
 passby_press = true
 action = "shoot"
 
-[node name="TextureButton" type="TextureButton" parent="Controls/ShootWrapperButton/ShootButton"]
+[node name="TextureButton" type="TextureButton" parent="UiElements/UiButtonsCanvasLayer/FullScreenContainer/ShootWrapperButton/ShootButton"]
 modulate = Color(0.156863, 0.156863, 0.156863, 0.666667)
 offset_right = 174.0
 offset_bottom = 178.0
+texture_normal = ExtResource("23_joufs")
+stretch_mode = 0
 
-[node name="ShootProgressBar" type="TextureProgressBar" parent="Controls/ShootWrapperButton/ShootButton/TextureButton" groups=["cooldown_bars"]]
+[node name="ShootProgressBar" type="TextureProgressBar" parent="UiElements/UiButtonsCanvasLayer/FullScreenContainer/ShootWrapperButton/ShootButton/TextureButton" groups=["cooldown_bars"]]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -342,7 +390,7 @@ grow_vertical = 2
 fill_mode = 5
 script = SubResource("GDScript_f1quk")
 
-[node name="MarginContainer" type="MarginContainer" parent="Controls/ShootWrapperButton/ShootButton"]
+[node name="MarginContainer" type="MarginContainer" parent="UiElements/UiButtonsCanvasLayer/FullScreenContainer/ShootWrapperButton/ShootButton"]
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
@@ -354,7 +402,7 @@ grow_horizontal = 0
 grow_vertical = 0
 theme_override_constants/margin_bottom = 0
 
-[node name="ShootButtonLabel" type="Label" parent="Controls/ShootWrapperButton/ShootButton/MarginContainer" groups=["cooldown_labels"]]
+[node name="ShootButtonLabel" type="Label" parent="UiElements/UiButtonsCanvasLayer/FullScreenContainer/ShootWrapperButton/ShootButton/MarginContainer" groups=["cooldown_labels"]]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("10_1mdul")
@@ -363,14 +411,14 @@ text = "0"
 horizontal_alignment = 2
 vertical_alignment = 2
 
-[node name="ShieldWrapperButton" type="TouchScreenButton" parent="Controls"]
-position = Vector2(69, 19)
-scale = Vector2(0.347059, 0.347059)
+[node name="ShieldWrapperButton" type="TouchScreenButton" parent="UiElements/UiButtonsCanvasLayer/FullScreenContainer"]
+unique_name_in_owner = true
+position = Vector2(190, 1114)
 texture_normal = ExtResource("19_v35wm")
 passby_press = true
 action = "shield"
 
-[node name="ShieldButton" type="TouchScreenButton" parent="Controls/ShieldWrapperButton"]
+[node name="ShieldButton" type="TouchScreenButton" parent="UiElements/UiButtonsCanvasLayer/FullScreenContainer/ShieldWrapperButton"]
 unique_name_in_owner = true
 position = Vector2(14.4068, 14.9123)
 scale = Vector2(0.811416, 0.790342)
@@ -378,12 +426,14 @@ texture_normal = ExtResource("14_lea86")
 passby_press = true
 action = "shield"
 
-[node name="TextureButton" type="TextureButton" parent="Controls/ShieldWrapperButton/ShieldButton"]
+[node name="TextureButton" type="TextureButton" parent="UiElements/UiButtonsCanvasLayer/FullScreenContainer/ShieldWrapperButton/ShieldButton"]
 modulate = Color(0.156863, 0.156863, 0.156863, 0.666667)
 offset_right = 174.0
-offset_bottom = 179.0
+offset_bottom = 178.0
+texture_normal = ExtResource("23_joufs")
+stretch_mode = 0
 
-[node name="ShieldProgressBar" type="TextureProgressBar" parent="Controls/ShieldWrapperButton/ShieldButton/TextureButton" groups=["cooldown_bars"]]
+[node name="ShieldProgressBar" type="TextureProgressBar" parent="UiElements/UiButtonsCanvasLayer/FullScreenContainer/ShieldWrapperButton/ShieldButton/TextureButton" groups=["cooldown_bars"]]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -393,7 +443,7 @@ grow_vertical = 2
 fill_mode = 5
 script = SubResource("GDScript_f1quk")
 
-[node name="MarginContainer" type="MarginContainer" parent="Controls/ShieldWrapperButton/ShieldButton"]
+[node name="MarginContainer" type="MarginContainer" parent="UiElements/UiButtonsCanvasLayer/FullScreenContainer/ShieldWrapperButton/ShieldButton"]
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
@@ -405,7 +455,7 @@ grow_horizontal = 0
 grow_vertical = 0
 theme_override_constants/margin_bottom = 0
 
-[node name="ShieldButtonLabel" type="Label" parent="Controls/ShieldWrapperButton/ShieldButton/MarginContainer" groups=["cooldown_labels"]]
+[node name="ShieldButtonLabel" type="Label" parent="UiElements/UiButtonsCanvasLayer/FullScreenContainer/ShieldWrapperButton/ShieldButton/MarginContainer" groups=["cooldown_labels"]]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("10_1mdul")
@@ -414,14 +464,14 @@ text = "0"
 horizontal_alignment = 2
 vertical_alignment = 2
 
-[node name="DashWrapperButton" type="TouchScreenButton" parent="Controls"]
-position = Vector2(128, 19)
-scale = Vector2(0.352941, 0.347059)
+[node name="DashWrapperButton" type="TouchScreenButton" parent="UiElements/UiButtonsCanvasLayer/FullScreenContainer"]
+unique_name_in_owner = true
+position = Vector2(361, 1114)
 texture_normal = ExtResource("19_v35wm")
 passby_press = true
 action = "dash"
 
-[node name="DashButton" type="TouchScreenButton" parent="Controls/DashWrapperButton"]
+[node name="DashButton" type="TouchScreenButton" parent="UiElements/UiButtonsCanvasLayer/FullScreenContainer/DashWrapperButton"]
 unique_name_in_owner = true
 position = Vector2(14.1667, 14.4068)
 scale = Vector2(0.814176, 0.793182)
@@ -429,12 +479,14 @@ texture_normal = ExtResource("15_3fvel")
 passby_press = true
 action = "dash"
 
-[node name="TextureButton" type="TextureButton" parent="Controls/DashWrapperButton/DashButton"]
+[node name="TextureButton" type="TextureButton" parent="UiElements/UiButtonsCanvasLayer/FullScreenContainer/DashWrapperButton/DashButton"]
 modulate = Color(0.156863, 0.156863, 0.156863, 0.666667)
 offset_right = 174.0
 offset_bottom = 178.0
+texture_normal = ExtResource("23_joufs")
+stretch_mode = 0
 
-[node name="DashProgressBar" type="TextureProgressBar" parent="Controls/DashWrapperButton/DashButton/TextureButton" groups=["cooldown_bars"]]
+[node name="DashProgressBar" type="TextureProgressBar" parent="UiElements/UiButtonsCanvasLayer/FullScreenContainer/DashWrapperButton/DashButton/TextureButton" groups=["cooldown_bars"]]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -444,7 +496,7 @@ grow_vertical = 2
 fill_mode = 5
 script = SubResource("GDScript_f1quk")
 
-[node name="MarginContainer" type="MarginContainer" parent="Controls/DashWrapperButton/DashButton"]
+[node name="MarginContainer" type="MarginContainer" parent="UiElements/UiButtonsCanvasLayer/FullScreenContainer/DashWrapperButton/DashButton"]
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
@@ -457,7 +509,7 @@ grow_horizontal = 0
 grow_vertical = 0
 theme_override_constants/margin_bottom = 0
 
-[node name="DashButtonLabel" type="Label" parent="Controls/DashWrapperButton/DashButton/MarginContainer" groups=["cooldown_labels"]]
+[node name="DashButtonLabel" type="Label" parent="UiElements/UiButtonsCanvasLayer/FullScreenContainer/DashWrapperButton/DashButton/MarginContainer" groups=["cooldown_labels"]]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("10_1mdul")
@@ -466,27 +518,29 @@ text = "0"
 horizontal_alignment = 2
 vertical_alignment = 2
 
-[node name="MagnetWrapperButton" type="TouchScreenButton" parent="Controls"]
-position = Vector2(188, 19)
-scale = Vector2(0.352941, 0.347059)
+[node name="MagnetWrapperButton" type="TouchScreenButton" parent="UiElements/UiButtonsCanvasLayer/FullScreenContainer"]
+unique_name_in_owner = true
+position = Vector2(532, 1114)
 texture_normal = ExtResource("19_v35wm")
 passby_press = true
 action = "magnet"
 
-[node name="MagnetButton" type="TouchScreenButton" parent="Controls/MagnetWrapperButton"]
+[node name="MagnetButton" type="TouchScreenButton" parent="UiElements/UiButtonsCanvasLayer/FullScreenContainer/MagnetWrapperButton"]
 unique_name_in_owner = true
 position = Vector2(14.1666, 14.1667)
-scale = Vector2(0.814177, 0.779963)
+scale = Vector2(0.814177, 0.794531)
 texture_normal = ExtResource("16_wwu62")
 passby_press = true
 action = "magnet"
 
-[node name="TextureButton" type="TextureButton" parent="Controls/MagnetWrapperButton/MagnetButton"]
+[node name="TextureButton" type="TextureButton" parent="UiElements/UiButtonsCanvasLayer/FullScreenContainer/MagnetWrapperButton/MagnetButton"]
 modulate = Color(0.156863, 0.156863, 0.156863, 0.666667)
 offset_right = 174.0
 offset_bottom = 178.0
+texture_normal = ExtResource("23_joufs")
+stretch_mode = 0
 
-[node name="MagnetProgressBar" type="TextureProgressBar" parent="Controls/MagnetWrapperButton/MagnetButton/TextureButton" groups=["cooldown_bars"]]
+[node name="MagnetProgressBar" type="TextureProgressBar" parent="UiElements/UiButtonsCanvasLayer/FullScreenContainer/MagnetWrapperButton/MagnetButton/TextureButton" groups=["cooldown_bars"]]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -496,7 +550,7 @@ grow_vertical = 2
 fill_mode = 5
 script = SubResource("GDScript_f1quk")
 
-[node name="MarginContainer" type="MarginContainer" parent="Controls/MagnetWrapperButton/MagnetButton"]
+[node name="MarginContainer" type="MarginContainer" parent="UiElements/UiButtonsCanvasLayer/FullScreenContainer/MagnetWrapperButton/MagnetButton"]
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
@@ -510,7 +564,7 @@ grow_horizontal = 0
 grow_vertical = 0
 theme_override_constants/margin_bottom = 0
 
-[node name="MagnetButtonLabel" type="Label" parent="Controls/MagnetWrapperButton/MagnetButton/MarginContainer" groups=["cooldown_labels"]]
+[node name="MagnetButtonLabel" type="Label" parent="UiElements/UiButtonsCanvasLayer/FullScreenContainer/MagnetWrapperButton/MagnetButton/MarginContainer" groups=["cooldown_labels"]]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("10_1mdul")
@@ -519,35 +573,30 @@ text = "0"
 horizontal_alignment = 2
 vertical_alignment = 2
 
-[node name="JumpButton" type="TouchScreenButton" parent="Controls"]
+[node name="JumpButton" type="TouchScreenButton" parent="UiElements/UiButtonsCanvasLayer/FullScreenContainer"]
+unique_name_in_owner = true
 modulate = Color(0, 0, 0, 0)
-position = Vector2(0, -385)
-scale = Vector2(256, 404)
+position = Vector2(0, 110)
+scale = Vector2(720, 715)
 texture_normal = SubResource("CanvasTexture_6mnb7")
 passby_press = true
 action = "jump"
 
-[node name="JumpButtonBottom" type="TouchScreenButton" parent="Controls"]
-modulate = Color(0, 0, 0, 0)
-position = Vector2(0, 80)
-scale = Vector2(257, 66)
-texture_normal = SubResource("CanvasTexture_6mnb7")
-passby_press = true
-action = "jump"
+[node name="GameOverScreen" parent="." groups=["ui_screens"] instance=ExtResource("1_dqgfq")]
+unique_name_in_owner = true
+
+[node name="GamePauseScreen" parent="." groups=["ui_screens"] instance=ExtResource("15_cjc0f")]
+unique_name_in_owner = true
 
 [node name="Octopus" parent="." instance=ExtResource("1_11wsb")]
 unique_name_in_owner = true
 scale = Vector2(0.7, 0.7)
 
-[node name="BackgroundAtScale" type="Sprite2D" parent="."]
-position = Vector2(0, -288)
-texture = ExtResource("25_gxfd5")
-flip_v = true
-
-[node name="BackgroundAtScale2" type="Sprite2D" parent="."]
-position = Vector2(0, 288)
-texture = ExtResource("25_gxfd5")
-
+[connection signal="body_entered" from="Map/KillzoneFloor/FloorProtect" to="Map/KillzoneFloor/FloorProtect" method="_on_body_entered"]
+[connection signal="body_exited" from="Map/KillzoneFloor/FloorProtect" to="Map/KillzoneFloor/FloorProtect" method="_on_body_exited"]
+[connection signal="body_entered" from="Map/KillzoneRoof/RoofProtect" to="Map/KillzoneRoof/RoofProtect" method="_on_body_entered"]
+[connection signal="body_exited" from="Map/KillzoneRoof/RoofProtect" to="Map/KillzoneRoof/RoofProtect" method="_on_body_exited"]
 [connection signal="timeout" from="GameManager/SharkManager/Timer" to="GameManager/SharkManager" method="_on_timer_timeout"]
 [connection signal="timeout" from="GameManager/SharkManager/SharkIndicatorTimer" to="GameManager/SharkManager" method="_on_shark_indicator_timer_timeout"]
-[connection signal="timeout" from="GameManager/PickableManager/Timer" to="GameManager/PickableManager" method="_on_timer_timeout"]
+[connection signal="timeout" from="GameManager/PickableManager/PickableSpawnTimer" to="GameManager/PickableManager" method="_on_pickable_spawn_timer_timeout"]
+[connection signal="timeout" from="GameManager/PickableManager/PickableDecayTimer" to="GameManager/PickableManager" method="_on_pickable_decay_timer_timeout"]
