@@ -3,16 +3,39 @@ extends CanvasLayer
 @onready var button_sound_play = $TouchScreenButtonSoundPlay
 @onready var button_sound_mute = $TouchScreenButtonSoundMute
 
+@onready var full_screen_container = %FullScreenContainer
+
+@onready var shoot_wrapper_button = %ShootWrapperButton
+@onready var shield_wrapper_button = %ShieldWrapperButton
+@onready var dash_wrapper_button = %DashWrapperButton
+@onready var magnet_wrapper_button = %MagnetWrapperButton
+
+@onready var jump_button = %JumpButton
+
 var music_bus = AudioServer.get_bus_index("Master")
+
+var actual_y_size = null
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	actual_y_size = full_screen_container.size.y
+	set_spellbar_and_jump_position()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
-	pass
+	if actual_y_size != full_screen_container.size.y:
+		actual_y_size = full_screen_container.size.y
+		set_spellbar_and_jump_position()
+		
+func set_spellbar_and_jump_position():
+	var y_pos = full_screen_container.size.y - 190
+	shoot_wrapper_button.position.y = y_pos
+	shield_wrapper_button.position.y = y_pos
+	dash_wrapper_button.position.y = y_pos
+	magnet_wrapper_button.position.y = y_pos
+	jump_button.scale.y = y_pos - 110
 
 
 func _on_touch_screen_button_pause_pressed():
