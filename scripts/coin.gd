@@ -11,7 +11,9 @@ var magnet_speed = 30
 
 func _ready():
 	game_manager = get_tree().get_first_node_in_group("game_manager")
+	animated_sprite_2d.material.set_shader_parameter("flash_opacity", 0)
 
+	
 func _physics_process(delta):
 	if animated_sprite_2d.animation != "double_coin" && doubled:
 		animated_sprite_2d.animation = "double_coin"

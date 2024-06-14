@@ -8,7 +8,7 @@ extends Node
 
 @onready var label = $"../ScoreLabel"
 
-var double_coin_timer : Timer
+@export var double_coin_timer : Timer
 
 # inital number of jellies
 var nb_jellies = 1
@@ -44,7 +44,6 @@ func _ready():
 	get_tree().paused = false
 	jelly_manager.clear_and_generate_jellies(1, nb_jellies)
 	shark_manager.play = true;
-
 
 # add a point when coin is grabbed, update best score
 func add_point(score):

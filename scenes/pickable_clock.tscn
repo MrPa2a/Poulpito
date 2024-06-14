@@ -1,7 +1,13 @@
-[gd_scene load_steps=15 format=3 uid="uid://cetas7w63a6bd"]
+[gd_scene load_steps=20 format=3 uid="uid://cetas7w63a6bd"]
 
 [ext_resource type="Texture2D" uid="uid://cwb16dptyes2o" path="res://assets/sprites/cooldown_pick/cooldown_clock.png" id="1_sr0rv"]
 [ext_resource type="Script" path="res://scripts/pickable_clock.gd" id="1_x6p04"]
+[ext_resource type="Shader" path="res://ressources/shaders/blink.gdshader" id="2_wgekd"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0iixo"]
+shader = ExtResource("2_wgekd")
+shader_parameter/flash_opacity = 1.0
+shader_parameter/flash_color = Color(1, 1, 1, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ch5ov"]
 atlas = ExtResource("1_sr0rv")
@@ -84,16 +90,61 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_m3qu1"]
 radius = 8.0
 
+[sub_resource type="Animation" id="Animation_woawr"]
+resource_name = "blink"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:material:shader_parameter/flash_opacity")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.6, 0.8, 0.9, 1.4, 1.5, 1.7, 1.8, 2.3, 2.4, 2.6, 2.7, 3.2, 3.3, 3.5, 3.6, 3.8, 3.9, 4.1, 4.2, 4.4, 4.5, 4.7, 4.8, 5, 5.1, 5.2, 5.3, 5.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_2y4nf"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:material:shader_parameter/flash_opacity")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7aqrj"]
+_data = {
+"RESET": SubResource("Animation_2y4nf"),
+"blink": SubResource("Animation_woawr")
+}
+
 [node name="Clock" type="Area2D"]
 collision_mask = 2
 script = ExtResource("1_x6p04")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+material = SubResource("ShaderMaterial_0iixo")
 sprite_frames = SubResource("SpriteFrames_otiaf")
 autoplay = "default"
+frame_progress = 0.876648
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
 visibility_layer = 2
 shape = SubResource("CircleShape2D_m3qu1")
+
+[node name="BlinkEffect" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_7aqrj")
+}
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

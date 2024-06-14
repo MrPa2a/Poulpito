@@ -3,14 +3,18 @@ extends Node2D
 @onready var game_manager = %GameManager
 @onready var coin_manager = %CoinManager
 
-@onready var pickable_timer = $PickableTimer
-@onready var pickables = $Pickables
+@onready var pickable_spawn_timer: Timer = $PickableSpawnTimer
+@onready var pickable_decay_timer: Timer = $PickableDecayTimer
+
+@onready var pickables = %Pickables
+
+var default_spawn_time
 
 const CLOCK_SCENE = preload("res://scenes/pickable_clock.tscn")
 const DOUBLE_SCENE = preload("res://scenes/pickable_double.tscn")
 
 const PICKABLE_SCENES = [
-	CLOCK_SCENE,
+	#CLOCK_SCENE,
 	DOUBLE_SCENE
 ]
 
@@ -39,27 +43,32 @@ func generate_pickable():
 	
 	# add coin to the manager
 	pickables.add_child(pickable)
+	pickable_decay_timer.start()
 	
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	# remove default coin added to the world
 	var current_pickable = pickables.get_child(0)
 	pickables.remove_child(current_pickable)
-	pickable_timer.start()
+	default_spawn_time = pickable_spawn_timer.wait_time
+	set_timer_randomness(pickable_spawn_timer)
+	pickable_spawn_timer.start()
 	
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	# generate coin if no coin in the world
 	var nb_pickables = pickables.get_child_count()
-	if nb_pickables == 0 && pickable_timer.time_left == 0:
-		pickable_timer.start()
+	if nb_pickables == 0 && pickable_spawn_timer.time_left == 0:
+		set_timer_randomness(pickable_spawn_timer)
+		pickable_spawn_timer.start()
+	if nb_pickables > 0 && pickable_decay_timer.time_left <= 5 && pickable_decay_timer.time_left >= 4:
+		pickables.get_child(0).get_node("BlinkEffect").play("blink")
 
 
-func _on_timer_timeout():
-	pickable_timer.stop()
-	if pickables.get_child_count() == 0:
-		generate_pickable()
+func set_timer_randomness(timer):
+	var random_spawn_timing = randi_range(default_spawn_time - 10, default_spawn_time + 10)
+	timer.wait_time = random_spawn_timing
 
 
 func is_colliding_other_coin(rand_x, rand_y):
@@ -69,3 +78,17 @@ func is_colliding_other_coin(rand_x, rand_y):
 		if (abs(rand_y - coin.position.y) < 20) || (abs(rand_x - coin.position.x) < 20) :
 			return true
 	return false
+
+
+func _on_pickable_spawn_timer_timeout():
+	pickable_spawn_timer.stop()
+	if pickables.get_child_count() == 0:
+		generate_pickable()
+
+
+func _on_pickable_decay_timer_timeout():
+	pickable_decay_timer.stop()
+	if pickables.get_child(0):
+		pickables.get_child(0).queue_free()
+
+
