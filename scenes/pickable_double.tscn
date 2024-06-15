@@ -1,13 +1,14 @@
-[gd_scene load_steps=24 format=3 uid="uid://oh1ivpxixc4i"]
+[gd_scene load_steps=35 format=3 uid="uid://oh1ivpxixc4i"]
 
 [ext_resource type="Script" path="res://scripts/pickable_double.gd" id="1_vuhx2"]
 [ext_resource type="Texture2D" uid="uid://12clmanfd2nm" path="res://assets/sprites/double_pick/double_coin.png" id="2_8eo4y"]
 [ext_resource type="Shader" path="res://ressources/shaders/blink.gdshader" id="2_ow1d2"]
+[ext_resource type="Texture2D" uid="uid://c3bl3q8nvgp33" path="res://assets/sprites/double_pick/double_coin_red.png" id="4_biy3f"]
 [ext_resource type="AudioStream" uid="uid://cwu4ppbcb6ndu" path="res://assets/sounds/coin-pickup-bonus.mp3" id="4_hwcan"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_0t5sl"]
 shader = ExtResource("2_ow1d2")
-shader_parameter/flash_opacity = 1.0
+shader_parameter/flash_opacity = 0.0
 shader_parameter/flash_color = Color(1, 1, 1, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tuxts"]
@@ -50,6 +51,46 @@ region = Rect2(128, 0, 16, 16)
 atlas = ExtResource("2_8eo4y")
 region = Rect2(144, 0, 16, 16)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_mgiwv"]
+atlas = ExtResource("4_biy3f")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d8cnq"]
+atlas = ExtResource("4_biy3f")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kehjc"]
+atlas = ExtResource("4_biy3f")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6x11f"]
+atlas = ExtResource("4_biy3f")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xtdp6"]
+atlas = ExtResource("4_biy3f")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hiboi"]
+atlas = ExtResource("4_biy3f")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e72x1"]
+atlas = ExtResource("4_biy3f")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ad0bg"]
+atlas = ExtResource("4_biy3f")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_um12o"]
+atlas = ExtResource("4_biy3f")
+region = Rect2(128, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qdbl0"]
+atlas = ExtResource("4_biy3f")
+region = Rect2(144, 0, 16, 16)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_c5git"]
 animations = [{
 "frames": [{
@@ -85,6 +126,41 @@ animations = [{
 }],
 "loop": true,
 "name": &"default",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mgiwv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d8cnq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kehjc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6x11f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xtdp6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hiboi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e72x1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ad0bg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_um12o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qdbl0")
+}],
+"loop": true,
+"name": &"default_red",
 "speed": 7.0
 }]
 
@@ -202,7 +278,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [1.0]
+"values": [0.0]
 }
 
 [sub_resource type="Animation" id="Animation_woawr"]
@@ -234,8 +310,9 @@ script = ExtResource("1_vuhx2")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 material = SubResource("ShaderMaterial_0t5sl")
 sprite_frames = SubResource("SpriteFrames_c5git")
-autoplay = "default"
-frame_progress = 0.182717
+animation = &"default_red"
+autoplay = "default_red"
+frame_progress = 0.467811
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 visible = false
