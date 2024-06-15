@@ -1,10 +1,28 @@
-[gd_scene load_steps=19 format=3 uid="uid://coc8noshsk5pb"]
+[gd_scene load_steps=27 format=3 uid="uid://coc8noshsk5pb"]
 
 [ext_resource type="Texture2D" uid="uid://bvo1rxg0444rf" path="res://assets/sprites/jellyfish/Death.png" id="1_2gw3r"]
 [ext_resource type="Script" path="res://scripts/enemy_death.gd" id="1_ug0r4"]
 [ext_resource type="Texture2D" uid="uid://dob5giudjcrlj" path="res://assets/sprites/jellyfish/Idle.png" id="1_yxe3t"]
 [ext_resource type="PackedScene" uid="uid://cs3wlj72poswh" path="res://scenes/killzone.tscn" id="2_orpvj"]
+[ext_resource type="Texture2D" uid="uid://2wnkpb3rvtid" path="res://assets/sprites/jellyfish/Attack.png" id="2_tptvp"]
+[ext_resource type="Texture2D" uid="uid://c48dng7q0ge12" path="res://assets/sprites/jellyfish/Hurt.png" id="3_ecdyr"]
 [ext_resource type="AudioStream" uid="uid://bd6kihmkw8m4d" path="res://assets/sounds/jelly_zap.mp3" id="5_nx4k1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2x378"]
+atlas = ExtResource("2_tptvp")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w8g6u"]
+atlas = ExtResource("2_tptvp")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8bigr"]
+atlas = ExtResource("2_tptvp")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ejuwt"]
+atlas = ExtResource("2_tptvp")
+region = Rect2(144, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_636nq"]
 atlas = ExtResource("1_2gw3r")
@@ -30,6 +48,14 @@ region = Rect2(192, 0, 48, 48)
 atlas = ExtResource("1_2gw3r")
 region = Rect2(240, 0, 48, 48)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_fouhk"]
+atlas = ExtResource("3_ecdyr")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i1v1h"]
+atlas = ExtResource("3_ecdyr")
+region = Rect2(48, 0, 48, 48)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_3duer"]
 atlas = ExtResource("1_yxe3t")
 region = Rect2(0, 0, 48, 48)
@@ -48,6 +74,23 @@ region = Rect2(144, 0, 48, 48)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_84cue"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2x378")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w8g6u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8bigr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ejuwt")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 10.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_636nq")
@@ -69,6 +112,17 @@ animations = [{
 }],
 "loop": false,
 "name": &"death",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fouhk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i1v1h")
+}],
+"loop": false,
+"name": &"hit",
 "speed": 10.0
 }, {
 "frames": [{
@@ -102,13 +156,14 @@ script = ExtResource("1_ug0r4")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_84cue")
-animation = &"idle"
+animation = &"hit"
 autoplay = "idle"
 
 [node name="Killzone" parent="." instance=ExtResource("2_orpvj")]
 position = Vector2(1, 2)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone"]
+visible = false
 position = Vector2(0, -2)
 shape = SubResource("CapsuleShape2D_uhjs0")
 
@@ -117,6 +172,7 @@ collision_layer = 4
 collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+visible = false
 position = Vector2(1, 1)
 shape = SubResource("CapsuleShape2D_gg2j8")
 

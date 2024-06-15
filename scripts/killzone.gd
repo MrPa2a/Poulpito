@@ -43,6 +43,11 @@ func _on_body_entered(body):
 	if sound_effect:
 		sound_effect.play()
 	
+	# play enemy kill anim
+	var enemy_sprite = get_parent().get_node("AnimatedSprite2D")
+	if enemy_sprite:
+		enemy_sprite.play("attack")
+	
 	print("You died !")
 	Engine.time_scale = 0.5
 	
