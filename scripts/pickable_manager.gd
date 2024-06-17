@@ -88,7 +88,7 @@ func _on_pickable_spawn_timer_timeout():
 
 func _on_pickable_decay_timer_timeout():
 	pickable_decay_timer.stop()
-	if pickables.get_child(0):
+	if pickables.get_child_count() > 0:
 		pickables.get_child(0).queue_free()
 
 

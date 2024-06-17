@@ -79,7 +79,6 @@ func _on_timer_timeout():
 			current_path_follow.play = true
 			current_paths_follow.append(current_path_follow)
 			current_paths.append(new_path)
-			new_path.add_child(current_path_follow)
 			add_child(new_path)
 	timer.start()
 
