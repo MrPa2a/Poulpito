@@ -1,4 +1,4 @@
-[gd_scene load_steps=42 format=3 uid="uid://dc6q361jids8s"]
+[gd_scene load_steps=44 format=3 uid="uid://dc6q361jids8s"]
 
 [ext_resource type="Script" path="res://scripts/game_manager.gd" id="1_6wqvh"]
 [ext_resource type="PackedScene" uid="uid://egfwmsktjq5e" path="res://scenes/octopus.tscn" id="1_11wsb"]
@@ -20,6 +20,7 @@
 [ext_resource type="Texture2D" uid="uid://bkr0bkefpvafs" path="res://assets/background/shark_indicator_hd_sprites.png" id="14_ckyjy"]
 [ext_resource type="Texture2D" uid="uid://dnvg1wuw74io1" path="res://assets/background/shield_button.png" id="14_lea86"]
 [ext_resource type="Texture2D" uid="uid://cihw4s4mnjdfx" path="res://assets/background/dash_button.png" id="15_3fvel"]
+[ext_resource type="Texture2D" uid="uid://ctb2448n7jsxk" path="res://assets/sprites/bullet/bubble.png" id="15_46vcj"]
 [ext_resource type="PackedScene" uid="uid://bal1w3088wl23" path="res://scenes/game_pause_screen.tscn" id="15_cjc0f"]
 [ext_resource type="Script" path="res://scripts/pickable_manager.gd" id="15_pipfd"]
 [ext_resource type="PackedScene" uid="uid://cetas7w63a6bd" path="res://scenes/pickable_clock.tscn" id="16_64dgb"]
@@ -164,6 +165,19 @@ animations = [{
 "speed": 15.0
 }]
 
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_jpgyh"]
+particle_flag_rotate_y = true
+spread = 61.875
+initial_velocity_min = 104.16
+initial_velocity_max = 104.16
+gravity = Vector3(0, -40, 0)
+linear_accel_min = -68.76
+linear_accel_max = -33.34
+radial_accel_min = -29.17
+radial_accel_max = -29.17
+scale_min = 0.08
+scale_max = 0.08
+
 [sub_resource type="Curve2D" id="Curve2D_jv22w"]
 _data = {
 "points": PackedVector2Array(0, 0, 0, 0, 5.5, -157.5, 0, 0, 0, 0, 166, -157.5)
@@ -284,6 +298,17 @@ sprite_frames = SubResource("SpriteFrames_gmd2v")
 autoplay = "default"
 frame_progress = 0.632593
 
+[node name="GPUParticles2D" type="GPUParticles2D" parent="GameManager/SharkManager/Path2DToLeft"]
+self_modulate = Color(1, 1, 1, 0.784314)
+position = Vector2(81.0163, -308.5)
+rotation = -2.27475
+scale = Vector2(0.2, 0.2)
+emitting = false
+amount = 10
+amount_ratio = 0.3339
+process_material = SubResource("ParticleProcessMaterial_jpgyh")
+texture = ExtResource("15_46vcj")
+
 [node name="Path2DToRight" type="Path2D" parent="GameManager/SharkManager"]
 position = Vector2(-10, 605)
 scale = Vector2(2, 2)
@@ -300,8 +325,19 @@ sprite_frames = SubResource("SpriteFrames_gmd2v")
 autoplay = "default"
 frame_progress = 0.991656
 
+[node name="GPUParticles2D" type="GPUParticles2D" parent="GameManager/SharkManager/Path2DToRight"]
+self_modulate = Color(1, 1, 1, 0.784314)
+position = Vector2(36.5, -157.5)
+rotation = -0.972774
+scale = Vector2(0.2, 0.2)
+emitting = false
+amount = 10
+amount_ratio = 0.3339
+process_material = SubResource("ParticleProcessMaterial_jpgyh")
+texture = ExtResource("15_46vcj")
+
 [node name="SharkIndicatorTimer" type="Timer" parent="GameManager/SharkManager"]
-wait_time = 0.5
+wait_time = 1.5
 
 [node name="PickableManager" type="Node2D" parent="GameManager"]
 unique_name_in_owner = true

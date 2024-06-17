@@ -3,6 +3,8 @@ extends Node2D
 var speed = 550
 var dead = false
 
+var first_anim = true;
+
 @onready var hitbox = $Hitbox
 @onready var killzone = $Killzone
 
@@ -19,7 +21,13 @@ func _physics_process(delta):
 			if killzone != null:
 				killzone.get_child(1).disabled = true
 			animated_sprite.stop()
-			animated_sprite.play("death")
+			animated_sprite.play("hit")
 
 func _on_animated_sprite_2d_animation_finished():
-	animated_sprite.visible = false
+	if first_anim && dead:
+		animated_sprite.play("death")
+		first_anim = false
+	elif dead:
+		animated_sprite.visible = false
+	else:
+		animated_sprite.play("idle")

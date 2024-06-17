@@ -122,7 +122,7 @@ func _physics_process(delta):
 			marker_2d.rotation_degrees = 180
 		if direction == 1:
 			marker_2d.rotation_degrees = 0
-		shoot()
+		shoot(direction)
 		shoot_on_cd = true
 		shoot_timer.start()
 		shoot_button.get_node('TextureButton').texture_normal = button_transparent_overlay
@@ -188,8 +188,10 @@ func _physics_process(delta):
 func _on_animated_sprite_2d_animation_finished():
 	animated_sprite.play("fall")
 	
-func shoot():
+func shoot(direction):
 	var bullet = BULLET.instantiate()
+	if direction == -1:
+		bullet.get_node("Sprite2D").flip_v = true
 	marker_2d.position = octopus.position
 	owner.add_child(bullet)
 	bullet.transform = marker_2d.transform

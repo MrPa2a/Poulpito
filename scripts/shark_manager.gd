@@ -70,9 +70,11 @@ func _on_timer_timeout():
 			var current_path = get_child(random_node_id)
 			var new_path = current_path.duplicate()
 			var current_path_follow = new_path.get_child(0)
-			var current_shark_indicator = new_path.get_child(1)
+			#var current_shark_indicator = new_path.get_child(1)
+			var current_shark_indicator = new_path.get_child(2) as GPUParticles2D
 			apply_pos(new_path, current_path_follow)
-			current_shark_indicator.visible = true
+			#current_shark_indicator.visible = true
+			current_shark_indicator.emitting = true
 			current_indicators.append(current_shark_indicator)
 			current_path_follow.play = true
 			current_paths_follow.append(current_path_follow)
@@ -96,5 +98,5 @@ func apply_pos(current_path, current_path_follow):
 
 func _on_shark_indicator_timer_timeout():
 	for current_indicator in current_indicators:
-		current_indicator.queue_free()
+		current_indicator.emitting = false
 	current_indicators = []

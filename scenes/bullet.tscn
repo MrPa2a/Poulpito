@@ -1,8 +1,8 @@
 [gd_scene load_steps=5 format=3 uid="uid://u1dfen0aufrc"]
 
 [ext_resource type="Script" path="res://scripts/bullet.gd" id="1_i4jlk"]
-[ext_resource type="Texture2D" uid="uid://ctb2448n7jsxk" path="res://assets/sprites/bullet/bubble.png" id="2_hlsuu"]
-[ext_resource type="AudioStream" uid="uid://jp8bb8xrkq14" path="res://assets/sounds/shoot_bubble.wav" id="3_t3fm6"]
+[ext_resource type="Texture2D" uid="uid://wh86xqpxbh76" path="res://assets/sprites/bullet/bubble_ink.png" id="2_j0r7p"]
+[ext_resource type="AudioStream" uid="uid://bpl7fu8acumxl" path="res://assets/sounds/new_shoot_bubble.mp3" id="3_y74po"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_yf627"]
 radius = 4.0
@@ -14,12 +14,13 @@ script = ExtResource("1_i4jlk")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 scale = Vector2(0.05, 0.05)
-texture = ExtResource("2_hlsuu")
+texture = ExtResource("2_j0r7p")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
 shape = SubResource("CircleShape2D_yf627")
 
 [node name="BulletSound" type="AudioStreamPlayer2D" parent="."]
-stream = ExtResource("3_t3fm6")
+stream = ExtResource("3_y74po")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
