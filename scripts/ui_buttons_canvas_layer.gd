@@ -21,6 +21,7 @@ func _ready():
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	actual_y_size = full_screen_container.size.y
 	set_spellbar_and_jump_position()
+	mute_sound(GameVariables.muted)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -44,13 +45,24 @@ func _on_touch_screen_button_pause_pressed():
 	get_tree().get_nodes_in_group("ui_screens")[1].visible = true
 
 
+func mute_sound(mute: bool):
+	if mute:
+		button_sound_play.visible = false
+		button_sound_mute.visible = true
+		AudioServer.set_bus_mute(music_bus, true)
+	else:
+		button_sound_play.visible = true
+		button_sound_mute.visible = false
+		AudioServer.set_bus_mute(music_bus, false)
+
+
 func _on_touch_screen_button_sound_play_pressed():
-	button_sound_play.visible = false
-	button_sound_mute.visible = true
-	AudioServer.set_bus_mute(music_bus, true)
+	mute_sound(true)
+	GameVariables.muted = true
+	GameVariables.save_settings()
 
 
 func _on_touch_screen_button_sound_mute_pressed():
-	button_sound_play.visible = true
-	button_sound_mute.visible = false
-	AudioServer.set_bus_mute(music_bus, false)
+	mute_sound(false)
+	GameVariables.muted = false
+	GameVariables.save_settings()

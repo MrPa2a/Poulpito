@@ -16,6 +16,7 @@ func _process(delta):
 
 
 func _on_restart_button_pressed():
+	GameVariables.save_score()
 	get_tree().reload_current_scene()
 
 
