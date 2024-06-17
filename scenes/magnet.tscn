@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://bpkokwa5kcu0s"]
+[gd_scene load_steps=10 format=3 uid="uid://bpkokwa5kcu0s"]
 
 [ext_resource type="Script" path="res://scripts/magnet.gd" id="1_30c41"]
 [ext_resource type="Texture2D" uid="uid://dbe3hxt6jdp0a" path="res://assets/sprites/magnet/idle.png" id="1_tkwon"]
@@ -7,29 +7,36 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_sovn6"]
 radius = 56.1427
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ifumc"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_kv7gr"]
 atlas = ExtResource("1_tkwon")
 region = Rect2(0, 0, 90, 90)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_gtuk4"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_53sit"]
 atlas = ExtResource("1_tkwon")
 region = Rect2(90, 0, 90, 90)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_jwmve"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_djtq8"]
 atlas = ExtResource("1_tkwon")
 region = Rect2(180, 0, 90, 90)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3wht8"]
+atlas = ExtResource("1_tkwon")
+region = Rect2(270, 0, 90, 90)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_vjn2x"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ifumc")
+"texture": SubResource("AtlasTexture_kv7gr")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_gtuk4")
+"texture": SubResource("AtlasTexture_53sit")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_jwmve")
+"texture": SubResource("AtlasTexture_djtq8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3wht8")
 }],
 "loop": true,
 "name": &"default",
@@ -41,6 +48,7 @@ collision_layer = 2
 script = ExtResource("1_30c41")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
+visible = false
 shape = SubResource("CircleShape2D_sovn6")
 
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="."]
@@ -49,6 +57,7 @@ position = Vector2(0, 1.5)
 scale = Vector2(1.4, 1.34444)
 sprite_frames = SubResource("SpriteFrames_vjn2x")
 autoplay = "default"
+frame_progress = 0.68841
 
 [node name="Timer" type="Timer" parent="."]
 
