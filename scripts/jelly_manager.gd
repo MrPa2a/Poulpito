@@ -27,7 +27,7 @@ func generate_enemy_positions(num_enemies):
 	var occupied_cases = []
 
 	while remaining_enemies > 0:
-		var group_size = randi() % min(3, remaining_enemies) + 1
+		var group_size = randi_range(1, min(num_enemies - 1, remaining_enemies))
 		remaining_enemies -= group_size
 
 		var available_cases = get_available_cases(occupied_cases, group_size)
@@ -40,6 +40,9 @@ func generate_enemy_positions(num_enemies):
 				new_group.append(case_y)
 				occupied_cases.append(start_case + i)
 
+			# Marquer la case suivante comme occupée pour assurer l'espacement
+			occupied_cases.append(start_case + group_size)
+
 			positions.append(new_group)
 
 	return positions
@@ -47,14 +50,15 @@ func generate_enemy_positions(num_enemies):
 func get_available_cases(occupied_cases, group_size):
 	var available_cases = []
 
-	for i in range(GRID_SIZE - group_size + 1):
+	for i in range(GRID_SIZE - group_size):
 		var is_available = true
 		for j in range(group_size):
-			if i + j in occupied_cases:
+			if i + j in occupied_cases or i + j + 1 in occupied_cases:
 				is_available = false
 				break
 		if is_available:
 			available_cases.append(i)
+
 	return available_cases
 
 func clear_and_generate_jellies(direction, num_enemies):
