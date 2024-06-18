@@ -207,7 +207,7 @@ tracks/2/keys = {
 }
 
 [sub_resource type="Animation" id="Animation_lp2bp"]
-resource_name = "upgrade_pickup_animation"
+resource_name = "double_pickup_animation"
 length = 0.8
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -263,7 +263,7 @@ tracks/3/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_j23nl"]
 _data = {
 "RESET": SubResource("Animation_883u4"),
-"upgrade_pickup_animation": SubResource("Animation_lp2bp")
+"double_pickup_animation": SubResource("Animation_lp2bp")
 }
 
 [sub_resource type="Animation" id="Animation_2y4nf"]
@@ -304,6 +304,7 @@ _data = {
 }
 
 [node name="Double" type="Area2D"]
+collision_layer = 2
 collision_mask = 2
 script = ExtResource("1_vuhx2")
 

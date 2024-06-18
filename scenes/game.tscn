@@ -27,7 +27,7 @@
 [ext_resource type="Texture2D" uid="uid://bbk7n3pbdxo7c" path="res://assets/background/magnet_button.png" id="16_wwu62"]
 [ext_resource type="Texture2D" uid="uid://dsbjk5tmea4sn" path="res://assets/background/wrapper_button.png" id="19_v35wm"]
 [ext_resource type="Texture2D" uid="uid://cn65e1dx2tuwv" path="res://assets/background/transparent_black_background.png" id="23_joufs"]
-[ext_resource type="Texture2D" uid="uid://byr1ha5vuf6p6" path="res://assets/background/spell_buffed.png" id="23_s17iw"]
+[ext_resource type="Texture2D" path="res://assets/background/spell_buffed.png" id="23_s17iw"]
 [ext_resource type="Texture2D" uid="uid://md7e88tgwgtd" path="res://assets/background/background_at_scale.png" id="25_gxfd5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0rqhe"]

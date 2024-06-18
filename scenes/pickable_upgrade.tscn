@@ -1,9 +1,9 @@
-[gd_scene load_steps=24 format=3 uid="uid://ddsbauk5c2qnw"]
+[gd_scene load_steps=24 format=3 uid="uid://bb0mtgegd040a"]
 
 [ext_resource type="Script" path="res://scripts/pickable_upgrade.gd" id="1_3vtt1"]
 [ext_resource type="Shader" path="res://ressources/shaders/blink.gdshader" id="1_rtpt2"]
-[ext_resource type="Texture2D" uid="uid://b8ox47bi77exa" path="res://assets/sprites/upgrade_pick/upgrade_spell.png" id="2_aerhe"]
-[ext_resource type="AudioStream" uid="uid://bwdseeiau7m8d" path="res://assets/sounds/upgrade-pickup-bonus.mp3" id="3_kt2ki"]
+[ext_resource type="Texture2D" path="res://assets/sprites/upgrade_pick/upgrade_spell.png" id="2_aerhe"]
+[ext_resource type="AudioStream" path="res://assets/sounds/upgrade-pickup-bonus.mp3" id="3_kt2ki"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_r40p2"]
 shader = ExtResource("1_rtpt2")
@@ -228,6 +228,7 @@ _data = {
 }
 
 [node name="Upgrade" type="Area2D"]
+collision_layer = 2
 collision_mask = 2
 script = ExtResource("1_3vtt1")
 
