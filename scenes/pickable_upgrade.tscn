@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3 uid="uid://bb0mtgegd040a"]
+[gd_scene load_steps=24 format=3 uid="uid://bgouiv8clkt26"]
 
 [ext_resource type="Script" path="res://scripts/pickable_upgrade.gd" id="1_3vtt1"]
 [ext_resource type="Shader" path="res://ressources/shaders/blink.gdshader" id="1_rtpt2"]
