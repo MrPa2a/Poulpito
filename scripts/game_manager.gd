@@ -122,3 +122,8 @@ func weighted_random(items, weights):
 	for j in range(weights.size()):
 		if weights[j] >= random:
 			return items[j]
+
+func coin_bomb():
+	print("coin_bomb")
+	coin_manager.coin_bomb()
+

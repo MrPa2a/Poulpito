@@ -207,7 +207,7 @@ tracks/2/keys = {
 }
 
 [sub_resource type="Animation" id="Animation_lp2bp"]
-resource_name = "double_pickup_animation"
+resource_name = "bomb_pickup_animation"
 length = 0.5
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -240,7 +240,7 @@ tracks/2/path = NodePath(".")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0.4),
+"times": PackedFloat32Array(1),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": [],
@@ -263,7 +263,7 @@ tracks/3/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_j23nl"]
 _data = {
 "RESET": SubResource("Animation_883u4"),
-"double_pickup_animation": SubResource("Animation_lp2bp")
+"bomb_pickup_animation": SubResource("Animation_lp2bp")
 }
 
 [sub_resource type="Animation" id="Animation_2y4nf"]

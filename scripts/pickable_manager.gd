@@ -12,10 +12,12 @@ var default_spawn_time
 
 const CLOCK_SCENE = preload("res://scenes/pickable_clock.tscn")
 const DOUBLE_SCENE = preload("res://scenes/pickable_double.tscn")
+const BOMB_SCENE = preload("res://scenes/pickable_bomb.tscn")
 
 const PICKABLE_SCENES = [
 	CLOCK_SCENE,
-	DOUBLE_SCENE
+	DOUBLE_SCENE,
+	BOMB_SCENE
 ]
 
 # max and min spawn locations
