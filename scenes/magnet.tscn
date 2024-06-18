@@ -4,9 +4,6 @@
 [ext_resource type="Texture2D" uid="uid://dbe3hxt6jdp0a" path="res://assets/sprites/magnet/idle.png" id="1_tkwon"]
 [ext_resource type="AudioStream" uid="uid://crckrla7axide" path="res://assets/sounds/magnet.mp3" id="3_bjla7"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_sovn6"]
-radius = 56.1427
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_kv7gr"]
 atlas = ExtResource("1_tkwon")
 region = Rect2(0, 0, 90, 90)
@@ -43,21 +40,23 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_sovn6"]
+radius = 61.0
+
 [node name="Magnet" type="Area2D"]
 collision_layer = 2
 script = ExtResource("1_30c41")
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
-visible = false
-shape = SubResource("CircleShape2D_sovn6")
-
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="."]
 self_modulate = Color(1, 1, 1, 0.0745098)
 position = Vector2(0, 1.5)
-scale = Vector2(1.4, 1.34444)
+scale = Vector2(1.4, 1.4)
 sprite_frames = SubResource("SpriteFrames_vjn2x")
 autoplay = "default"
-frame_progress = 0.68841
+frame_progress = 0.282484
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_sovn6")
 
 [node name="Timer" type="Timer" parent="."]
 

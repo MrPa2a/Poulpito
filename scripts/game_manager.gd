@@ -127,3 +127,5 @@ func coin_bomb():
 	print("coin_bomb")
 	coin_manager.coin_bomb()
 
+func upgrade_spells():
+	octopus.upgrade_spell = true

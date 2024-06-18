@@ -208,6 +208,7 @@ tracks/2/keys = {
 
 [sub_resource type="Animation" id="Animation_2yfe5"]
 resource_name = "pickup_animation"
+length = 0.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true

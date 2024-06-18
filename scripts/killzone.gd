@@ -21,7 +21,7 @@ func _on_body_entered(body):
 	if body.has_node("Shield"):
 		#wait and remove shield if still had one
 		await get_tree().create_timer(0.3).timeout
-		if body.has_node("Shield"):
+		if body.has_node("Shield") && !body.is_upgraded_shield:
 			body.get_node("Shield").queue_free()
 		return
 	

@@ -17,11 +17,13 @@ func _physics_process(delta):
 		# if there is a weapon in area and body not already dead
 		if node.is_in_group("weapons") && !dead:
 			dead = true
-			node.queue_free()
+			if node.name != "Shield" || node.is_upgraded_shield == false:
+				node.queue_free()
 			if killzone != null:
 				killzone.get_child(1).disabled = true
 			animated_sprite.stop()
 			animated_sprite.play("hit")
+
 
 func _on_animated_sprite_2d_animation_finished():
 	if first_anim && dead:
