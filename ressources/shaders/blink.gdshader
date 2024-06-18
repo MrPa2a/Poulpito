@@ -7,6 +7,5 @@ void fragment() {
 	vec4 tex_color = texture(TEXTURE, UV);
     vec3 blended_color = mix(tex_color.rgb, flash_color.rgb, flash_opacity); // Use only the RGB components for blending
 
-	COLOR.rgb = blended_color;
-	COLOR.a = tex_color.a;
+	COLOR.rgb = blended_color; 
 }

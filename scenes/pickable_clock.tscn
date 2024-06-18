@@ -208,6 +208,7 @@ tracks/2/keys = {
 
 [sub_resource type="Animation" id="Animation_2yfe5"]
 resource_name = "pickup_animation"
+length = 0.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -303,6 +304,7 @@ _data = {
 }
 
 [node name="Clock" type="Area2D"]
+collision_layer = 2
 collision_mask = 2
 script = ExtResource("1_x6p04")
 
