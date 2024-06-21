@@ -114,6 +114,7 @@ grow_vertical = 1
 wait_time = 0.3
 one_shot = true
 
+[connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
 [connection signal="pressed" from="FullScreenContainer/CardMarginContainer/CardContainer/ContentMarginContainer/Rows/CenterContainer/RowsButton/RestartButton" to="." method="_on_restart_button_pressed"]
 [connection signal="pressed" from="FullScreenContainer/CardMarginContainer/CardContainer/ContentMarginContainer/Rows/CenterContainer/RowsButton/MenuButton" to="." method="_on_quit_button_pressed"]
 [connection signal="timeout" from="Control/FadeControl/FadeTimer" to="." method="_on_fade_timer_timeout"]

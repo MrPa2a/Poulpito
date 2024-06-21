@@ -1,4 +1,4 @@
-[gd_scene load_steps=46 format=3 uid="uid://dc6q361jids8s"]
+[gd_scene load_steps=47 format=3 uid="uid://dc6q361jids8s"]
 
 [ext_resource type="Script" path="res://scripts/game_manager.gd" id="1_6wqvh"]
 [ext_resource type="PackedScene" uid="uid://egfwmsktjq5e" path="res://scenes/octopus.tscn" id="1_11wsb"]
@@ -29,6 +29,7 @@
 [ext_resource type="Texture2D" uid="uid://cn65e1dx2tuwv" path="res://assets/background/transparent_black_background.png" id="23_joufs"]
 [ext_resource type="Texture2D" path="res://assets/background/spell_buffed.png" id="23_s17iw"]
 [ext_resource type="Texture2D" uid="uid://md7e88tgwgtd" path="res://assets/background/background_at_scale.png" id="25_gxfd5"]
+[ext_resource type="PackedScene" uid="uid://dh8x6eusl1ur" path="res://scenes/game_high_score_screen.tscn" id="30_45plf"]
 [ext_resource type="PackedScene" uid="uid://cim7inv77yl75" path="res://scenes/fade_scene_transition.tscn" id="30_h82hb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0rqhe"]
@@ -648,6 +649,9 @@ offset_right = 2.0
 unique_name_in_owner = true
 
 [node name="GamePauseScreen" parent="." groups=["ui_screens"] instance=ExtResource("15_cjc0f")]
+unique_name_in_owner = true
+
+[node name="GameHighScoreScreen" parent="." groups=["ui_screens"] instance=ExtResource("30_45plf")]
 unique_name_in_owner = true
 
 [node name="Octopus" parent="." instance=ExtResource("1_11wsb")]

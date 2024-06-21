@@ -70,5 +70,5 @@ func _on_timer_timeout():
 		global_body.queue_free()
 		
 	Engine.time_scale = 1.0
-		
+
 	get_tree().get_nodes_in_group("ui_screens")[0].visible = true

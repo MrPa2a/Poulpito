@@ -2,6 +2,7 @@ extends CanvasLayer
 
 @onready var fade_control = $Container/FadeControl
 @onready var fade_timer = $Container/FadeControl/FadeTimer
+@onready var leaderboard_ui = %LeaderboardUI
 
 var button_pressed = null
 
@@ -45,3 +46,11 @@ func _on_fade_timer_timeout():
 	else:
 		print('fade control visible false')
 		fade_control.visible = false
+
+
+func _on_leaderboard_button_pressed():
+	leaderboard_ui.show()
+
+
+func _on_close_button_pressed():
+	leaderboard_ui.hide()
