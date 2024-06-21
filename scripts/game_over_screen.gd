@@ -6,9 +6,6 @@ extends CanvasLayer
 @onready var control = $Control
 @onready var fade_control = $Control/FadeControl
 @onready var fade_timer = $Control/FadeControl/FadeTimer
-@onready var ui_buttons_canvas_layer = %UiButtonsCanvasLayer
-
-@onready var full_screen_container = %FullScreenContainer
 
 func _ready():
 	process_mode = Node.PROCESS_MODE_ALWAYS
