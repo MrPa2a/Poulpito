@@ -7,8 +7,10 @@ extends Node2D
 @onready var pickable_decay_timer: Timer = $PickableDecayTimer
 
 @onready var pickables = %Pickables
+@onready var octopus = %Octopus
 
 var default_spawn_time
+var has_started = false
 
 const CLOCK_SCENE = preload("res://scenes/pickable_clock.tscn")
 const DOUBLE_SCENE = preload("res://scenes/pickable_double.tscn")
@@ -56,14 +58,13 @@ func _ready():
 	pickables.remove_child(current_pickable)
 	default_spawn_time = pickable_spawn_timer.wait_time
 	set_timer_randomness(pickable_spawn_timer)
-	pickable_spawn_timer.start()
 	
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
-	# generate coin if no coin in the world
+	# generate pickable if no coin in the world
 	var nb_pickables = pickables.get_child_count()
-	if nb_pickables == 0 && pickable_spawn_timer.time_left == 0:
+	if nb_pickables == 0 && pickable_spawn_timer.time_left == 0 && has_started:
 		set_timer_randomness(pickable_spawn_timer)
 		pickable_spawn_timer.start()
 	if nb_pickables > 0 && pickable_decay_timer.time_left <= 5 && pickable_decay_timer.time_left >= 4:
@@ -96,3 +97,7 @@ func _on_pickable_decay_timer_timeout():
 		pickables.get_child(0).queue_free()
 
 
+func _on_octopus_started():
+	print("pickable timer started")
+	pickable_spawn_timer.start()
+	has_started = true

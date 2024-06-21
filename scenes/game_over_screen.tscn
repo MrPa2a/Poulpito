@@ -1,9 +1,10 @@
-[gd_scene load_steps=6 format=3 uid="uid://dem3cc87oh5b4"]
+[gd_scene load_steps=7 format=3 uid="uid://dem3cc87oh5b4"]
 
 [ext_resource type="FontFile" uid="uid://84or4n718anx" path="res://assets/font/PixelOperator8-Bold.ttf" id="1_06pdn"]
 [ext_resource type="Texture2D" uid="uid://diqtyddl2ayak" path="res://assets/background/menu_background.png" id="1_i766s"]
 [ext_resource type="Script" path="res://scripts/game_over_screen.gd" id="1_oahhy"]
 [ext_resource type="FontFile" uid="uid://o3bpaisa7noi" path="res://assets/font/PixelOperator8.ttf" id="3_0itwu"]
+[ext_resource type="PackedScene" uid="uid://cim7inv77yl75" path="res://scenes/fade_scene_transition.tscn" id="5_i6m2l"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_drr70"]
 texture = ExtResource("1_i766s")
@@ -82,12 +83,37 @@ theme_override_fonts/font = ExtResource("3_0itwu")
 theme_override_font_sizes/font_size = 24
 text = "  RESTART  "
 
-[node name="QuitButton" type="Button" parent="FullScreenContainer/CardMarginContainer/CardContainer/ContentMarginContainer/Rows/CenterContainer/RowsButton"]
+[node name="MenuButton" type="Button" parent="FullScreenContainer/CardMarginContainer/CardContainer/ContentMarginContainer/Rows/CenterContainer/RowsButton"]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_0itwu")
 theme_override_font_sizes/font_size = 24
-text = "QUIT"
+text = "MENU"
+
+[node name="Control" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="FadeControl" parent="Control" instance=ExtResource("5_i6m2l")]
+visible = false
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_right = 724.0
+offset_bottom = 1600.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="FadeTimer" type="Timer" parent="Control/FadeControl"]
+wait_time = 0.3
+one_shot = true
 
 [connection signal="pressed" from="FullScreenContainer/CardMarginContainer/CardContainer/ContentMarginContainer/Rows/CenterContainer/RowsButton/RestartButton" to="." method="_on_restart_button_pressed"]
-[connection signal="pressed" from="FullScreenContainer/CardMarginContainer/CardContainer/ContentMarginContainer/Rows/CenterContainer/RowsButton/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="FullScreenContainer/CardMarginContainer/CardContainer/ContentMarginContainer/Rows/CenterContainer/RowsButton/MenuButton" to="." method="_on_quit_button_pressed"]
+[connection signal="timeout" from="Control/FadeControl/FadeTimer" to="." method="_on_fade_timer_timeout"]

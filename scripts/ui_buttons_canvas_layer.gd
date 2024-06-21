@@ -12,12 +12,15 @@ extends CanvasLayer
 
 @onready var jump_button = %JumpButton
 
+@onready var fade_control = $FullScreenContainer/FadeControl
+
 var music_bus = AudioServer.get_bus_index("Master")
 
 var actual_y_size = null
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	fade_control.get_node("AnimationPlayer").play("fade_out")
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	actual_y_size = full_screen_container.size.y
 	set_spellbar_and_jump_position()

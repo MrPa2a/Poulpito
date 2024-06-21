@@ -3,6 +3,13 @@ extends CanvasLayer
 @onready var score_label = %ScoreLabel
 @onready var best_score_label = %BestScoreLabel
 
+@onready var control = $Control
+@onready var fade_control = $Control/FadeControl
+@onready var fade_timer = $Control/FadeControl/FadeTimer
+@onready var ui_buttons_canvas_layer = %UiButtonsCanvasLayer
+
+@onready var full_screen_container = %FullScreenContainer
+
 func _ready():
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	visible = false
@@ -22,4 +29,11 @@ func _on_restart_button_pressed():
 
 func _on_quit_button_pressed():
 	GameVariables.save_score()
-	get_tree().quit()
+	control.show()
+	fade_control.show()
+	fade_timer.start()
+	fade_control.get_node("AnimationPlayer").play("fade_in")
+
+
+func _on_fade_timer_timeout():
+	get_tree().change_scene_to_file("res://scenes/main_menu_screen.tscn")

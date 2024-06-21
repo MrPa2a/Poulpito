@@ -3,7 +3,7 @@ extends Node2D
 @onready var path_right = $Path2DToRight
 @onready var path_left = $Path2DToLeft
 
-@onready var timer = $Timer
+@onready var shark_spawn_timer = $SharkSpawnTimer
 @onready var shark_indicator_timer = $SharkIndicatorTimer
 
 @onready var game_manager = %GameManager
@@ -27,9 +27,10 @@ const right_max_y = 605
 const left_min_y = 620
 const left_max_y = 920
 
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	timer.wait_time = GameVariables.SHARK_CD
+	shark_spawn_timer.wait_time = GameVariables.SHARK_CD
 	# get a random shark generator (left or right)
 	for number in range(game_manager.nb_sharks):
 		var random_node_id = randi_range(1, 2)
@@ -50,7 +51,7 @@ func _process(delta):
 
 
 func _on_timer_timeout():
-	timer.stop()
+	shark_spawn_timer.stop()
 	if (play):
 		for current_path_follow in current_paths_follow:
 			# remove current shark pathing
@@ -80,7 +81,7 @@ func _on_timer_timeout():
 			current_paths_follow.append(current_path_follow)
 			current_paths.append(new_path)
 			add_child(new_path)
-	timer.start()
+	shark_spawn_timer.start()
 
 
 # apply new position to the slected shark path
@@ -99,3 +100,8 @@ func _on_shark_indicator_timer_timeout():
 	for current_indicator in current_indicators:
 		current_indicator.emitting = false
 	current_indicators = []
+
+
+func _on_octopus_octopus_started():
+	print("shark timer started")
+	shark_spawn_timer.start()

@@ -4,6 +4,7 @@ const SPEED = 70.0
 const JUMP_VELOCITY = -120.0
 var gravity = 200
 
+signal octopus_started
 var started = false
 var direction = 1
 var upgrade_spell = false
@@ -120,7 +121,9 @@ func _physics_process(delta):
 
 	# Handle jump.
 	if Input.is_action_just_pressed("jump") && not GameVariables.has_died:
-		started = true
+		if started == false:
+			octopus_started.emit()
+			started = true
 		gravity = 200
 		animated_sprite.stop()
 		animated_sprite.play("jump")
