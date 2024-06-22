@@ -43,5 +43,8 @@ func _on_visibility_changed():
 		score_label.text = "Score : " + str(score)
 		best_score_label.text = "Best score : " + str(best_score)
 		
+		# send analytics
+		CustomAnalytics.new_played_game()
+		
 		if best_score == score && visible:
 			get_tree().get_nodes_in_group("ui_screens")[2].visible = true

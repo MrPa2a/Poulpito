@@ -23,6 +23,8 @@ func _on_resume_button_pressed():
 
 func _on_quit_button_pressed():
 	GameVariables.save_score()
+	# send analytics
+	CustomAnalytics.new_played_game()
 	get_tree().paused = false
 	control.show()
 	fade_control.show()
@@ -31,6 +33,9 @@ func _on_quit_button_pressed():
 
 
 func _on_restart_button_pressed():
+	# send analytics
+	CustomAnalytics.new_played_game()
+	
 	get_tree().paused = false
 	get_tree().reload_current_scene()
 

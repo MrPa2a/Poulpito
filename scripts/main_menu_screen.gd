@@ -42,6 +42,7 @@ func _on_fade_timer_timeout():
 	if button_pressed == "play":
 		get_tree().change_scene_to_file("res://scenes/game.tscn")
 	elif button_pressed == "quit":
+		await Analytics.handle_exit()
 		get_tree().quit()
 	else:
 		print('fade control visible false')

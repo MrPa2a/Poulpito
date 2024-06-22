@@ -30,4 +30,7 @@ func _on_body_entered(body):
 	if body.is_in_group("player"):
 		print("+", nb_point, " coin !")
 		game_manager.add_point(nb_point)
+		CustomAnalytics.natural_earn_coin_count += 1
+		if doubled:
+			CustomAnalytics.double_earn_coin_count += 1
 		animation_player.play("pickup_animation")

@@ -70,8 +70,13 @@ func coin_bomb():
 			coin.get_node("BlinkEffect").play("blink")
 	await get_tree().create_timer(3).timeout
 	
+	var pickup_coins_from_bomb = 0
+	var remaining_coins_from_bomb = 0
 	# remove coins
 	for coin in current_coins:
 		if is_instance_valid(coin):
 			coin.queue_free()
+			remaining_coins_from_bomb += 1
+	pickup_coins_from_bomb = 10 - remaining_coins_from_bomb
+	CustomAnalytics.bomb_earn_coin_count += pickup_coins_from_bomb
 	current_coins = []
