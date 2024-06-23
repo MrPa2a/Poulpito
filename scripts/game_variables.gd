@@ -3,11 +3,16 @@ extends Node
 const file_path = "user://savefile.save"
 const score_file_path = "user://score.save"
 const setting_file_path = "user://setting.save"
+const player_file_path = "user://player.save"
+
+const leaderboard_id = "poulpito-poulpito-leader-TaF5"
 
 @export var has_died = false
 
 @export var score = 0
 @export var best_score = 0
+
+@export var player_name = ""
 
 @export var muted = false;
 
@@ -20,6 +25,7 @@ const setting_file_path = "user://setting.save"
 
 func _ready():
 	load_score()
+	load_player()
 	load_settings()
 
 func load_score():
@@ -34,14 +40,15 @@ func load_score():
 		old_score_file.close()
 	else :
 		var score_file = FileAccess.open(score_file_path, FileAccess.READ)
-		best_score = score_file.get_var(best_score)
+		best_score = score_file.get_32()
 		score_file.close()
+
 
 func save_score():
 	print("Saving score...")
 
 	var score_file = FileAccess.open(score_file_path, FileAccess.WRITE)
-	score_file.store_var(best_score)
+	score_file.store_32(best_score)
 	score_file.close()
 
 func load_settings():
@@ -52,7 +59,7 @@ func load_settings():
 		return
 
 	var setting_file = FileAccess.open(setting_file_path, FileAccess.READ)
-	muted = setting_file.get_var(muted)
+	muted = setting_file.get_var()
 	print("is muted from settings : ", muted)
 	setting_file.close()
 
@@ -62,3 +69,33 @@ func save_settings():
 	var setting_file = FileAccess.open(setting_file_path, FileAccess.WRITE)
 	setting_file.store_var(muted)
 	setting_file.close()
+
+func load_player():
+	print("Loading player data...")
+
+	if not FileAccess.file_exists(player_file_path):
+		print("Aborting, no savefile")
+		return
+
+	var player_file = FileAccess.open(player_file_path, FileAccess.READ)
+	player_name = player_file.get_as_text()
+	print("player name from settings : ", player_name)
+	player_file.close()
+
+func save_player():
+	print("Saving player data...")
+
+	var player_file = FileAccess.open(player_file_path, FileAccess.WRITE)
+	player_file.store_string(player_name)
+	player_file.close()
+
+
+func update_score_from_leaderboard():
+	var all_scores = (await Leaderboards.get_player_scores(leaderboard_id)).scores
+	print('user logged in ? ', PlayerAccounts.is_logged_in())
+	for curr_score in all_scores:
+		if curr_score.is_current_player == true:
+			var player_score = curr_score.score
+			if player_score && player_score > best_score:
+				print("updating best score from leaderboard : ", player_score)
+				best_score = player_score

@@ -1,4 +1,4 @@
-[gd_scene load_steps=44 format=3 uid="uid://dc6q361jids8s"]
+[gd_scene load_steps=47 format=3 uid="uid://dc6q361jids8s"]
 
 [ext_resource type="Script" path="res://scripts/game_manager.gd" id="1_6wqvh"]
 [ext_resource type="PackedScene" uid="uid://egfwmsktjq5e" path="res://scenes/octopus.tscn" id="1_11wsb"]
@@ -27,7 +27,10 @@
 [ext_resource type="Texture2D" uid="uid://bbk7n3pbdxo7c" path="res://assets/background/magnet_button.png" id="16_wwu62"]
 [ext_resource type="Texture2D" uid="uid://dsbjk5tmea4sn" path="res://assets/background/wrapper_button.png" id="19_v35wm"]
 [ext_resource type="Texture2D" uid="uid://cn65e1dx2tuwv" path="res://assets/background/transparent_black_background.png" id="23_joufs"]
+[ext_resource type="Texture2D" uid="uid://byr1ha5vuf6p6" path="res://assets/background/spell_buffed.png" id="23_s17iw"]
 [ext_resource type="Texture2D" uid="uid://md7e88tgwgtd" path="res://assets/background/background_at_scale.png" id="25_gxfd5"]
+[ext_resource type="PackedScene" uid="uid://dh8x6eusl1ur" path="res://scenes/game_high_score_screen.tscn" id="30_45plf"]
+[ext_resource type="PackedScene" uid="uid://cim7inv77yl75" path="res://scenes/fade_scene_transition.tscn" id="30_h82hb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0rqhe"]
 size = Vector2(198, 14)
@@ -277,9 +280,8 @@ unique_name_in_owner = true
 position = Vector2(-39, -334)
 script = ExtResource("7_y0vnr")
 
-[node name="Timer" type="Timer" parent="GameManager/SharkManager"]
+[node name="SharkSpawnTimer" type="Timer" parent="GameManager/SharkManager"]
 wait_time = 10.0
-autostart = true
 
 [node name="Path2DToLeft" type="Path2D" parent="GameManager/SharkManager"]
 position = Vector2(102, 620)
@@ -345,7 +347,7 @@ position = Vector2(128, -193)
 script = ExtResource("15_pipfd")
 
 [node name="PickableSpawnTimer" type="Timer" parent="GameManager/PickableManager"]
-wait_time = 30.0
+wait_time = 20.0
 
 [node name="PickableDecayTimer" type="Timer" parent="GameManager/PickableManager"]
 wait_time = 10.0
@@ -447,6 +449,11 @@ text = "0"
 horizontal_alignment = 2
 vertical_alignment = 2
 
+[node name="SpellBuffed" type="Sprite2D" parent="UiElements/UiButtonsCanvasLayer/FullScreenContainer/ShootWrapperButton/ShootButton"]
+position = Vector2(26.8164, 33.5272)
+scale = Vector2(0.100754, 0.10342)
+texture = ExtResource("23_s17iw")
+
 [node name="ShieldWrapperButton" type="TouchScreenButton" parent="UiElements/UiButtonsCanvasLayer/FullScreenContainer"]
 unique_name_in_owner = true
 position = Vector2(190, 1114)
@@ -499,6 +506,11 @@ theme_override_font_sizes/font_size = 56
 text = "0"
 horizontal_alignment = 2
 vertical_alignment = 2
+
+[node name="SpellBuffed" type="Sprite2D" parent="UiElements/UiButtonsCanvasLayer/FullScreenContainer/ShieldWrapperButton/ShieldButton"]
+position = Vector2(26.8164, 33.5272)
+scale = Vector2(0.100754, 0.10342)
+texture = ExtResource("23_s17iw")
 
 [node name="DashWrapperButton" type="TouchScreenButton" parent="UiElements/UiButtonsCanvasLayer/FullScreenContainer"]
 unique_name_in_owner = true
@@ -553,6 +565,11 @@ theme_override_font_sizes/font_size = 56
 text = "0"
 horizontal_alignment = 2
 vertical_alignment = 2
+
+[node name="SpellBuffed" type="Sprite2D" parent="UiElements/UiButtonsCanvasLayer/FullScreenContainer/DashWrapperButton/DashButton"]
+position = Vector2(26.8164, 33.5272)
+scale = Vector2(0.100754, 0.10342)
+texture = ExtResource("23_s17iw")
 
 [node name="MagnetWrapperButton" type="TouchScreenButton" parent="UiElements/UiButtonsCanvasLayer/FullScreenContainer"]
 unique_name_in_owner = true
@@ -609,6 +626,11 @@ text = "0"
 horizontal_alignment = 2
 vertical_alignment = 2
 
+[node name="SpellBuffed" type="Sprite2D" parent="UiElements/UiButtonsCanvasLayer/FullScreenContainer/MagnetWrapperButton/MagnetButton"]
+position = Vector2(26.8164, 33.5272)
+scale = Vector2(0.100754, 0.10342)
+texture = ExtResource("23_s17iw")
+
 [node name="JumpButton" type="TouchScreenButton" parent="UiElements/UiButtonsCanvasLayer/FullScreenContainer"]
 unique_name_in_owner = true
 modulate = Color(0, 0, 0, 0)
@@ -618,10 +640,18 @@ texture_normal = SubResource("CanvasTexture_6mnb7")
 passby_press = true
 action = "jump"
 
+[node name="FadeControl" parent="UiElements/UiButtonsCanvasLayer/FullScreenContainer" instance=ExtResource("30_h82hb")]
+layout_mode = 1
+offset_left = 2.0
+offset_right = 2.0
+
 [node name="GameOverScreen" parent="." groups=["ui_screens"] instance=ExtResource("1_dqgfq")]
 unique_name_in_owner = true
 
 [node name="GamePauseScreen" parent="." groups=["ui_screens"] instance=ExtResource("15_cjc0f")]
+unique_name_in_owner = true
+
+[node name="GameHighScoreScreen" parent="." groups=["ui_screens"] instance=ExtResource("30_45plf")]
 unique_name_in_owner = true
 
 [node name="Octopus" parent="." instance=ExtResource("1_11wsb")]
@@ -632,7 +662,9 @@ scale = Vector2(0.7, 0.7)
 [connection signal="body_exited" from="Map/KillzoneFloor/FloorProtect" to="Map/KillzoneFloor/FloorProtect" method="_on_body_exited"]
 [connection signal="body_entered" from="Map/KillzoneRoof/RoofProtect" to="Map/KillzoneRoof/RoofProtect" method="_on_body_entered"]
 [connection signal="body_exited" from="Map/KillzoneRoof/RoofProtect" to="Map/KillzoneRoof/RoofProtect" method="_on_body_exited"]
-[connection signal="timeout" from="GameManager/SharkManager/Timer" to="GameManager/SharkManager" method="_on_timer_timeout"]
+[connection signal="timeout" from="GameManager/SharkManager/SharkSpawnTimer" to="GameManager/SharkManager" method="_on_timer_timeout"]
 [connection signal="timeout" from="GameManager/SharkManager/SharkIndicatorTimer" to="GameManager/SharkManager" method="_on_shark_indicator_timer_timeout"]
 [connection signal="timeout" from="GameManager/PickableManager/PickableSpawnTimer" to="GameManager/PickableManager" method="_on_pickable_spawn_timer_timeout"]
 [connection signal="timeout" from="GameManager/PickableManager/PickableDecayTimer" to="GameManager/PickableManager" method="_on_pickable_decay_timer_timeout"]
+[connection signal="octopus_started" from="Octopus" to="GameManager/SharkManager" method="_on_octopus_octopus_started"]
+[connection signal="octopus_started" from="Octopus" to="GameManager/PickableManager" method="_on_octopus_started"]

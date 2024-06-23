@@ -7,8 +7,6 @@ extends Area2D
 
 var game_manager
 
-var magnet_speed = 30
-
 func _ready():
 	game_manager = get_tree().get_first_node_in_group("game_manager")
 	animated_sprite_2d.material.set_shader_parameter("flash_opacity", 0)
@@ -25,11 +23,14 @@ func _physics_process(delta):
 	for node in nodes:
 		if node.name == "Magnet":
 			# move coin towards the players
-			position += (node.get_parent().position - position) / magnet_speed
+			position += (node.get_parent().position - position) / node.magnet_speed
 
 func _on_body_entered(body):
 	var nb_point = 2 if doubled else 1
 	if body.is_in_group("player"):
 		print("+", nb_point, " coin !")
 		game_manager.add_point(nb_point)
+		CustomAnalytics.natural_earn_coin_count += 1
+		if doubled:
+			CustomAnalytics.double_earn_coin_count += 1
 		animation_player.play("pickup_animation")

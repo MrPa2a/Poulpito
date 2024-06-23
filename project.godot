@@ -11,13 +11,20 @@ config_version=5
 [application]
 
 config/name="Poulpito"
-run/main_scene="res://scenes/game.tscn"
+run/main_scene="res://scenes/main_menu_screen.tscn"
 config/features=PackedStringArray("4.2", "Mobile")
+boot_splash/bg_color=Color(0, 0, 0, 1)
 config/icon="res://icon.svg"
+config/windows_native_icon="res://icon.ico"
+run/bg_color=Color(0.14, 0.14, 0.14, 1)
 
 [autoload]
 
 GameVariables="*res://scripts/game_variables.gd"
+Leaderboards="*res://addons/quiver_leaderboards/leaderboards.tscn"
+PlayerAccounts="*res://addons/quiver_player_accounts/player_accounts.tscn"
+CustomAnalytics="*res://scripts/custom_analytics.gd"
+Analytics="*res://addons/quiver_analytics/analytics.tscn"
 
 [display]
 
@@ -29,6 +36,10 @@ window/stretch/mode="viewport"
 window/stretch/aspect="keep_width"
 window/handheld/orientation=1
 window/emulate_touch_from_mouse=true
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/quiver_analytics/plugin.cfg", "res://addons/quiver_leaderboards/plugin.cfg", "res://addons/quiver_player_accounts/plugin.cfg")
 
 [input]
 
@@ -62,6 +73,10 @@ magnet={
 [input_devices]
 
 pointing/emulate_touch_from_mouse=true
+
+[quiver]
+
+general/auth_token="MBBlAoGRKo4RPGN1zYupusFyJzJK1N1PHiHChLvq"
 
 [rendering]
 

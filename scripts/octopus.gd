@@ -4,22 +4,29 @@ const SPEED = 70.0
 const JUMP_VELOCITY = -120.0
 var gravity = 200
 
+signal octopus_started
 var started = false
 var direction = 1
+var upgrade_spell = false
 
 var button_transparent_overlay = null;
 
 var shoot_on_cd = false
 var shoot_timer : Timer
+var remaining_shoot = 1
 
 var shield_on_cd = false
 var shield_timer : Timer
+var is_upgraded_shield = false
 
 var dash_on_cd = false
 var dash_timer : Timer
 
 var magnet_on_cd = false
 var magnet_timer : Timer
+var buffer_sprite_scale
+var buffer_collision_scale
+var buffer_magnet_speed
 
 var progress_bars
 
@@ -44,6 +51,7 @@ const SHIELD = preload("res://scenes/shield.tscn")
 const MAGNET = preload("res://scenes/magnet.tscn")
 
 const TRANSPARENT_BLACK_BACKGROUND = preload("res://assets/background/transparent_black_background.png")
+const BUBBLE_INK = preload("res://assets/sprites/bullet/bubble_ink.png")
 
 func _ready():
 	# handle spell timers
@@ -78,6 +86,7 @@ func _ready():
 	shield_button.get_node('TextureButton').texture_normal = null
 	dash_button.get_node('TextureButton').texture_normal = null
 	magnet_button.get_node('TextureButton').texture_normal = null
+	display_upgrade_icon(false)
 	
 	# handle spells texture in spell bar
 	progress_bars = get_tree().get_nodes_in_group("cooldown_bars")
@@ -95,6 +104,10 @@ func _physics_process(delta):
 	if not is_on_floor() && started:
 		velocity.y += gravity * delta
 		
+	if upgrade_spell:
+		display_upgrade_icon(true)
+		
+		
 	# Handle wall collision
 	if ray_cast_right == null :
 		return
@@ -108,7 +121,9 @@ func _physics_process(delta):
 
 	# Handle jump.
 	if Input.is_action_just_pressed("jump") && not GameVariables.has_died:
-		started = true
+		if started == false:
+			octopus_started.emit()
+			started = true
 		gravity = 200
 		animated_sprite.stop()
 		animated_sprite.play("jump")
@@ -122,15 +137,34 @@ func _physics_process(delta):
 			marker_2d.rotation_degrees = 180
 		if direction == 1:
 			marker_2d.rotation_degrees = 0
+		
+		if upgrade_spell == true:
+			remaining_shoot = 3
+			upgrade_spell = false
+			display_upgrade_icon(false)
+		
 		shoot(direction)
-		shoot_on_cd = true
-		shoot_timer.start()
-		shoot_button.get_node('TextureButton').texture_normal = button_transparent_overlay
+		remaining_shoot -= 1
+		
+		if remaining_shoot == 0:
+			shoot_on_cd = true
+			shoot_timer.start()
+			shoot_button.get_node('TextureButton').texture_normal = button_transparent_overlay
+			remaining_shoot = 1
 			
 	# Handle shield
 	if started && Input.is_action_just_pressed("shield") && !shield_on_cd && not GameVariables.has_died:
 		if !has_node("Shield"):
 			var shield = SHIELD.instantiate()
+			
+			if upgrade_spell == true:
+				upgrade_spell = false
+				is_upgraded_shield = true
+				shield.add_to_group("weapons")
+				shield.is_upgraded_shield = true
+				shield.get_node("Sprite2D").texture = BUBBLE_INK
+				display_upgrade_icon(false)
+			
 			add_child(shield)
 			shield_on_cd = true
 			shield_timer.start()
@@ -140,17 +174,36 @@ func _physics_process(delta):
 	if started && Input.is_action_just_pressed("dash") && !dash_on_cd && not GameVariables.has_died:
 		animated_sprite.play("dash")
 		dash_sound.play()
-		gravity = 0
-		velocity.y = 0
-		velocity.x = direction * SPEED * 3
-		dash_on_cd = true
-		dash_timer.start()
-		dash_button.get_node('TextureButton').texture_normal = button_transparent_overlay
+		if upgrade_spell == true:
+			upgrade_spell = false
+			display_upgrade_icon(false)
+			gravity = 0
+			velocity.y = 0
+			velocity.x = 0
+		else:
+			gravity = 0
+			velocity.y = 0
+			velocity.x = direction * SPEED * 3
+			dash_on_cd = true
+			dash_timer.start()
+			dash_button.get_node('TextureButton').texture_normal = button_transparent_overlay
 			
 	# Handle magnet
 	if started && Input.is_action_just_pressed("magnet") && !magnet_on_cd && not GameVariables.has_died:
 		if !has_node("Magnet"):
 			var magnet = MAGNET.instantiate()
+			if upgrade_spell == true:
+				upgrade_spell = false
+				display_upgrade_icon(false)
+				buffer_sprite_scale = magnet.get_node('AnimatedSprite2D2').scale.y
+				buffer_collision_scale = magnet.get_node('CollisionShape2D2').scale.y
+				buffer_magnet_speed = magnet.magnet_speed
+				magnet.get_node('AnimatedSprite2D2').scale.y = buffer_sprite_scale + 1
+				magnet.get_node('AnimatedSprite2D2').scale.x = buffer_sprite_scale + 1
+				magnet.get_node('CollisionShape2D2').scale.y = buffer_collision_scale + 1
+				magnet.get_node('CollisionShape2D2').scale.x = buffer_collision_scale + 1
+				magnet.magnet_speed = buffer_magnet_speed / 1.5
+				
 			add_child(magnet)
 			magnet_on_cd = true
 			magnet_timer.start()
@@ -206,6 +259,7 @@ func reset_shoot_cd():
 	shoot_button.get_node("TextureButton").texture_normal = null
 	
 func on_shield_cd_timeout():
+	is_upgraded_shield = false
 	reset_shield_cooldown()
 
 func reset_shield_cooldown():
@@ -238,3 +292,9 @@ func reset_all_cooldown():
 	reset_shield_cooldown()
 	reset_dash_cooldown()
 	reset_magnet_cooldown()
+
+func display_upgrade_icon(isDisplay):
+	shoot_button.get_node('SpellBuffed').visible = isDisplay
+	shield_button.get_node('SpellBuffed').visible = isDisplay
+	dash_button.get_node('SpellBuffed').visible = isDisplay
+	magnet_button.get_node('SpellBuffed').visible = isDisplay

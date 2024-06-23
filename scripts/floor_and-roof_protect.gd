@@ -4,7 +4,8 @@ extends Area2D
 
 @onready var killzone = $".."
 
-var has_left= false
+var has_left = false
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	pass # Replace with function body.
@@ -22,6 +23,7 @@ func _on_body_entered(body):
 	if !has_left:
 		print("call kill")
 		killzone._on_body_entered(body)
+		_on_body_entered(body)
 
 
 func _on_body_exited(body):

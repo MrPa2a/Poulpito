@@ -22,7 +22,8 @@ var jellies_map = {
 	[17,25]: 5,
 	[26,32]: 6,
 	[33,40]: 7,
-	[41,1000]: 8
+	[41,70]: 8,
+	[71,1000000000]: 9
 }
 
 # inital number of sharks
@@ -34,7 +35,9 @@ var shark_map = {
 	[6,15]: 1,
 	[16,25]: 2,
 	[26,40]: 3,
-	[41,1000]: 4,
+	[41,59]: 4,
+	[60,70]: 5,
+	[71,1000000000]: 6,
 }
 
 func _ready():
@@ -102,7 +105,7 @@ func double_coin():
 	
 	double_coin_timer = Timer.new()
 	add_child(double_coin_timer)
-	double_coin_timer.wait_time = 10
+	double_coin_timer.wait_time = 15
 	double_coin_timer.one_shot = true
 	double_coin_timer.start()
 	double_coin_timer.timeout.connect(_on_coin_timer_timeout)
@@ -122,3 +125,10 @@ func weighted_random(items, weights):
 	for j in range(weights.size()):
 		if weights[j] >= random:
 			return items[j]
+
+func coin_bomb():
+	print("coin_bomb")
+	coin_manager.coin_bomb()
+
+func upgrade_spells():
+	octopus.upgrade_spell = true

@@ -13,7 +13,9 @@ const max_x = 70
 const min_y = -150
 const max_y = 150
 
-func generate_coin(is_doubled = false, first_time=false):
+var current_coins = []
+
+func generate_coin(is_doubled = false, first_time = false, from_bomb = false):
 	var coin = COIN_SCENE.instantiate()
 	coin.doubled = is_doubled
 	
@@ -27,6 +29,9 @@ func generate_coin(is_doubled = false, first_time=false):
 		if abs(coin.position.x) - 20 < 0 && abs(coin.position.y) - 20 < 0:
 			coin.position.x = coin.position.x + 20 if coin.position.x > 0 else coin.position.x - 20
 			coin.position.y = coin.position.y + 20 if coin.position.y > 0 else coin.position.y - 20
+	
+	if from_bomb:
+		current_coins.append(coin)
 	
 	# add coin to the manager
 	add_child(coin)
@@ -52,3 +57,26 @@ func _process(delta):
 func change_coins():
 	for coin in get_children():
 		coin.doubled = !coin.doubled
+
+func coin_bomb():
+	# generate 10 coins
+	for i in range(10):
+		generate_coin(false, false, true)
+	
+	# wait 4 sec and play blink for 3 sec 
+	await get_tree().create_timer(2).timeout
+	for coin in current_coins:
+		if is_instance_valid(coin):
+			coin.get_node("BlinkEffect").play("blink")
+	await get_tree().create_timer(3).timeout
+	
+	var pickup_coins_from_bomb = 0
+	var remaining_coins_from_bomb = 0
+	# remove coins
+	for coin in current_coins:
+		if is_instance_valid(coin):
+			coin.queue_free()
+			remaining_coins_from_bomb += 1
+	pickup_coins_from_bomb = 10 - remaining_coins_from_bomb
+	CustomAnalytics.bomb_earn_coin_count += pickup_coins_from_bomb
+	current_coins = []
