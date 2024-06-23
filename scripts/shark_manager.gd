@@ -101,6 +101,9 @@ func _on_shark_indicator_timer_timeout():
 		current_indicator.emitting = false
 	current_indicators = []
 
+func kill_all_entities():
+	for current_path_follow in current_paths_follow:
+		current_path_follow.get_node("Shark").play_death()
 
 func _on_octopus_octopus_started():
 	print("shark timer started")

@@ -75,6 +75,13 @@ func clear_and_generate_jellies(direction, num_enemies):
 			jelly.position = Vector2(x_pos, new_pos_y)  # Assuming X position is fixed at 0
 			add_child(jelly)
 
+
+func kill_all_entities():
+	var jellies = get_children()
+	for jelly in jellies:
+		jelly.play_death()
+
+
 # clear all jellies and generate 'number' jelly in a given direction
 #func clear_and_generate_jellies(direction, number):
 	#var jellies = get_children()
