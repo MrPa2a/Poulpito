@@ -31,6 +31,7 @@ func generate_coin(is_doubled = false, first_time = false, from_bomb = false):
 			coin.position.y = coin.position.y + 20 if coin.position.y > 0 else coin.position.y - 20
 	
 	if from_bomb:
+		coin.neutral = true
 		current_coins.append(coin)
 	
 	# add coin to the manager

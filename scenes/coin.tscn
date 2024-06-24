@@ -1,10 +1,11 @@
-[gd_scene load_steps=26 format=3 uid="uid://brhdddsewha1e"]
+[gd_scene load_steps=32 format=3 uid="uid://brhdddsewha1e"]
 
 [ext_resource type="Texture2D" uid="uid://flrjc7wvlxw1" path="res://assets/sprites/coin/coin_gold.png" id="1_0gcpc"]
 [ext_resource type="Script" path="res://scripts/coin.gd" id="1_tbvlg"]
 [ext_resource type="Shader" path="res://ressources/shaders/blink.gdshader" id="2_8r6wb"]
 [ext_resource type="Texture2D" uid="uid://ca3c6nmss4asx" path="res://assets/sprites/coin/coin_red.png" id="3_ftypr"]
 [ext_resource type="AudioStream" uid="uid://bycmhl8jmywjd" path="res://assets/sounds/coin_pickup.wav" id="3_wb5eb"]
+[ext_resource type="Texture2D" uid="uid://cpuyc88c18tx5" path="res://assets/sprites/coin/coin_grey.png" id="5_5mwgn"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qonnt"]
 shader = ExtResource("2_8r6wb")
@@ -51,6 +52,26 @@ region = Rect2(48, 0, 16, 16)
 atlas = ExtResource("3_ftypr")
 region = Rect2(64, 0, 16, 16)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_fqqff"]
+atlas = ExtResource("5_5mwgn")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bt7mf"]
+atlas = ExtResource("5_5mwgn")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ve6y"]
+atlas = ExtResource("5_5mwgn")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_123oi"]
+atlas = ExtResource("5_5mwgn")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_etbqw"]
+atlas = ExtResource("5_5mwgn")
+region = Rect2(64, 0, 16, 16)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_5b46d"]
 animations = [{
 "frames": [{
@@ -91,6 +112,26 @@ animations = [{
 }],
 "loop": true,
 "name": &"double_coin",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fqqff")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bt7mf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ve6y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_123oi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_etbqw")
+}],
+"loop": true,
+"name": &"neutral_coin",
 "speed": 5.0
 }]
 
@@ -243,8 +284,10 @@ script = ExtResource("1_tbvlg")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 material = SubResource("ShaderMaterial_qonnt")
 sprite_frames = SubResource("SpriteFrames_5b46d")
+animation = &"neutral_coin"
 autoplay = "default"
-frame_progress = 0.0352725
+frame = 4
+frame_progress = 0.81574
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 visible = false
