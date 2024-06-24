@@ -1,4 +1,4 @@
-[gd_scene load_steps=47 format=3 uid="uid://dc6q361jids8s"]
+[gd_scene load_steps=48 format=3 uid="uid://dc6q361jids8s"]
 
 [ext_resource type="Script" path="res://scripts/game_manager.gd" id="1_6wqvh"]
 [ext_resource type="PackedScene" uid="uid://egfwmsktjq5e" path="res://scenes/octopus.tscn" id="1_11wsb"]
@@ -26,6 +26,7 @@
 [ext_resource type="PackedScene" uid="uid://cetas7w63a6bd" path="res://scenes/pickable_clock.tscn" id="16_64dgb"]
 [ext_resource type="Texture2D" uid="uid://bbk7n3pbdxo7c" path="res://assets/background/magnet_button.png" id="16_wwu62"]
 [ext_resource type="Texture2D" uid="uid://dsbjk5tmea4sn" path="res://assets/background/wrapper_button.png" id="19_v35wm"]
+[ext_resource type="Texture2D" uid="uid://bprsal82rkg28" path="res://assets/sprites/bullet/amo.png" id="23_2fp1d"]
 [ext_resource type="Texture2D" uid="uid://cn65e1dx2tuwv" path="res://assets/background/transparent_black_background.png" id="23_joufs"]
 [ext_resource type="Texture2D" uid="uid://byr1ha5vuf6p6" path="res://assets/background/spell_buffed.png" id="23_s17iw"]
 [ext_resource type="Texture2D" uid="uid://md7e88tgwgtd" path="res://assets/background/background_at_scale.png" id="25_gxfd5"]
@@ -449,6 +450,24 @@ text = "0"
 horizontal_alignment = 2
 vertical_alignment = 2
 
+[node name="Amo1" type="Sprite2D" parent="UiElements/UiButtonsCanvasLayer/FullScreenContainer/ShootWrapperButton/ShootButton/MarginContainer"]
+unique_name_in_owner = true
+position = Vector2(42.6941, 34.255)
+scale = Vector2(0.108124, 0.108124)
+texture = ExtResource("23_2fp1d")
+
+[node name="Amo2" type="Sprite2D" parent="UiElements/UiButtonsCanvasLayer/FullScreenContainer/ShootWrapperButton/ShootButton/MarginContainer"]
+unique_name_in_owner = true
+position = Vector2(23.0424, 34.255)
+scale = Vector2(0.108124, 0.108124)
+texture = ExtResource("23_2fp1d")
+
+[node name="Amo3" type="Sprite2D" parent="UiElements/UiButtonsCanvasLayer/FullScreenContainer/ShootWrapperButton/ShootButton/MarginContainer"]
+unique_name_in_owner = true
+position = Vector2(3.39059, 34.255)
+scale = Vector2(0.108124, 0.108124)
+texture = ExtResource("23_2fp1d")
+
 [node name="SpellBuffed" type="Sprite2D" parent="UiElements/UiButtonsCanvasLayer/FullScreenContainer/ShootWrapperButton/ShootButton"]
 position = Vector2(26.8164, 33.5272)
 scale = Vector2(0.100754, 0.10342)
@@ -641,6 +660,7 @@ passby_press = true
 action = "jump"
 
 [node name="FadeControl" parent="UiElements/UiButtonsCanvasLayer/FullScreenContainer" instance=ExtResource("30_h82hb")]
+visible = false
 layout_mode = 1
 offset_left = 2.0
 offset_right = 2.0

@@ -14,6 +14,7 @@ var button_transparent_overlay = null;
 var shoot_on_cd = false
 var shoot_timer : Timer
 var remaining_shoot = 1
+var upgraded_shoot = false
 
 var shield_on_cd = false
 var shield_timer : Timer
@@ -46,12 +47,17 @@ var progress_bars
 @onready var dash_button = %DashButton
 @onready var magnet_button = %MagnetButton
 
+@onready var amo_1 = %Amo1
+@onready var amo_2 = %Amo2
+@onready var amo_3 = %Amo3
+
 const BULLET = preload("res://scenes/bullet.tscn")
 const SHIELD = preload("res://scenes/shield.tscn")
 const MAGNET = preload("res://scenes/magnet.tscn")
 
 const TRANSPARENT_BLACK_BACKGROUND = preload("res://assets/background/transparent_black_background.png")
 const BUBBLE_INK = preload("res://assets/sprites/bullet/bubble_ink.png")
+
 
 func _ready():
 	# handle spell timers
@@ -98,6 +104,12 @@ func _ready():
 	progress_bars[2].value = 0
 	progress_bars[3].texture_progress = magnet_button.texture_normal
 	progress_bars[3].value = 0
+	
+	# handle shoot indicator
+	amo_1.visible = false
+	amo_2.visible = false
+	amo_3.visible = false
+
 
 func _physics_process(delta):
 	# Add the gravity.
@@ -107,6 +119,10 @@ func _physics_process(delta):
 	if upgrade_spell:
 		display_upgrade_icon(true)
 		
+	if shoot_on_cd:
+			amo_1.visible = false
+			amo_2.visible = false
+			amo_3.visible = false
 		
 	# Handle wall collision
 	if ray_cast_right == null :
@@ -140,14 +156,26 @@ func _physics_process(delta):
 		
 		if upgrade_spell == true:
 			remaining_shoot = 3
+			upgraded_shoot = true
 			upgrade_spell = false
 			display_upgrade_icon(false)
 		
-		shoot(direction)
-		remaining_shoot -= 1
+		shoot(direction, upgraded_shoot)
 		
-		if remaining_shoot == 0:
+		if remaining_shoot == 2 && upgraded_shoot && !shoot_on_cd:
+			amo_1.visible = true
+			amo_2.visible = true
+			amo_3.visible = false
+		elif remaining_shoot == 1 && upgraded_shoot && !shoot_on_cd:
+			amo_1.visible = true
+			amo_2.visible = false
+			amo_3.visible = false
+		elif remaining_shoot == 0:
+			upgraded_shoot = false
 			shoot_on_cd = true
+			amo_1.visible = false
+			amo_2.visible = false
+			amo_3.visible = false
 			shoot_timer.start()
 			shoot_button.get_node('TextureButton').texture_normal = button_transparent_overlay
 			remaining_shoot = 1
@@ -172,15 +200,16 @@ func _physics_process(delta):
 	
 	# Handle dash
 	if started && Input.is_action_just_pressed("dash") && !dash_on_cd && not GameVariables.has_died:
-		animated_sprite.play("dash")
 		dash_sound.play()
 		if upgrade_spell == true:
+			animated_sprite.play("stop")
 			upgrade_spell = false
 			display_upgrade_icon(false)
 			gravity = 0
 			velocity.y = 0
 			velocity.x = 0
 		else:
+			animated_sprite.play("dash")
 			gravity = 0
 			velocity.y = 0
 			velocity.x = direction * SPEED * 3
@@ -235,29 +264,43 @@ func _physics_process(delta):
 			currBar.value = int((currTimer.time_left / currCD) * 100)
 		else:
 			label.text = ''
-
 	move_and_slide()
+
 
 func _on_animated_sprite_2d_animation_finished():
 	animated_sprite.play("fall")
-	
-func shoot(direction):
-	var bullet = BULLET.instantiate()
-	if direction == -1:
-		bullet.get_node("Sprite2D").flip_v = true
-	marker_2d.position = octopus.position
-	owner.add_child(bullet)
-	bullet.transform = marker_2d.transform
+
+
+func shoot(direction, is_upgraded = false):
+	var shoots = 1
+	if is_upgraded :
+		shoots = 3
+	for index in range(shoots):
+		var bullet = BULLET.instantiate()
+		if direction == -1:
+			bullet.get_node("Sprite2D").flip_v = true
+		marker_2d.position = octopus.position
+		owner.add_child(bullet)
+		print(index)
+		if index == 1:
+			marker_2d.rotation = 0.3 if direction == 1 else 3.14159 + 0.3
+		if index == 2:
+			marker_2d.rotation = -0.3 if direction == 1 else 3.14159 - 0.3
+		bullet.transform = marker_2d.transform
+	remaining_shoot -= 1
+
 
 func on_shoot_cd_timeout():
 	reset_shoot_cd()
+
 
 func reset_shoot_cd():
 	shoot_on_cd = false
 	shoot_timer.stop()
 	progress_bars[0].value = 0
 	shoot_button.get_node("TextureButton").texture_normal = null
-	
+
+
 func on_shield_cd_timeout():
 	is_upgraded_shield = false
 	reset_shield_cooldown()
@@ -267,19 +310,23 @@ func reset_shield_cooldown():
 	shield_timer.stop()
 	progress_bars[1].value = 0
 	shield_button.get_node("TextureButton").texture_normal = null
-	
+
+
 func on_dash_cd_timeout():
 	reset_dash_cooldown()
-	
+
+
 func reset_dash_cooldown():
 	dash_on_cd = false
 	dash_timer.stop()
 	progress_bars[2].value = 0
 	dash_button.get_node("TextureButton").texture_normal = null
 
+
 func on_magnet_cd_timeout():
 	reset_magnet_cooldown()
-	
+
+
 func reset_magnet_cooldown():
 	print('reset magnet octopus')
 	magnet_on_cd = false
@@ -287,14 +334,20 @@ func reset_magnet_cooldown():
 	progress_bars[3].value = 0
 	magnet_button.get_node("TextureButton").texture_normal = null
 
+
 func reset_all_cooldown():
 	reset_shoot_cd()
 	reset_shield_cooldown()
 	reset_dash_cooldown()
 	reset_magnet_cooldown()
 
+
 func display_upgrade_icon(isDisplay):
 	shoot_button.get_node('SpellBuffed').visible = isDisplay
 	shield_button.get_node('SpellBuffed').visible = isDisplay
 	dash_button.get_node('SpellBuffed').visible = isDisplay
 	magnet_button.get_node('SpellBuffed').visible = isDisplay
+	if isDisplay:
+		amo_1.visible = true
+		amo_2.visible = true
+		amo_3.visible = true
