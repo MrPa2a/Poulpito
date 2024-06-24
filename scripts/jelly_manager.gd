@@ -15,10 +15,10 @@ const right_x = 85
 #const y_min = -150
 #const y_max = 150
 
-const CASE_HEIGHT = 30
+const CASE_HEIGHT = 33
 const GRID_SIZE = 10
-const MIN_Y = -150
-const MAX_Y = 150
+const MIN_Y = -165
+const MAX_Y = 165
 const CASE_CENTER_OFFSET = CASE_HEIGHT / 2
 
 func generate_enemy_positions(num_enemies):

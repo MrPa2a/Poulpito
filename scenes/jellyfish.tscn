@@ -149,22 +149,21 @@ height = 22.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gg2j8"]
 radius = 6.0
-height = 24.0
+height = 26.0
 
 [node name="Jelly" type="Node2D" groups=["mobs"]]
 script = ExtResource("1_ug0r4")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_84cue")
-animation = &"hit"
+animation = &"idle"
 autoplay = "idle"
 
 [node name="Killzone" parent="." instance=ExtResource("2_orpvj")]
 position = Vector2(1, 2)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone"]
-visible = false
-position = Vector2(0, -2)
+position = Vector2(0, -1)
 shape = SubResource("CapsuleShape2D_uhjs0")
 
 [node name="Hitbox" type="Area2D" parent="."]
@@ -172,8 +171,7 @@ collision_layer = 4
 collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
-visible = false
-position = Vector2(1, 1)
+position = Vector2(1, 2)
 shape = SubResource("CapsuleShape2D_gg2j8")
 
 [node name="SoundEffect" type="AudioStreamPlayer" parent="."]
