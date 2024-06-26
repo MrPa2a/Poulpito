@@ -164,9 +164,9 @@ script = ExtResource("1_pxxww")
 sprite_frames = SubResource("SpriteFrames_aj12o")
 animation = &"idle"
 autoplay = "idle"
+frame = 3
 
 [node name="Killzone" parent="." instance=ExtResource("3_3pl6a")]
-visible = false
 position = Vector2(-1, 0)
 
 [node name="CollisionShape2D" type="CollisionPolygon2D" parent="Killzone"]
