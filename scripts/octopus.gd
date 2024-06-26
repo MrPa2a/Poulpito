@@ -106,9 +106,7 @@ func _ready():
 	progress_bars[3].value = 0
 	
 	# handle shoot indicator
-	amo_1.visible = false
-	amo_2.visible = false
-	amo_3.visible = false
+	display_shoot_amo(false, false, false)
 
 
 func _physics_process(delta):
@@ -120,9 +118,7 @@ func _physics_process(delta):
 		display_upgrade_icon(true)
 		
 	if shoot_on_cd:
-			amo_1.visible = false
-			amo_2.visible = false
-			amo_3.visible = false
+		display_shoot_amo(false, false, false)
 		
 	# Handle wall collision
 	if ray_cast_right == null :
@@ -163,19 +159,13 @@ func _physics_process(delta):
 		shoot(direction, upgraded_shoot)
 		
 		if remaining_shoot == 2 && upgraded_shoot && !shoot_on_cd:
-			amo_1.visible = true
-			amo_2.visible = true
-			amo_3.visible = false
+			display_shoot_amo(true, true, false)
 		elif remaining_shoot == 1 && upgraded_shoot && !shoot_on_cd:
-			amo_1.visible = true
-			amo_2.visible = false
-			amo_3.visible = false
+			display_shoot_amo(true, false, false)
 		elif remaining_shoot == 0:
 			upgraded_shoot = false
 			shoot_on_cd = true
-			amo_1.visible = false
-			amo_2.visible = false
-			amo_3.visible = false
+			display_shoot_amo(false, false, false)
 			shoot_timer.start()
 			shoot_button.get_node('TextureButton').texture_normal = button_transparent_overlay
 			remaining_shoot = 1
@@ -186,6 +176,7 @@ func _physics_process(delta):
 			var shield = SHIELD.instantiate()
 			
 			if upgrade_spell == true:
+				display_shoot_amo(false, false, false)
 				upgrade_spell = false
 				is_upgraded_shield = true
 				shield.add_to_group("weapons")
@@ -203,6 +194,7 @@ func _physics_process(delta):
 		dash_sound.play()
 		if upgrade_spell == true:
 			animated_sprite.play("stop")
+			display_shoot_amo(false, false, false)
 			upgrade_spell = false
 			display_upgrade_icon(false)
 			gravity = 0
@@ -222,6 +214,7 @@ func _physics_process(delta):
 		if !has_node("Magnet"):
 			var magnet = MAGNET.instantiate()
 			if upgrade_spell == true:
+				display_shoot_amo(false, false, false)
 				upgrade_spell = false
 				display_upgrade_icon(false)
 				buffer_sprite_scale = magnet.get_node('AnimatedSprite2D2').scale.y
@@ -342,12 +335,15 @@ func reset_all_cooldown():
 	reset_magnet_cooldown()
 
 
+func display_shoot_amo(amoOneVisibility, amoTwoVisibility, amoThreeVisibility):
+	amo_1.visible = amoOneVisibility
+	amo_2.visible = amoTwoVisibility
+	amo_3.visible = amoThreeVisibility
+
 func display_upgrade_icon(isDisplay):
 	shoot_button.get_node('SpellBuffed').visible = isDisplay
 	shield_button.get_node('SpellBuffed').visible = isDisplay
 	dash_button.get_node('SpellBuffed').visible = isDisplay
 	magnet_button.get_node('SpellBuffed').visible = isDisplay
 	if isDisplay:
-		amo_1.visible = true
-		amo_2.visible = true
-		amo_3.visible = true
+		display_shoot_amo(true, true, true)
