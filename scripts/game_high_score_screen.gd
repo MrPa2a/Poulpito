@@ -20,6 +20,7 @@ func _process(delta):
 func _on_publish_button_pressed():
 	var player_name = pseudo_edit.text
 	if player_name == "":
+		pseudo_edit.tooltip_text = "Please enter a name"
 		pass
 	else:
 		GameVariables.player_name = player_name

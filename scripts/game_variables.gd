@@ -23,6 +23,8 @@ const leaderboard_id = "poulpito-poulpito-leader-TaF5"
 
 @export var SHARK_CD = 10
 
+@export var previous_scene = ""
+
 func _ready():
 	load_score()
 	load_player()

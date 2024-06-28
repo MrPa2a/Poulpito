@@ -83,7 +83,7 @@ custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_lgc48")
 theme_override_font_sizes/font_size = 24
-text = "  PUBLISH  "
+text = "  PUBLISH TO BOARD  "
 
 [node name="IgnoreButton" type="Button" parent="FullScreenContainer/CardMarginContainer/CardContainer/ContentMarginContainer/Rows/CenterContainer/RowsButton"]
 custom_minimum_size = Vector2(0, 50)

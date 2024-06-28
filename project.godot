@@ -37,6 +37,10 @@ window/stretch/aspect="keep_width"
 window/handheld/orientation=1
 window/emulate_touch_from_mouse=true
 
+[editor]
+
+movie_writer/movie_file="C:/Users/User/Documents/Dev/Projets/Poulpito/assets/videos/full_video.avi"
+
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/quiver_analytics/plugin.cfg", "res://addons/quiver_leaderboards/plugin.cfg", "res://addons/quiver_player_accounts/plugin.cfg")

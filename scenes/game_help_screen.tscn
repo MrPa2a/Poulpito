@@ -1,0 +1,720 @@
+[gd_scene load_steps=24 format=3 uid="uid://digfkjqg6jglq"]
+
+[ext_resource type="Texture2D" uid="uid://md7e88tgwgtd" path="res://assets/background/background_at_scale.png" id="1_pjpao"]
+[ext_resource type="Script" path="res://game_help_screen.gd" id="1_ywnhd"]
+[ext_resource type="FontFile" uid="uid://o3bpaisa7noi" path="res://assets/font/PixelOperator8.ttf" id="2_nmnhe"]
+[ext_resource type="FontFile" uid="uid://84or4n718anx" path="res://assets/font/PixelOperator8-Bold.ttf" id="3_p4v2n"]
+[ext_resource type="StyleBox" uid="uid://doc5jeye7x3pg" path="res://ressources/style/separator.tres" id="5_8spm0"]
+
+[sub_resource type="VideoStreamTheora" id="VideoStreamTheora_3ktu2"]
+file = "assets/videos/basics_goal.ogg"
+
+[sub_resource type="VideoStreamTheora" id="VideoStreamTheora_3nwax"]
+file = "assets/videos/basics_points.ogg"
+
+[sub_resource type="VideoStreamTheora" id="VideoStreamTheora_ttx10"]
+file = "assets/videos/basics_enemies.ogg"
+
+[sub_resource type="VideoStreamTheora" id="VideoStreamTheora_xx3is"]
+file = "assets/videos/spell_purpose.ogg"
+
+[sub_resource type="VideoStreamTheora" id="VideoStreamTheora_1ry7j"]
+file = "assets/videos/spell_shoot.ogg"
+
+[sub_resource type="VideoStreamTheora" id="VideoStreamTheora_db7uy"]
+file = "assets/videos/spell_shield.ogg"
+
+[sub_resource type="VideoStreamTheora" id="VideoStreamTheora_cuqdp"]
+file = "assets/videos/spell_dash.ogg"
+
+[sub_resource type="VideoStreamTheora" id="VideoStreamTheora_6inlg"]
+file = "assets/videos/spell_magnet.ogg"
+
+[sub_resource type="VideoStreamTheora" id="VideoStreamTheora_08et2"]
+file = "assets/videos/bonus_purpose.ogg"
+
+[sub_resource type="VideoStreamTheora" id="VideoStreamTheora_ks3aq"]
+file = "assets/videos/bonus_clock.ogg"
+
+[sub_resource type="VideoStreamTheora" id="VideoStreamTheora_i1lpd"]
+file = "assets/videos/bonus_double.ogg"
+
+[sub_resource type="VideoStreamTheora" id="VideoStreamTheora_s66tm"]
+file = "assets/videos/bonus_bomb.ogg"
+
+[sub_resource type="VideoStreamTheora" id="VideoStreamTheora_5plvj"]
+file = "assets/videos/bonus_nuke.ogg"
+
+[sub_resource type="VideoStreamTheora" id="VideoStreamTheora_fr7ci"]
+file = "assets/videos/bonus_upgrade.ogg"
+
+[sub_resource type="VideoStreamTheora" id="VideoStreamTheora_w5ck3"]
+file = "assets/videos/bonus_upgrade_shoot.ogg"
+
+[sub_resource type="VideoStreamTheora" id="VideoStreamTheora_dvh1a"]
+file = "assets/videos/bonus_upgrade_shield.ogg"
+
+[sub_resource type="VideoStreamTheora" id="VideoStreamTheora_vc752"]
+file = "assets/videos/bonus_upgrade_dash.ogg"
+
+[sub_resource type="VideoStreamTheora" id="VideoStreamTheora_orbi3"]
+file = "assets/videos/bonus_upgrade_magnet.ogg"
+
+[node name="GameHelpScreen" type="CanvasLayer"]
+script = ExtResource("1_ywnhd")
+
+[node name="Panel" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("1_pjpao")
+expand_mode = 5
+stretch_mode = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 50
+
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_nmnhe")
+theme_override_font_sizes/font_size = 56
+text = "How to play"
+horizontal_alignment = 1
+
+[node name="TabBar" type="TabBar" parent="MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(550, 80)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_nmnhe")
+theme_override_font_sizes/font_size = 32
+tab_count = 3
+tab_alignment = 1
+tab_0/title = " Basics "
+tab_1/title = " Spells "
+tab_2/title = " Bonus "
+
+[node name="Control" type="ScrollContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BasicsVBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/Control"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="GoalLabel" type="Label" parent="MarginContainer/VBoxContainer/Control/BasicsVBoxContainer"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_p4v2n")
+theme_override_font_sizes/font_size = 40
+text = "Goal"
+
+[node name="GoalRichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/Control/BasicsVBoxContainer"]
+layout_mode = 2
+theme_override_constants/line_separation = 10
+theme_override_fonts/normal_font = ExtResource("2_nmnhe")
+theme_override_font_sizes/normal_font_size = 24
+text = "In \"Poulpito,\" your goal is to navigate the octopus through an underwater world, jumping from wall to wall while avoiding enemies and collecting as many coins as possible."
+fit_content = true
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/Control/BasicsVBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 20
+
+[node name="Control" type="AspectRatioContainer" parent="MarginContainer/VBoxContainer/Control/BasicsVBoxContainer/MarginContainer"]
+custom_minimum_size = Vector2(0, 612)
+layout_mode = 2
+
+[node name="GoalVideoStreamPlayer" type="VideoStreamPlayer" parent="MarginContainer/VBoxContainer/Control/BasicsVBoxContainer/MarginContainer/Control"]
+layout_mode = 2
+stream = SubResource("VideoStreamTheora_3ktu2")
+autoplay = true
+expand = true
+loop = true
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer/Control/BasicsVBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 50
+theme_override_styles/separator = ExtResource("5_8spm0")
+
+[node name="PointsLabel" type="Label" parent="MarginContainer/VBoxContainer/Control/BasicsVBoxContainer"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_p4v2n")
+theme_override_font_sizes/font_size = 40
+text = "Points"
+
+[node name="PointsRichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/Control/BasicsVBoxContainer"]
+layout_mode = 2
+theme_override_constants/line_separation = 10
+theme_override_fonts/normal_font = ExtResource("2_nmnhe")
+theme_override_font_sizes/normal_font_size = 24
+text = "You earn points by collecting coins. Each time Poulpito catches a coin, you gain one point. Strive to collect as many coins as you can to achieve a high score."
+fit_content = true
+
+[node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/VBoxContainer/Control/BasicsVBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 20
+
+[node name="Control2" type="AspectRatioContainer" parent="MarginContainer/VBoxContainer/Control/BasicsVBoxContainer/MarginContainer2"]
+custom_minimum_size = Vector2(0, 612)
+layout_mode = 2
+
+[node name="PointsVideoStreamPlayer" type="VideoStreamPlayer" parent="MarginContainer/VBoxContainer/Control/BasicsVBoxContainer/MarginContainer2/Control2"]
+layout_mode = 2
+stream = SubResource("VideoStreamTheora_3nwax")
+autoplay = true
+expand = true
+loop = true
+
+[node name="HSeparator2" type="HSeparator" parent="MarginContainer/VBoxContainer/Control/BasicsVBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 50
+theme_override_styles/separator = ExtResource("5_8spm0")
+
+[node name="EnemiesLabel" type="Label" parent="MarginContainer/VBoxContainer/Control/BasicsVBoxContainer"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_p4v2n")
+theme_override_font_sizes/font_size = 40
+text = "Enemies"
+
+[node name="EnemiesRichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/Control/BasicsVBoxContainer"]
+layout_mode = 2
+theme_override_constants/line_separation = 10
+theme_override_fonts/normal_font = ExtResource("2_nmnhe")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "Watch out for the enemies, if you touches one, you die. There are two main types of them:
+
+Jellyfish: These enemies are fixed on the walls, generated at each bounce
+
+Sharks: These predators appear randomly and move horizontally."
+fit_content = true
+
+[node name="MarginContainer3" type="MarginContainer" parent="MarginContainer/VBoxContainer/Control/BasicsVBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 20
+
+[node name="Control3" type="AspectRatioContainer" parent="MarginContainer/VBoxContainer/Control/BasicsVBoxContainer/MarginContainer3"]
+custom_minimum_size = Vector2(0, 612)
+layout_mode = 2
+
+[node name="EnemiesVideoStreamPlayer" type="VideoStreamPlayer" parent="MarginContainer/VBoxContainer/Control/BasicsVBoxContainer/MarginContainer3/Control3"]
+layout_mode = 2
+stream = SubResource("VideoStreamTheora_ttx10")
+autoplay = true
+expand = true
+loop = true
+
+[node name="SpellsVBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/Control"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SpellLabel" type="Label" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_p4v2n")
+theme_override_font_sizes/font_size = 40
+text = "Purpose"
+
+[node name="SpellRichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer"]
+layout_mode = 2
+theme_override_constants/line_separation = 10
+theme_override_fonts/normal_font = ExtResource("2_nmnhe")
+theme_override_font_sizes/normal_font_size = 24
+text = "Spells help you protect Poulpito from enemies and assist in collecting more coins. Use them strategically to survive longer and increase your score."
+fit_content = true
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 20
+
+[node name="Control" type="AspectRatioContainer" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer/MarginContainer"]
+custom_minimum_size = Vector2(0, 612)
+layout_mode = 2
+
+[node name="SpellVideoStreamPlayer" type="VideoStreamPlayer" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer/MarginContainer/Control"]
+layout_mode = 2
+stream = SubResource("VideoStreamTheora_xx3is")
+autoplay = true
+expand = true
+loop = true
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 50
+theme_override_styles/separator = ExtResource("5_8spm0")
+
+[node name="ShootLabel" type="Label" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_p4v2n")
+theme_override_font_sizes/font_size = 40
+text = "Shoot"
+
+[node name="ShootRichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer"]
+layout_mode = 2
+theme_override_constants/line_separation = 10
+theme_override_fonts/normal_font = ExtResource("2_nmnhe")
+theme_override_font_sizes/normal_font_size = 24
+text = "Shoot an ink projectile horizontaly from Poulpito's position. Kill the first enemy hit."
+fit_content = true
+
+[node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 20
+
+[node name="Control" type="AspectRatioContainer" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer/MarginContainer2"]
+custom_minimum_size = Vector2(0, 612)
+layout_mode = 2
+
+[node name="ShootVideoStreamPlayer" type="VideoStreamPlayer" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer/MarginContainer2/Control"]
+layout_mode = 2
+stream = SubResource("VideoStreamTheora_1ry7j")
+autoplay = true
+expand = true
+loop = true
+
+[node name="HSeparator2" type="HSeparator" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 50
+theme_override_styles/separator = ExtResource("5_8spm0")
+
+[node name="ShieldLabel" type="Label" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_p4v2n")
+theme_override_font_sizes/font_size = 40
+text = "Shield"
+
+[node name="ShieldRichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer"]
+layout_mode = 2
+theme_override_constants/line_separation = 10
+theme_override_fonts/normal_font = ExtResource("2_nmnhe")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "Creates a temporary bubble shield around Poulpito, protecting from one enemy hit, or diseapering after few seconds if nothing is hit"
+fit_content = true
+
+[node name="MarginContainer3" type="MarginContainer" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 20
+
+[node name="Control" type="AspectRatioContainer" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer/MarginContainer3"]
+custom_minimum_size = Vector2(0, 612)
+layout_mode = 2
+
+[node name="ShieldVideoStreamPlayer" type="VideoStreamPlayer" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer/MarginContainer3/Control"]
+layout_mode = 2
+stream = SubResource("VideoStreamTheora_db7uy")
+autoplay = true
+expand = true
+loop = true
+
+[node name="HSeparator3" type="HSeparator" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 50
+theme_override_styles/separator = ExtResource("5_8spm0")
+
+[node name="DashLabel" type="Label" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_p4v2n")
+theme_override_font_sizes/font_size = 40
+text = "Dash"
+
+[node name="DashRichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer"]
+layout_mode = 2
+theme_override_constants/line_separation = 10
+theme_override_fonts/normal_font = ExtResource("2_nmnhe")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "Projects Poulpito horizontally towards the next wall. Other spells can be used during the travel time. Can also be cancelled by a jump"
+fit_content = true
+
+[node name="MarginContainer4" type="MarginContainer" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 20
+
+[node name="Control" type="AspectRatioContainer" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer/MarginContainer4"]
+custom_minimum_size = Vector2(0, 612)
+layout_mode = 2
+
+[node name="DashVideoStreamPlayer" type="VideoStreamPlayer" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer/MarginContainer4/Control"]
+layout_mode = 2
+stream = SubResource("VideoStreamTheora_cuqdp")
+autoplay = true
+expand = true
+loop = true
+
+[node name="HSeparator4" type="HSeparator" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 50
+theme_override_styles/separator = ExtResource("5_8spm0")
+
+[node name="MagnetLabel" type="Label" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_p4v2n")
+theme_override_font_sizes/font_size = 40
+text = "Magnet"
+
+[node name="MagnetRichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer"]
+layout_mode = 2
+theme_override_constants/line_separation = 10
+theme_override_fonts/normal_font = ExtResource("2_nmnhe")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "Attracts nearby coins to Poulpito for a limited time. "
+fit_content = true
+
+[node name="MarginContainer5" type="MarginContainer" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 20
+
+[node name="Control" type="AspectRatioContainer" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer/MarginContainer5"]
+custom_minimum_size = Vector2(0, 612)
+layout_mode = 2
+
+[node name="MagnetVideoStreamPlayer" type="VideoStreamPlayer" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer/MarginContainer5/Control"]
+layout_mode = 2
+stream = SubResource("VideoStreamTheora_6inlg")
+autoplay = true
+expand = true
+loop = true
+
+[node name="BonusVBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/Control"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BonusLabel" type="Label" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_p4v2n")
+theme_override_font_sizes/font_size = 40
+text = "Purpose"
+
+[node name="BonusRichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
+layout_mode = 2
+theme_override_constants/line_separation = 10
+theme_override_fonts/normal_font = ExtResource("2_nmnhe")
+theme_override_font_sizes/normal_font_size = 24
+text = "Bonuses provide temporary boosts or enhancements, making it easier to collect coins and survive enemy encounters. They appear randomly and offer valuable advantages."
+fit_content = true
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 20
+
+[node name="Control" type="AspectRatioContainer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer/MarginContainer"]
+custom_minimum_size = Vector2(0, 612)
+layout_mode = 2
+
+[node name="BonusVideoStreamPlayer" type="VideoStreamPlayer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer/MarginContainer/Control"]
+layout_mode = 2
+stream = SubResource("VideoStreamTheora_08et2")
+autoplay = true
+expand = true
+loop = true
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 50
+theme_override_styles/separator = ExtResource("5_8spm0")
+
+[node name="ClockLabel" type="Label" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_p4v2n")
+theme_override_font_sizes/font_size = 40
+text = "Clock"
+
+[node name="ClockRichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
+layout_mode = 2
+theme_override_constants/line_separation = 10
+theme_override_fonts/normal_font = ExtResource("2_nmnhe")
+theme_override_font_sizes/normal_font_size = 24
+text = "Resets all spells cooldown"
+fit_content = true
+
+[node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 20
+
+[node name="Control" type="AspectRatioContainer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer/MarginContainer2"]
+custom_minimum_size = Vector2(0, 612)
+layout_mode = 2
+
+[node name="ClockVideoStreamPlayer" type="VideoStreamPlayer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer/MarginContainer2/Control"]
+layout_mode = 2
+stream = SubResource("VideoStreamTheora_ks3aq")
+autoplay = true
+expand = true
+loop = true
+
+[node name="HSeparator2" type="HSeparator" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 50
+theme_override_styles/separator = ExtResource("5_8spm0")
+
+[node name="DoubleLabel" type="Label" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_p4v2n")
+theme_override_font_sizes/font_size = 40
+text = "Double Coins"
+
+[node name="DoubleRichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
+layout_mode = 2
+theme_override_constants/line_separation = 10
+theme_override_fonts/normal_font = ExtResource("2_nmnhe")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "Temporarily transforms all classic coins into double coins, each worth two points."
+fit_content = true
+
+[node name="MarginContainer3" type="MarginContainer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 20
+
+[node name="Control" type="AspectRatioContainer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer/MarginContainer3"]
+custom_minimum_size = Vector2(0, 612)
+layout_mode = 2
+
+[node name="DoubleVideoStreamPlayer" type="VideoStreamPlayer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer/MarginContainer3/Control"]
+layout_mode = 2
+stream = SubResource("VideoStreamTheora_i1lpd")
+autoplay = true
+expand = true
+loop = true
+
+[node name="HSeparator3" type="HSeparator" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 50
+theme_override_styles/separator = ExtResource("5_8spm0")
+
+[node name="BombLabel" type="Label" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_p4v2n")
+theme_override_font_sizes/font_size = 40
+text = "Coin Bomb"
+
+[node name="BombRichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
+layout_mode = 2
+theme_override_constants/line_separation = 10
+theme_override_fonts/normal_font = ExtResource("2_nmnhe")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "Spread ten coins randomly on the map, which disappear after 5 seconds and cannot be attracted by the magnet."
+fit_content = true
+
+[node name="MarginContainer4" type="MarginContainer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 20
+
+[node name="Control" type="AspectRatioContainer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer/MarginContainer4"]
+custom_minimum_size = Vector2(0, 612)
+layout_mode = 2
+
+[node name="BombVideoStreamPlayer" type="VideoStreamPlayer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer/MarginContainer4/Control"]
+layout_mode = 2
+stream = SubResource("VideoStreamTheora_s66tm")
+autoplay = true
+expand = true
+loop = true
+
+[node name="HSeparator4" type="HSeparator" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 50
+theme_override_styles/separator = ExtResource("5_8spm0")
+
+[node name="NukeLabel" type="Label" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_p4v2n")
+theme_override_font_sizes/font_size = 40
+text = "Nuke"
+
+[node name="NukeRichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
+layout_mode = 2
+theme_override_constants/line_separation = 10
+theme_override_fonts/normal_font = ExtResource("2_nmnhe")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "Kill all enemies on the map"
+fit_content = true
+
+[node name="MarginContainer5" type="MarginContainer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 20
+
+[node name="Control" type="AspectRatioContainer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer/MarginContainer5"]
+custom_minimum_size = Vector2(0, 612)
+layout_mode = 2
+
+[node name="NukeVideoStreamPlayer" type="VideoStreamPlayer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer/MarginContainer5/Control"]
+layout_mode = 2
+stream = SubResource("VideoStreamTheora_5plvj")
+autoplay = true
+expand = true
+loop = true
+
+[node name="HSeparator5" type="HSeparator" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 50
+theme_override_styles/separator = ExtResource("5_8spm0")
+
+[node name="UpgradeLabel" type="Label" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_p4v2n")
+theme_override_font_sizes/font_size = 40
+text = "Upgrade"
+
+[node name="UpgradeRichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
+layout_mode = 2
+theme_override_constants/line_separation = 10
+theme_override_fonts/normal_font = ExtResource("2_nmnhe")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "Upgrades the next cast spell.
+
+Shoot : Increases three shot charges, each shot firing 3 bullets simultaneously
+
+Shield : Grants a shield that kills any enemy that touches it and remains active for the whole duration of the effect.
+
+Dash : On the first throw, freezes Poulpito in place; on the second, throws a classic dash. Other spells can be used between the two casts.
+
+Magnet : Double the magnet's range and speed of attraction "
+fit_content = true
+
+[node name="MarginContainer6" type="MarginContainer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 20
+
+[node name="Control" type="AspectRatioContainer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer/MarginContainer6"]
+custom_minimum_size = Vector2(0, 612)
+layout_mode = 2
+
+[node name="BaseVideoStreamPlayer" type="VideoStreamPlayer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer/MarginContainer6/Control"]
+layout_mode = 2
+stream = SubResource("VideoStreamTheora_fr7ci")
+autoplay = true
+expand = true
+loop = true
+
+[node name="HSeparator6" type="HSeparator" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 50
+theme_override_styles/separator = ExtResource("5_8spm0")
+
+[node name="MarginContainer7" type="MarginContainer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 20
+
+[node name="Control" type="AspectRatioContainer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer/MarginContainer7"]
+custom_minimum_size = Vector2(0, 612)
+layout_mode = 2
+
+[node name="UpgradeVideoStreamPlayer" type="VideoStreamPlayer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer/MarginContainer7/Control"]
+layout_mode = 2
+stream = SubResource("VideoStreamTheora_w5ck3")
+autoplay = true
+expand = true
+loop = true
+
+[node name="HSeparator7" type="HSeparator" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 50
+theme_override_styles/separator = ExtResource("5_8spm0")
+
+[node name="MarginContainer8" type="MarginContainer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 20
+
+[node name="Control" type="AspectRatioContainer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer/MarginContainer8"]
+custom_minimum_size = Vector2(0, 612)
+layout_mode = 2
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer/MarginContainer8/Control"]
+layout_mode = 2
+stream = SubResource("VideoStreamTheora_dvh1a")
+autoplay = true
+expand = true
+loop = true
+
+[node name="HSeparator8" type="HSeparator" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 50
+theme_override_styles/separator = ExtResource("5_8spm0")
+
+[node name="MarginContainer9" type="MarginContainer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 20
+
+[node name="Control" type="AspectRatioContainer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer/MarginContainer9"]
+custom_minimum_size = Vector2(0, 612)
+layout_mode = 2
+
+[node name="VideoStreamPlayer2" type="VideoStreamPlayer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer/MarginContainer9/Control"]
+layout_mode = 2
+stream = SubResource("VideoStreamTheora_vc752")
+autoplay = true
+expand = true
+loop = true
+
+[node name="HSeparator9" type="HSeparator" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 50
+theme_override_styles/separator = ExtResource("5_8spm0")
+
+[node name="MarginContainer10" type="MarginContainer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 20
+
+[node name="Control" type="AspectRatioContainer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer/MarginContainer10"]
+custom_minimum_size = Vector2(0, 612)
+layout_mode = 2
+
+[node name="VideoStreamPlayer3" type="VideoStreamPlayer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer/MarginContainer10/Control"]
+layout_mode = 2
+stream = SubResource("VideoStreamTheora_orbi3")
+autoplay = true
+expand = true
+loop = true
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/margin_bottom = 50
+
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/MarginContainer"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_nmnhe")
+theme_override_font_sizes/font_size = 36
+text = "CLOSE"
+
+[connection signal="tab_selected" from="MarginContainer/VBoxContainer/TabBar" to="." method="_on_tab_bar_tab_selected"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/MarginContainer/Button" to="." method="_on_close_button_pressed"]

@@ -5,6 +5,7 @@ extends CanvasLayer
 @onready var leaderboard_ui = %LeaderboardUI
 
 var button_pressed = null
+var first_time = null
 
 func _ready():
 	print('main menu ready')
@@ -12,6 +13,7 @@ func _ready():
 	fade_timer.start()
 	fade_control.visible = true
 	fade_control.get_node("AnimationPlayer").play("fade_out")
+	first_time = GameVariables.best_score == 0;
 
 func _on_play_button_pressed():
 	button_pressed = "play"
@@ -23,6 +25,7 @@ func _on_settings_button_pressed():
 
 func _on_help_button_pressed():
 	button_pressed = "help"
+	play_fade_animation()
 
 
 func _on_quit_button_pressed():
@@ -40,7 +43,15 @@ func _on_fade_timer_timeout():
 	fade_timer.stop()
 	print('fade timer timeout')
 	if button_pressed == "play":
-		get_tree().change_scene_to_file("res://scenes/game.tscn")
+		var scene_path = "res://scenes/game.tscn"
+		GameVariables.previous_scene = scene_path
+		if first_time:
+			get_tree().change_scene_to_file("res://scenes/game_help_screen.tscn")
+		else:
+			get_tree().change_scene_to_file("res://scenes/game.tscn")
+	if button_pressed == "help":
+		GameVariables.previous_scene = "res://scenes/main_menu_screen.tscn"
+		get_tree().change_scene_to_file("res://scenes/game_help_screen.tscn")
 	elif button_pressed == "quit":
 		await Analytics.handle_exit()
 		get_tree().quit()
