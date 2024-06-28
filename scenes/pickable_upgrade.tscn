@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" path="res://scripts/pickable_upgrade.gd" id="1_3vtt1"]
 [ext_resource type="Shader" path="res://ressources/shaders/blink.gdshader" id="1_rtpt2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/upgrade_pick/upgrade_spell.png" id="2_aerhe"]
-[ext_resource type="AudioStream" path="res://assets/sounds/upgrade-pickup-bonus.mp3" id="3_kt2ki"]
+[ext_resource type="Texture2D" uid="uid://b8ox47bi77exa" path="res://assets/sprites/upgrade_pick/upgrade_spell.png" id="2_aerhe"]
+[ext_resource type="AudioStream" uid="uid://bwdseeiau7m8d" path="res://assets/sounds/upgrade-pickup-bonus.mp3" id="3_kt2ki"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_r40p2"]
 shader = ExtResource("1_rtpt2")
@@ -131,7 +131,7 @@ tracks/2/keys = {
 }
 
 [sub_resource type="Animation" id="Animation_lp2bp"]
-resource_name = "upgrade_pickup_animation"
+resource_name = "pickup_animation"
 length = 0.8
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -187,7 +187,7 @@ tracks/3/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_j23nl"]
 _data = {
 "RESET": SubResource("Animation_883u4"),
-"upgrade_pickup_animation": SubResource("Animation_lp2bp")
+"pickup_animation": SubResource("Animation_lp2bp")
 }
 
 [sub_resource type="Animation" id="Animation_2y4nf"]

@@ -1,10 +1,11 @@
-[gd_scene load_steps=26 format=3 uid="uid://brhdddsewha1e"]
+[gd_scene load_steps=31 format=3 uid="uid://brhdddsewha1e"]
 
 [ext_resource type="Texture2D" uid="uid://flrjc7wvlxw1" path="res://assets/sprites/coin/coin_gold.png" id="1_0gcpc"]
 [ext_resource type="Script" path="res://scripts/coin.gd" id="1_tbvlg"]
 [ext_resource type="Shader" path="res://ressources/shaders/blink.gdshader" id="2_8r6wb"]
 [ext_resource type="Texture2D" uid="uid://ca3c6nmss4asx" path="res://assets/sprites/coin/coin_red.png" id="3_ftypr"]
 [ext_resource type="AudioStream" uid="uid://bycmhl8jmywjd" path="res://assets/sounds/coin_pickup.wav" id="3_wb5eb"]
+[ext_resource type="Texture2D" uid="uid://cpuyc88c18tx5" path="res://assets/sprites/coin/coin_grey.png" id="5_5mwgn"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qonnt"]
 shader = ExtResource("2_8r6wb")
@@ -51,6 +52,26 @@ region = Rect2(48, 0, 16, 16)
 atlas = ExtResource("3_ftypr")
 region = Rect2(64, 0, 16, 16)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_fqqff"]
+atlas = ExtResource("5_5mwgn")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bt7mf"]
+atlas = ExtResource("5_5mwgn")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ve6y"]
+atlas = ExtResource("5_5mwgn")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_123oi"]
+atlas = ExtResource("5_5mwgn")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_etbqw"]
+atlas = ExtResource("5_5mwgn")
+region = Rect2(64, 0, 16, 16)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_5b46d"]
 animations = [{
 "frames": [{
@@ -91,6 +112,26 @@ animations = [{
 }],
 "loop": true,
 "name": &"double_coin",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fqqff")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bt7mf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ve6y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_123oi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_etbqw")
+}],
+"loop": true,
+"name": &"neutral_coin",
 "speed": 5.0
 }]
 
@@ -135,9 +176,6 @@ tracks/2/keys = {
 "update": 1,
 "values": [false]
 }
-
-[sub_resource type="Animation" id="Animation_muntr"]
-resource_name = "blink"
 
 [sub_resource type="Animation" id="Animation_gwpq5"]
 resource_name = "pickup_animation"
@@ -195,32 +233,16 @@ tracks/3/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_k1epa"]
 _data = {
 "RESET": SubResource("Animation_lb1gf"),
-"blink": SubResource("Animation_muntr"),
 "pickup_animation": SubResource("Animation_gwpq5")
 }
 
-[sub_resource type="Animation" id="Animation_dxjqg"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("AnimatedSprite2D:material:shader_parameter/flash_opacity")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.0]
-}
-
-[sub_resource type="Animation" id="Animation_73mke"]
+[sub_resource type="Animation" id="Animation_vin2v"]
 resource_name = "blink"
 length = 3.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("AnimatedSprite2D:material:shader_parameter/flash_opacity")
+tracks/0/path = NodePath("../AnimatedSprite2D:material:shader_parameter/flash_opacity")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -230,10 +252,25 @@ tracks/0/keys = {
 "values": [0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0]
 }
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_vnquu"]
+[sub_resource type="Animation" id="Animation_b24xr"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../AnimatedSprite2D:material:shader_parameter/flash_opacity")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5xbee"]
 _data = {
-"RESET": SubResource("Animation_dxjqg"),
-"blink": SubResource("Animation_73mke")
+"RESET": SubResource("Animation_b24xr"),
+"blink": SubResource("Animation_vin2v")
 }
 
 [node name="Coin" type="Area2D"]
@@ -244,7 +281,6 @@ script = ExtResource("1_tbvlg")
 material = SubResource("ShaderMaterial_qonnt")
 sprite_frames = SubResource("SpriteFrames_5b46d")
 autoplay = "default"
-frame_progress = 0.0352725
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 visible = false
@@ -260,8 +296,9 @@ libraries = {
 }
 
 [node name="BlinkEffect" type="AnimationPlayer" parent="."]
+root_node = NodePath("../AnimationPlayer")
 libraries = {
-"": SubResource("AnimationLibrary_vnquu")
+"": SubResource("AnimationLibrary_5xbee")
 }
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -132,3 +132,7 @@ func coin_bomb():
 
 func upgrade_spells():
 	octopus.upgrade_spell = true
+
+func nuke_bomb():
+	jelly_manager.kill_all_entities()
+	shark_manager.kill_all_entities()

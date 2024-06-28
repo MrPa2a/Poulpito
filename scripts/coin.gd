@@ -4,6 +4,7 @@ extends Area2D
 @onready var animated_sprite_2d = $AnimatedSprite2D
 
 @export var doubled = false;
+@export var neutral = false;
 
 var game_manager
 
@@ -15,13 +16,16 @@ func _ready():
 func _physics_process(delta):
 	if animated_sprite_2d.animation != "double_coin" && doubled:
 		animated_sprite_2d.animation = "double_coin"
-	elif animated_sprite_2d.animation != "default" && !doubled:
+	elif animated_sprite_2d.animation != "neutral_coin" && neutral:
+		animated_sprite_2d.animation = "neutral_coin"
+		animated_sprite_2d.self_modulate = Color(1, 1, 1, 0.7)
+	elif animated_sprite_2d.animation != "default" && !doubled && !neutral:
 		animated_sprite_2d.animation = "default"
 		
 	# Get nodes overlapping the coin
 	var nodes = get_overlapping_areas()
 	for node in nodes:
-		if node.name == "Magnet":
+		if node.name == "Magnet" && !neutral:
 			# move coin towards the players
 			position += (node.get_parent().position - position) / node.magnet_speed
 

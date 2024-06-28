@@ -15,10 +15,10 @@ const right_x = 85
 #const y_min = -150
 #const y_max = 150
 
-const CASE_HEIGHT = 30
+const CASE_HEIGHT = 33
 const GRID_SIZE = 10
-const MIN_Y = -150
-const MAX_Y = 150
+const MIN_Y = -165
+const MAX_Y = 165
 const CASE_CENTER_OFFSET = CASE_HEIGHT / 2
 
 func generate_enemy_positions(num_enemies):
@@ -74,6 +74,13 @@ func clear_and_generate_jellies(direction, num_enemies):
 			var x_pos = left_x if direction < 0 else right_x
 			jelly.position = Vector2(x_pos, new_pos_y)  # Assuming X position is fixed at 0
 			add_child(jelly)
+
+
+func kill_all_entities():
+	var jellies = get_children()
+	for jelly in jellies:
+		jelly.play_death()
+
 
 # clear all jellies and generate 'number' jelly in a given direction
 #func clear_and_generate_jellies(direction, number):

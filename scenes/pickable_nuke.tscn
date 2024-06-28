@@ -1,0 +1,258 @@
+[gd_scene load_steps=24 format=3 uid="uid://dls2bfrb7v1i"]
+
+[ext_resource type="Shader" path="res://ressources/shaders/blink.gdshader" id="1_qw0o8"]
+[ext_resource type="Script" path="res://scripts/pickable_nuke.gd" id="1_xus10"]
+[ext_resource type="Texture2D" uid="uid://b7e02eafnn66k" path="res://assets/sprites/nuke_pick/nuke_bomb.png" id="2_wrxn1"]
+[ext_resource type="AudioStream" uid="uid://bfbtv57wb7ftj" path="res://assets/sounds/nuke-pickup-bonus.mp3" id="3_k0v7k"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4k3b5"]
+shader = ExtResource("1_qw0o8")
+shader_parameter/flash_opacity = 0.0
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0cqgu"]
+atlas = ExtResource("2_wrxn1")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rfe50"]
+atlas = ExtResource("2_wrxn1")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cmb5n"]
+atlas = ExtResource("2_wrxn1")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w7amj"]
+atlas = ExtResource("2_wrxn1")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nn1gj"]
+atlas = ExtResource("2_wrxn1")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ax1yb"]
+atlas = ExtResource("2_wrxn1")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stqse"]
+atlas = ExtResource("2_wrxn1")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a51x1"]
+atlas = ExtResource("2_wrxn1")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wfwbi"]
+atlas = ExtResource("2_wrxn1")
+region = Rect2(128, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sxb8b"]
+atlas = ExtResource("2_wrxn1")
+region = Rect2(144, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5an0r"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0cqgu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rfe50")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cmb5n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w7amj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nn1gj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ax1yb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_stqse")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a51x1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wfwbi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sxb8b")
+}],
+"loop": true,
+"name": &"default",
+"speed": 7.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_i64pn"]
+radius = 8.0
+
+[sub_resource type="Animation" id="Animation_883u4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PickupSound:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_lp2bp"]
+resource_name = "pickup_animation"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("PickupSound:playing")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_j23nl"]
+_data = {
+"RESET": SubResource("Animation_883u4"),
+"pickup_animation": SubResource("Animation_lp2bp")
+}
+
+[sub_resource type="Animation" id="Animation_2y4nf"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:material:shader_parameter/flash_opacity")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_woawr"]
+resource_name = "blink"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:material:shader_parameter/flash_opacity")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.3, 0.4, 1.2, 1.3, 1.5, 1.6, 2.1, 2.2, 2.4, 2.5, 2.9, 3, 3.2, 3.3, 3.5, 3.6, 3.8, 3.9, 4, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 5, 6.1, 6.2, 6.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 1.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7aqrj"]
+_data = {
+"RESET": SubResource("Animation_2y4nf"),
+"blink": SubResource("Animation_woawr")
+}
+
+[node name="Nuke" type="Area2D"]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_xus10")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+material = SubResource("ShaderMaterial_4k3b5")
+sprite_frames = SubResource("SpriteFrames_5an0r")
+autoplay = "default"
+frame_progress = 0.566983
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visibility_layer = 2
+shape = SubResource("CircleShape2D_i64pn")
+
+[node name="PickupSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_k0v7k")
+volume_db = 10.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_j23nl")
+}
+
+[node name="BlinkEffect" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_7aqrj")
+}
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

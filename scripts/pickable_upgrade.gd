@@ -12,5 +12,5 @@ func _ready():
 func _on_body_entered(body):
 	if body.is_in_group("player"):
 		print("upgrade_pickup")
-		animation_player.play("upgrade_pickup_animation")
+		animation_player.play("pickup_animation")
 		game_manager.upgrade_spells()

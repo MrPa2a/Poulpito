@@ -23,10 +23,13 @@ const leaderboard_id = "poulpito-poulpito-leader-TaF5"
 
 @export var SHARK_CD = 10
 
+@export var previous_scene = ""
+
 func _ready():
 	load_score()
 	load_player()
 	load_settings()
+	update_score_from_leaderboard()
 
 func load_score():
 	print("Loading score...")
@@ -93,9 +96,14 @@ func save_player():
 func update_score_from_leaderboard():
 	var all_scores = (await Leaderboards.get_player_scores(leaderboard_id)).scores
 	print('user logged in ? ', PlayerAccounts.is_logged_in())
-	for curr_score in all_scores:
-		if curr_score.is_current_player == true:
-			var player_score = curr_score.score
-			if player_score && player_score > best_score:
-				print("updating best score from leaderboard : ", player_score)
-				best_score = player_score
+	if PlayerAccounts.is_logged_in():
+		for curr_score in all_scores:
+			if curr_score.is_current_player == true:
+				var player_score = curr_score.score
+				if player_score && player_score > best_score:
+					print("updating best score from leaderboard : ", player_score)
+					best_score = player_score
+					save_score()
+				elif player_score && player_score < best_score:
+					print("updating best score to leaderboard : ", best_score)
+					await Leaderboards.post_guest_score(GameVariables.leaderboard_id, GameVariables.best_score, player_name)
