@@ -52,9 +52,8 @@ func _process(delta):
 	var nb_coins = get_child_count()
 	if nb_coins == 0:
 		generate_coin(double_coin)
-	else :
-		if game_manager.double_coin_timer && game_manager.double_coin_timer.time_left <= 3 && game_manager.double_coin_timer.time_left >= 2:
-			get_child(0).get_node("AnimationPlayer").play("blink")
+	if game_manager.double_coin_timer && game_manager.double_coin_timer.time_left <= 3 && game_manager.double_coin_timer.time_left >= 2:
+		get_child(0).get_node("BlinkEffect").play("blink")
  
 
 func change_coins():
@@ -71,7 +70,7 @@ func coin_bomb():
 	await get_tree().create_timer(2).timeout
 	for coin in current_coins:
 		if is_instance_valid(coin):
-			var animation_player = coin.get_node("AnimationPlayer") as AnimationPlayer
+			var animation_player = coin.get_node("BlinkEffect") as AnimationPlayer
 			animation_player.play("blink")
 	await get_tree().create_timer(3).timeout
 	
