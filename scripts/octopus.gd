@@ -42,14 +42,14 @@ var progress_bars
 @onready var water_jump_sound = $WaterJumpSound
 @onready var dash_sound = $DashSound
 
-@onready var shoot_button = %ShootButton
-@onready var shield_button = %ShieldButton
-@onready var dash_button = %DashButton
-@onready var magnet_button = %MagnetButton
+@onready var shoot_button = get_tree().get_nodes_in_group("spell_buttons")[0]
+@onready var shield_button = get_tree().get_nodes_in_group("spell_buttons")[1]
+@onready var dash_button = get_tree().get_nodes_in_group("spell_buttons")[2]
+@onready var magnet_button = get_tree().get_nodes_in_group("spell_buttons")[3]
 
-@onready var amo_1 = %Amo1
-@onready var amo_2 = %Amo2
-@onready var amo_3 = %Amo3
+@onready var amo_1 = get_tree().get_nodes_in_group("cooldown_icons")[0]
+@onready var amo_2 = get_tree().get_nodes_in_group("cooldown_icons")[1]
+@onready var amo_3 = get_tree().get_nodes_in_group("cooldown_icons")[2]
 
 const BULLET = preload("res://scenes/bullet.tscn")
 const SHIELD = preload("res://scenes/shield.tscn")
