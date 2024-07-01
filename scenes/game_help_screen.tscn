@@ -1,7 +1,7 @@
 [gd_scene load_steps=24 format=3 uid="uid://digfkjqg6jglq"]
 
 [ext_resource type="Texture2D" uid="uid://md7e88tgwgtd" path="res://assets/background/background_at_scale.png" id="1_pjpao"]
-[ext_resource type="Script" path="res://game_help_screen.gd" id="1_ywnhd"]
+[ext_resource type="Script" path="res://scenes/game_help_screen.gd" id="1_ywnhd"]
 [ext_resource type="FontFile" uid="uid://o3bpaisa7noi" path="res://assets/font/PixelOperator8.ttf" id="2_nmnhe"]
 [ext_resource type="FontFile" uid="uid://84or4n718anx" path="res://assets/font/PixelOperator8-Bold.ttf" id="3_p4v2n"]
 [ext_resource type="StyleBox" uid="uid://doc5jeye7x3pg" path="res://ressources/style/separator.tres" id="5_8spm0"]

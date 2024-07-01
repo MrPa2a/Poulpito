@@ -136,3 +136,8 @@ func upgrade_spells():
 func nuke_bomb():
 	jelly_manager.kill_all_entities()
 	shark_manager.kill_all_entities()
+
+func _on_octopus_octopus_collided(direction):
+	print("collided from octopus")
+	update_jelly_number()
+	jelly_manager.clear_and_generate_jellies(direction, nb_jellies)

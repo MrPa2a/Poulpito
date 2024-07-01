@@ -5,6 +5,8 @@ const JUMP_VELOCITY = -120.0
 var gravity = 200
 
 signal octopus_started
+signal octopus_collided
+
 var started = false
 var direction = 1
 var upgrade_spell = false
@@ -128,8 +130,9 @@ func _physics_process(delta):
 		scale.x *= -1
 		velocity.x = direction * SPEED
 		gravity = 200
-		game_manager.update_jelly_number()
-		jelly_manager.clear_and_generate_jellies(direction, game_manager.nb_jellies)
+		octopus_collided.emit(direction)
+		#game_manager.update_jelly_number()
+		#jelly_manager.clear_and_generate_jellies(direction, game_manager.nb_jellies)
 
 	# Handle jump.
 	if Input.is_action_just_pressed("jump") && not GameVariables.has_died:

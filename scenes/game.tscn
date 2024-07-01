@@ -396,5 +396,6 @@ scale = Vector2(0.7, 0.7)
 [connection signal="timeout" from="GameManager/SharkManager/SharkIndicatorTimer" to="GameManager/SharkManager" method="_on_shark_indicator_timer_timeout"]
 [connection signal="timeout" from="GameManager/PickableManager/PickableSpawnTimer" to="GameManager/PickableManager" method="_on_pickable_spawn_timer_timeout"]
 [connection signal="timeout" from="GameManager/PickableManager/PickableDecayTimer" to="GameManager/PickableManager" method="_on_pickable_decay_timer_timeout"]
+[connection signal="octopus_collided" from="Octopus" to="GameManager" method="_on_octopus_octopus_collided"]
 [connection signal="octopus_started" from="Octopus" to="GameManager/SharkManager" method="_on_octopus_octopus_started"]
 [connection signal="octopus_started" from="Octopus" to="GameManager/PickableManager" method="_on_octopus_started"]
