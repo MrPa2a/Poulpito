@@ -1,10 +1,28 @@
-[gd_scene load_steps=24 format=3 uid="uid://digfkjqg6jglq"]
+[gd_scene load_steps=42 format=3 uid="uid://digfkjqg6jglq"]
 
 [ext_resource type="Texture2D" uid="uid://md7e88tgwgtd" path="res://assets/background/background_at_scale.png" id="1_pjpao"]
-[ext_resource type="Script" path="res://scenes/game_help_screen.gd" id="1_ywnhd"]
+[ext_resource type="Script" path="res://scripts/game_help_screen.gd" id="1_ywnhd"]
 [ext_resource type="FontFile" uid="uid://o3bpaisa7noi" path="res://assets/font/PixelOperator8.ttf" id="2_nmnhe"]
 [ext_resource type="FontFile" uid="uid://84or4n718anx" path="res://assets/font/PixelOperator8-Bold.ttf" id="3_p4v2n"]
 [ext_resource type="StyleBox" uid="uid://doc5jeye7x3pg" path="res://ressources/style/separator.tres" id="5_8spm0"]
+[ext_resource type="Texture2D" uid="uid://bap7fhb34o8qq" path="res://assets/screenshots/basics_goal.png" id="5_wafxv"]
+[ext_resource type="Texture2D" uid="uid://baaol3gtcbbb1" path="res://assets/screenshots/basics_points.png" id="7_0j4vd"]
+[ext_resource type="Texture2D" uid="uid://1ccd4k2wjykj" path="res://assets/screenshots/basics_enemies.png" id="8_djan6"]
+[ext_resource type="Texture2D" uid="uid://cg3yio6m5epq1" path="res://assets/screenshots/spell_purpose.png" id="9_xwnir"]
+[ext_resource type="Texture2D" uid="uid://ctyb6nnpq1rdv" path="res://assets/screenshots/spell_shoot.png" id="10_4eikd"]
+[ext_resource type="Texture2D" uid="uid://bakeah8wq4ma6" path="res://assets/screenshots/spell_shield.png" id="11_fwxul"]
+[ext_resource type="Texture2D" uid="uid://clehb0i7figxe" path="res://assets/screenshots/spell_dash.png" id="12_eco3f"]
+[ext_resource type="Texture2D" uid="uid://bfgyrg8kgnug" path="res://assets/screenshots/spell_magnet.png" id="13_1dypl"]
+[ext_resource type="Texture2D" uid="uid://c0seas7ilnt1w" path="res://assets/screenshots/bonus_purpose.png" id="14_yxwtk"]
+[ext_resource type="Texture2D" uid="uid://vk1huxwtwv7i" path="res://assets/screenshots/bonus_clock.png" id="15_forbv"]
+[ext_resource type="Texture2D" uid="uid://cadu20f07hav0" path="res://assets/screenshots/bonus_double.png" id="16_ibry8"]
+[ext_resource type="Texture2D" uid="uid://b61ur1c6pq2fu" path="res://assets/screenshots/bonus_bomb.png" id="17_n8kc5"]
+[ext_resource type="Texture2D" uid="uid://c83ewy18pyywk" path="res://assets/screenshots/bonus_nuke.png" id="18_djxmk"]
+[ext_resource type="Texture2D" uid="uid://0w5d2g43ag1g" path="res://assets/screenshots/bonus_upgrade.png" id="19_gcvtt"]
+[ext_resource type="Texture2D" uid="uid://uu4rdwicqrsp" path="res://assets/screenshots/bonus_upgrade_shoot.png" id="20_mc2ux"]
+[ext_resource type="Texture2D" uid="uid://bcvaloln7i1ww" path="res://assets/screenshots/bonus_upgrade_shield.png" id="21_hc7l5"]
+[ext_resource type="Texture2D" uid="uid://b485kxs3qenqg" path="res://assets/screenshots/bonus_upgrade_dash.png" id="22_x4blb"]
+[ext_resource type="Texture2D" uid="uid://cil0myef7xif3" path="res://assets/screenshots/bonus_upgrade_magnet.png" id="23_3k88k"]
 
 [sub_resource type="VideoStreamTheora" id="VideoStreamTheora_3ktu2"]
 file = "assets/videos/basics_goal.ogg"
@@ -116,6 +134,7 @@ size_flags_vertical = 3
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
+mouse_filter = 2
 
 [node name="GoalLabel" type="Label" parent="MarginContainer/VBoxContainer/Control/BasicsVBoxContainer"]
 custom_minimum_size = Vector2(0, 80)
@@ -126,6 +145,7 @@ text = "Goal"
 
 [node name="GoalRichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/Control/BasicsVBoxContainer"]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/line_separation = 10
 theme_override_fonts/normal_font = ExtResource("2_nmnhe")
 theme_override_font_sizes/normal_font_size = 24
@@ -134,14 +154,22 @@ fit_content = true
 
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/Control/BasicsVBoxContainer"]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/margin_top = 20
 
 [node name="Control" type="AspectRatioContainer" parent="MarginContainer/VBoxContainer/Control/BasicsVBoxContainer/MarginContainer"]
 custom_minimum_size = Vector2(0, 612)
 layout_mode = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/Control/BasicsVBoxContainer/MarginContainer/Control"]
+layout_mode = 2
+texture = ExtResource("5_wafxv")
+expand_mode = 1
 
 [node name="GoalVideoStreamPlayer" type="VideoStreamPlayer" parent="MarginContainer/VBoxContainer/Control/BasicsVBoxContainer/MarginContainer/Control"]
 layout_mode = 2
+mouse_filter = 2
 stream = SubResource("VideoStreamTheora_3ktu2")
 autoplay = true
 expand = true
@@ -149,6 +177,7 @@ loop = true
 
 [node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer/Control/BasicsVBoxContainer"]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/separation = 50
 theme_override_styles/separator = ExtResource("5_8spm0")
 
@@ -161,6 +190,7 @@ text = "Points"
 
 [node name="PointsRichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/Control/BasicsVBoxContainer"]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/line_separation = 10
 theme_override_fonts/normal_font = ExtResource("2_nmnhe")
 theme_override_font_sizes/normal_font_size = 24
@@ -169,14 +199,22 @@ fit_content = true
 
 [node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/VBoxContainer/Control/BasicsVBoxContainer"]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/margin_top = 20
 
 [node name="Control2" type="AspectRatioContainer" parent="MarginContainer/VBoxContainer/Control/BasicsVBoxContainer/MarginContainer2"]
 custom_minimum_size = Vector2(0, 612)
 layout_mode = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/Control/BasicsVBoxContainer/MarginContainer2/Control2"]
+layout_mode = 2
+texture = ExtResource("7_0j4vd")
+expand_mode = 1
 
 [node name="PointsVideoStreamPlayer" type="VideoStreamPlayer" parent="MarginContainer/VBoxContainer/Control/BasicsVBoxContainer/MarginContainer2/Control2"]
 layout_mode = 2
+mouse_filter = 2
 stream = SubResource("VideoStreamTheora_3nwax")
 autoplay = true
 expand = true
@@ -184,6 +222,7 @@ loop = true
 
 [node name="HSeparator2" type="HSeparator" parent="MarginContainer/VBoxContainer/Control/BasicsVBoxContainer"]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/separation = 50
 theme_override_styles/separator = ExtResource("5_8spm0")
 
@@ -196,6 +235,7 @@ text = "Enemies"
 
 [node name="EnemiesRichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/Control/BasicsVBoxContainer"]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/line_separation = 10
 theme_override_fonts/normal_font = ExtResource("2_nmnhe")
 theme_override_font_sizes/normal_font_size = 24
@@ -209,14 +249,22 @@ fit_content = true
 
 [node name="MarginContainer3" type="MarginContainer" parent="MarginContainer/VBoxContainer/Control/BasicsVBoxContainer"]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/margin_top = 20
 
 [node name="Control3" type="AspectRatioContainer" parent="MarginContainer/VBoxContainer/Control/BasicsVBoxContainer/MarginContainer3"]
 custom_minimum_size = Vector2(0, 612)
 layout_mode = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/Control/BasicsVBoxContainer/MarginContainer3/Control3"]
+layout_mode = 2
+texture = ExtResource("8_djan6")
+expand_mode = 1
 
 [node name="EnemiesVideoStreamPlayer" type="VideoStreamPlayer" parent="MarginContainer/VBoxContainer/Control/BasicsVBoxContainer/MarginContainer3/Control3"]
 layout_mode = 2
+mouse_filter = 2
 stream = SubResource("VideoStreamTheora_ttx10")
 autoplay = true
 expand = true
@@ -227,6 +275,7 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 2
 size_flags_horizontal = 3
+mouse_filter = 2
 
 [node name="SpellLabel" type="Label" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer"]
 custom_minimum_size = Vector2(0, 80)
@@ -237,6 +286,7 @@ text = "Purpose"
 
 [node name="SpellRichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer"]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/line_separation = 10
 theme_override_fonts/normal_font = ExtResource("2_nmnhe")
 theme_override_font_sizes/normal_font_size = 24
@@ -245,14 +295,22 @@ fit_content = true
 
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer"]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/margin_top = 20
 
 [node name="Control" type="AspectRatioContainer" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer/MarginContainer"]
 custom_minimum_size = Vector2(0, 612)
 layout_mode = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer/MarginContainer/Control"]
+layout_mode = 2
+texture = ExtResource("9_xwnir")
+expand_mode = 1
 
 [node name="SpellVideoStreamPlayer" type="VideoStreamPlayer" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer/MarginContainer/Control"]
 layout_mode = 2
+mouse_filter = 2
 stream = SubResource("VideoStreamTheora_xx3is")
 autoplay = true
 expand = true
@@ -260,6 +318,7 @@ loop = true
 
 [node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer"]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/separation = 50
 theme_override_styles/separator = ExtResource("5_8spm0")
 
@@ -272,6 +331,7 @@ text = "Shoot"
 
 [node name="ShootRichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer"]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/line_separation = 10
 theme_override_fonts/normal_font = ExtResource("2_nmnhe")
 theme_override_font_sizes/normal_font_size = 24
@@ -280,14 +340,22 @@ fit_content = true
 
 [node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer"]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/margin_top = 20
 
 [node name="Control" type="AspectRatioContainer" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer/MarginContainer2"]
 custom_minimum_size = Vector2(0, 612)
 layout_mode = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer/MarginContainer2/Control"]
+layout_mode = 2
+texture = ExtResource("10_4eikd")
+expand_mode = 1
 
 [node name="ShootVideoStreamPlayer" type="VideoStreamPlayer" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer/MarginContainer2/Control"]
 layout_mode = 2
+mouse_filter = 2
 stream = SubResource("VideoStreamTheora_1ry7j")
 autoplay = true
 expand = true
@@ -295,6 +363,7 @@ loop = true
 
 [node name="HSeparator2" type="HSeparator" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer"]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/separation = 50
 theme_override_styles/separator = ExtResource("5_8spm0")
 
@@ -307,6 +376,7 @@ text = "Shield"
 
 [node name="ShieldRichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer"]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/line_separation = 10
 theme_override_fonts/normal_font = ExtResource("2_nmnhe")
 theme_override_font_sizes/normal_font_size = 24
@@ -316,14 +386,22 @@ fit_content = true
 
 [node name="MarginContainer3" type="MarginContainer" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer"]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/margin_top = 20
 
 [node name="Control" type="AspectRatioContainer" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer/MarginContainer3"]
 custom_minimum_size = Vector2(0, 612)
 layout_mode = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer/MarginContainer3/Control"]
+layout_mode = 2
+texture = ExtResource("11_fwxul")
+expand_mode = 1
 
 [node name="ShieldVideoStreamPlayer" type="VideoStreamPlayer" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer/MarginContainer3/Control"]
 layout_mode = 2
+mouse_filter = 2
 stream = SubResource("VideoStreamTheora_db7uy")
 autoplay = true
 expand = true
@@ -331,6 +409,7 @@ loop = true
 
 [node name="HSeparator3" type="HSeparator" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer"]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/separation = 50
 theme_override_styles/separator = ExtResource("5_8spm0")
 
@@ -343,6 +422,7 @@ text = "Dash"
 
 [node name="DashRichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer"]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/line_separation = 10
 theme_override_fonts/normal_font = ExtResource("2_nmnhe")
 theme_override_font_sizes/normal_font_size = 24
@@ -352,14 +432,22 @@ fit_content = true
 
 [node name="MarginContainer4" type="MarginContainer" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer"]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/margin_top = 20
 
 [node name="Control" type="AspectRatioContainer" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer/MarginContainer4"]
 custom_minimum_size = Vector2(0, 612)
 layout_mode = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer/MarginContainer4/Control"]
+layout_mode = 2
+texture = ExtResource("12_eco3f")
+expand_mode = 1
 
 [node name="DashVideoStreamPlayer" type="VideoStreamPlayer" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer/MarginContainer4/Control"]
 layout_mode = 2
+mouse_filter = 2
 stream = SubResource("VideoStreamTheora_cuqdp")
 autoplay = true
 expand = true
@@ -367,6 +455,7 @@ loop = true
 
 [node name="HSeparator4" type="HSeparator" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer"]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/separation = 50
 theme_override_styles/separator = ExtResource("5_8spm0")
 
@@ -379,6 +468,7 @@ text = "Magnet"
 
 [node name="MagnetRichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer"]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/line_separation = 10
 theme_override_fonts/normal_font = ExtResource("2_nmnhe")
 theme_override_font_sizes/normal_font_size = 24
@@ -388,14 +478,22 @@ fit_content = true
 
 [node name="MarginContainer5" type="MarginContainer" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer"]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/margin_top = 20
 
 [node name="Control" type="AspectRatioContainer" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer/MarginContainer5"]
 custom_minimum_size = Vector2(0, 612)
 layout_mode = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer/MarginContainer5/Control"]
+layout_mode = 2
+texture = ExtResource("13_1dypl")
+expand_mode = 1
 
 [node name="MagnetVideoStreamPlayer" type="VideoStreamPlayer" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer/MarginContainer5/Control"]
 layout_mode = 2
+mouse_filter = 2
 stream = SubResource("VideoStreamTheora_6inlg")
 autoplay = true
 expand = true
@@ -406,6 +504,7 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 2
 size_flags_horizontal = 3
+mouse_filter = 2
 
 [node name="BonusLabel" type="Label" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
 custom_minimum_size = Vector2(0, 80)
@@ -416,6 +515,7 @@ text = "Purpose"
 
 [node name="BonusRichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/line_separation = 10
 theme_override_fonts/normal_font = ExtResource("2_nmnhe")
 theme_override_font_sizes/normal_font_size = 24
@@ -424,14 +524,22 @@ fit_content = true
 
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/margin_top = 20
 
 [node name="Control" type="AspectRatioContainer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer/MarginContainer"]
 custom_minimum_size = Vector2(0, 612)
 layout_mode = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer/MarginContainer/Control"]
+layout_mode = 2
+texture = ExtResource("14_yxwtk")
+expand_mode = 1
 
 [node name="BonusVideoStreamPlayer" type="VideoStreamPlayer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer/MarginContainer/Control"]
 layout_mode = 2
+mouse_filter = 2
 stream = SubResource("VideoStreamTheora_08et2")
 autoplay = true
 expand = true
@@ -439,6 +547,7 @@ loop = true
 
 [node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/separation = 50
 theme_override_styles/separator = ExtResource("5_8spm0")
 
@@ -451,6 +560,7 @@ text = "Clock"
 
 [node name="ClockRichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/line_separation = 10
 theme_override_fonts/normal_font = ExtResource("2_nmnhe")
 theme_override_font_sizes/normal_font_size = 24
@@ -459,14 +569,22 @@ fit_content = true
 
 [node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/margin_top = 20
 
 [node name="Control" type="AspectRatioContainer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer/MarginContainer2"]
 custom_minimum_size = Vector2(0, 612)
 layout_mode = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer/MarginContainer2/Control"]
+layout_mode = 2
+texture = ExtResource("15_forbv")
+expand_mode = 1
 
 [node name="ClockVideoStreamPlayer" type="VideoStreamPlayer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer/MarginContainer2/Control"]
 layout_mode = 2
+mouse_filter = 2
 stream = SubResource("VideoStreamTheora_ks3aq")
 autoplay = true
 expand = true
@@ -474,6 +592,7 @@ loop = true
 
 [node name="HSeparator2" type="HSeparator" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/separation = 50
 theme_override_styles/separator = ExtResource("5_8spm0")
 
@@ -486,6 +605,7 @@ text = "Double Coins"
 
 [node name="DoubleRichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/line_separation = 10
 theme_override_fonts/normal_font = ExtResource("2_nmnhe")
 theme_override_font_sizes/normal_font_size = 24
@@ -495,14 +615,22 @@ fit_content = true
 
 [node name="MarginContainer3" type="MarginContainer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/margin_top = 20
 
 [node name="Control" type="AspectRatioContainer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer/MarginContainer3"]
 custom_minimum_size = Vector2(0, 612)
 layout_mode = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer/MarginContainer3/Control"]
+layout_mode = 2
+texture = ExtResource("16_ibry8")
+expand_mode = 1
 
 [node name="DoubleVideoStreamPlayer" type="VideoStreamPlayer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer/MarginContainer3/Control"]
 layout_mode = 2
+mouse_filter = 2
 stream = SubResource("VideoStreamTheora_i1lpd")
 autoplay = true
 expand = true
@@ -510,6 +638,7 @@ loop = true
 
 [node name="HSeparator3" type="HSeparator" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/separation = 50
 theme_override_styles/separator = ExtResource("5_8spm0")
 
@@ -522,6 +651,7 @@ text = "Coin Bomb"
 
 [node name="BombRichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/line_separation = 10
 theme_override_fonts/normal_font = ExtResource("2_nmnhe")
 theme_override_font_sizes/normal_font_size = 24
@@ -531,14 +661,22 @@ fit_content = true
 
 [node name="MarginContainer4" type="MarginContainer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/margin_top = 20
 
 [node name="Control" type="AspectRatioContainer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer/MarginContainer4"]
 custom_minimum_size = Vector2(0, 612)
 layout_mode = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer/MarginContainer4/Control"]
+layout_mode = 2
+texture = ExtResource("17_n8kc5")
+expand_mode = 1
 
 [node name="BombVideoStreamPlayer" type="VideoStreamPlayer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer/MarginContainer4/Control"]
 layout_mode = 2
+mouse_filter = 2
 stream = SubResource("VideoStreamTheora_s66tm")
 autoplay = true
 expand = true
@@ -546,6 +684,7 @@ loop = true
 
 [node name="HSeparator4" type="HSeparator" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/separation = 50
 theme_override_styles/separator = ExtResource("5_8spm0")
 
@@ -558,6 +697,7 @@ text = "Nuke"
 
 [node name="NukeRichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/line_separation = 10
 theme_override_fonts/normal_font = ExtResource("2_nmnhe")
 theme_override_font_sizes/normal_font_size = 24
@@ -567,14 +707,22 @@ fit_content = true
 
 [node name="MarginContainer5" type="MarginContainer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/margin_top = 20
 
 [node name="Control" type="AspectRatioContainer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer/MarginContainer5"]
 custom_minimum_size = Vector2(0, 612)
 layout_mode = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer/MarginContainer5/Control"]
+layout_mode = 2
+texture = ExtResource("18_djxmk")
+expand_mode = 1
 
 [node name="NukeVideoStreamPlayer" type="VideoStreamPlayer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer/MarginContainer5/Control"]
 layout_mode = 2
+mouse_filter = 2
 stream = SubResource("VideoStreamTheora_5plvj")
 autoplay = true
 expand = true
@@ -582,6 +730,7 @@ loop = true
 
 [node name="HSeparator5" type="HSeparator" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/separation = 50
 theme_override_styles/separator = ExtResource("5_8spm0")
 
@@ -594,6 +743,7 @@ text = "Upgrade"
 
 [node name="UpgradeRichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/line_separation = 10
 theme_override_fonts/normal_font = ExtResource("2_nmnhe")
 theme_override_font_sizes/normal_font_size = 24
@@ -611,14 +761,22 @@ fit_content = true
 
 [node name="MarginContainer6" type="MarginContainer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/margin_top = 20
 
 [node name="Control" type="AspectRatioContainer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer/MarginContainer6"]
 custom_minimum_size = Vector2(0, 612)
 layout_mode = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer/MarginContainer6/Control"]
+layout_mode = 2
+texture = ExtResource("19_gcvtt")
+expand_mode = 1
 
 [node name="BaseVideoStreamPlayer" type="VideoStreamPlayer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer/MarginContainer6/Control"]
 layout_mode = 2
+mouse_filter = 2
 stream = SubResource("VideoStreamTheora_fr7ci")
 autoplay = true
 expand = true
@@ -626,19 +784,28 @@ loop = true
 
 [node name="HSeparator6" type="HSeparator" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/separation = 50
 theme_override_styles/separator = ExtResource("5_8spm0")
 
 [node name="MarginContainer7" type="MarginContainer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/margin_top = 20
 
 [node name="Control" type="AspectRatioContainer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer/MarginContainer7"]
 custom_minimum_size = Vector2(0, 612)
 layout_mode = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer/MarginContainer7/Control"]
+layout_mode = 2
+texture = ExtResource("20_mc2ux")
+expand_mode = 1
 
 [node name="UpgradeVideoStreamPlayer" type="VideoStreamPlayer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer/MarginContainer7/Control"]
 layout_mode = 2
+mouse_filter = 2
 stream = SubResource("VideoStreamTheora_w5ck3")
 autoplay = true
 expand = true
@@ -646,19 +813,28 @@ loop = true
 
 [node name="HSeparator7" type="HSeparator" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/separation = 50
 theme_override_styles/separator = ExtResource("5_8spm0")
 
 [node name="MarginContainer8" type="MarginContainer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/margin_top = 20
 
 [node name="Control" type="AspectRatioContainer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer/MarginContainer8"]
 custom_minimum_size = Vector2(0, 612)
 layout_mode = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer/MarginContainer8/Control"]
+layout_mode = 2
+texture = ExtResource("21_hc7l5")
+expand_mode = 1
 
 [node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer/MarginContainer8/Control"]
 layout_mode = 2
+mouse_filter = 2
 stream = SubResource("VideoStreamTheora_dvh1a")
 autoplay = true
 expand = true
@@ -666,19 +842,28 @@ loop = true
 
 [node name="HSeparator8" type="HSeparator" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/separation = 50
 theme_override_styles/separator = ExtResource("5_8spm0")
 
 [node name="MarginContainer9" type="MarginContainer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/margin_top = 20
 
 [node name="Control" type="AspectRatioContainer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer/MarginContainer9"]
 custom_minimum_size = Vector2(0, 612)
 layout_mode = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer/MarginContainer9/Control"]
+layout_mode = 2
+texture = ExtResource("22_x4blb")
+expand_mode = 1
 
 [node name="VideoStreamPlayer2" type="VideoStreamPlayer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer/MarginContainer9/Control"]
 layout_mode = 2
+mouse_filter = 2
 stream = SubResource("VideoStreamTheora_vc752")
 autoplay = true
 expand = true
@@ -686,19 +871,28 @@ loop = true
 
 [node name="HSeparator9" type="HSeparator" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/separation = 50
 theme_override_styles/separator = ExtResource("5_8spm0")
 
 [node name="MarginContainer10" type="MarginContainer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/margin_top = 20
 
 [node name="Control" type="AspectRatioContainer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer/MarginContainer10"]
 custom_minimum_size = Vector2(0, 612)
 layout_mode = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer/MarginContainer10/Control"]
+layout_mode = 2
+texture = ExtResource("23_3k88k")
+expand_mode = 1
 
 [node name="VideoStreamPlayer3" type="VideoStreamPlayer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer/MarginContainer10/Control"]
 layout_mode = 2
+mouse_filter = 2
 stream = SubResource("VideoStreamTheora_orbi3")
 autoplay = true
 expand = true
