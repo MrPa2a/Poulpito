@@ -149,7 +149,7 @@ mouse_filter = 2
 theme_override_constants/line_separation = 10
 theme_override_fonts/normal_font = ExtResource("2_nmnhe")
 theme_override_font_sizes/normal_font_size = 24
-text = "In \"Poulpito,\" your goal is to navigate the octopus through an underwater world, jumping from wall to wall while avoiding enemies and collecting as many coins as possible."
+text = "As \"Poulpito\", your goal is to navigate through an underwater world, jumping from wall to wall while avoiding enemies and collecting as many coins as possible."
 fit_content = true
 
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/Control/BasicsVBoxContainer"]
@@ -240,9 +240,9 @@ theme_override_constants/line_separation = 10
 theme_override_fonts/normal_font = ExtResource("2_nmnhe")
 theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
-text = "Watch out for the enemies, if you touches one, you die. There are two main types of them:
+text = "Watch out for the enemies, if you touch one, you die. There are two main types:
 
-Jellyfish: These enemies are fixed on the walls, generated at each bounce
+Jellyfishes: These enemies are fixed on the walls, generated after each bounce.
 
 Sharks: These predators appear randomly and move horizontally."
 fit_content = true
@@ -327,7 +327,7 @@ custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_p4v2n")
 theme_override_font_sizes/font_size = 40
-text = "Shoot"
+text = "Shot"
 
 [node name="ShootRichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer"]
 layout_mode = 2
@@ -335,7 +335,7 @@ mouse_filter = 2
 theme_override_constants/line_separation = 10
 theme_override_fonts/normal_font = ExtResource("2_nmnhe")
 theme_override_font_sizes/normal_font_size = 24
-text = "Shoot an ink projectile horizontaly from Poulpito's position. Kill the first enemy hit."
+text = "Shoot an ink projectile horizontaly from Poulpito's position. Kills the first enemy hit."
 fit_content = true
 
 [node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer"]
@@ -381,7 +381,7 @@ theme_override_constants/line_separation = 10
 theme_override_fonts/normal_font = ExtResource("2_nmnhe")
 theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
-text = "Creates a temporary bubble shield around Poulpito, protecting from one enemy hit, or diseapering after few seconds if nothing is hit"
+text = "Creates a temporary bubble shield around Poulpito, protecting from one enemy hit, or disappearing after a few seconds if nothing is hit."
 fit_content = true
 
 [node name="MarginContainer3" type="MarginContainer" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer"]
@@ -427,7 +427,7 @@ theme_override_constants/line_separation = 10
 theme_override_fonts/normal_font = ExtResource("2_nmnhe")
 theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
-text = "Projects Poulpito horizontally towards the next wall. Other spells can be used during the travel time. Can also be cancelled by a jump"
+text = "Projects Poulpito horizontally towards the next wall. Other spells can be used during the travel time. Can also be cancelled by a jump."
 fit_content = true
 
 [node name="MarginContainer4" type="MarginContainer" parent="MarginContainer/VBoxContainer/Control/SpellsVBoxContainer"]
@@ -564,7 +564,7 @@ mouse_filter = 2
 theme_override_constants/line_separation = 10
 theme_override_fonts/normal_font = ExtResource("2_nmnhe")
 theme_override_font_sizes/normal_font_size = 24
-text = "Resets all spells cooldown"
+text = "Resets all spells cooldown."
 fit_content = true
 
 [node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
@@ -656,7 +656,7 @@ theme_override_constants/line_separation = 10
 theme_override_fonts/normal_font = ExtResource("2_nmnhe")
 theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
-text = "Spread ten coins randomly on the map, which disappear after 5 seconds and cannot be attracted by the magnet."
+text = "Spread ten coins randomly on the map, disappearing after 5 seconds. They cannot be attracted by the magnet."
 fit_content = true
 
 [node name="MarginContainer4" type="MarginContainer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
@@ -702,7 +702,7 @@ theme_override_constants/line_separation = 10
 theme_override_fonts/normal_font = ExtResource("2_nmnhe")
 theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
-text = "Kill all enemies on the map"
+text = "Kills all enemies on the map."
 fit_content = true
 
 [node name="MarginContainer5" type="MarginContainer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
@@ -748,15 +748,15 @@ theme_override_constants/line_separation = 10
 theme_override_fonts/normal_font = ExtResource("2_nmnhe")
 theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
-text = "Upgrades the next cast spell.
+text = "Upgrades the next spell cast.
 
-Shoot : Increases three shot charges, each shot firing 3 bullets simultaneously
+Shot : Increases three shot charges, each shot firing 3 bullets simultaneously.
 
 Shield : Grants a shield that kills any enemy that touches it and remains active for the whole duration of the effect.
 
 Dash : On the first throw, freezes Poulpito in place; on the second, throws a classic dash. Other spells can be used between the two casts.
 
-Magnet : Double the magnet's range and speed of attraction "
+Magnet : Double the magnet's range and attraction speed."
 fit_content = true
 
 [node name="MarginContainer6" type="MarginContainer" parent="MarginContainer/VBoxContainer/Control/BonusVBoxContainer"]
