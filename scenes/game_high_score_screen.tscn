@@ -70,6 +70,7 @@ theme_override_fonts/font = ExtResource("3_lgc48")
 theme_override_font_sizes/font_size = 24
 placeholder_text = "Enter a name"
 alignment = 1
+max_length = 15
 
 [node name="CenterContainer" type="CenterContainer" parent="FullScreenContainer/CardMarginContainer/CardContainer/ContentMarginContainer/Rows"]
 layout_mode = 2
