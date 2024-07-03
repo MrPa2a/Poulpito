@@ -15,9 +15,11 @@ func _ready():
 	fade_control.get_node("AnimationPlayer").play("fade_out")
 	first_time = GameVariables.best_score == 0;
 
+
 func _on_play_button_pressed():
 	button_pressed = "play"
 	play_fade_animation()
+
 
 func _on_settings_button_pressed():
 	button_pressed = "settings"

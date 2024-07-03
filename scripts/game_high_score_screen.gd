@@ -25,7 +25,7 @@ func _on_publish_button_pressed():
 	else:
 		GameVariables.player_name = player_name
 		GameVariables.save_player()
-		await Leaderboards.post_guest_score(GameVariables.leaderboard_id, GameVariables.best_score, player_name)
+		Leaderboards.post_guest_score(GameVariables.leaderboard_id, GameVariables.best_score, player_name, {"platform": GameVariables.get_user_platform()})
 		get_tree().get_nodes_in_group("ui_screens")[2].visible = false
 
 

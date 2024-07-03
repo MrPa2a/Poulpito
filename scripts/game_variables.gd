@@ -31,6 +31,7 @@ func _ready():
 	load_settings()
 	update_score_from_leaderboard()
 
+
 func load_score():
 	print("Loading score...")
 
@@ -106,4 +107,13 @@ func update_score_from_leaderboard():
 					save_score()
 				elif player_score && player_score < best_score:
 					print("updating best score to leaderboard : ", best_score)
-					await Leaderboards.post_guest_score(GameVariables.leaderboard_id, GameVariables.best_score, player_name)
+					Leaderboards.post_guest_score(GameVariables.leaderboard_id, GameVariables.best_score, player_name, {"platform": get_user_platform()})
+
+func get_user_platform():
+	match OS.get_name():
+		"Windows", "macOS", "Linux", "FreeBSD", "NetBSD", "OpenBSD", "BSD":
+			return "Desktop"
+		"Android", "iOS":
+			return "Mobile"
+		"Web":
+			return "Web"
