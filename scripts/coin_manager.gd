@@ -52,8 +52,14 @@ func _process(delta):
 	var nb_coins = get_child_count()
 	if nb_coins == 0:
 		generate_coin(double_coin)
-	if game_manager.double_coin_timer && game_manager.double_coin_timer.time_left <= 3 && game_manager.double_coin_timer.time_left >= 2:
-		get_child(0).get_node("BlinkEffect").play("blink")
+	var double_coin_timer = game_manager.double_coin_timer as Timer
+	if double_coin_timer && double_coin_timer.time_left <= 3:
+		var animation_player = get_child(0).get_node("BlinkEffect") as AnimationPlayer
+		var remaining_time = 3 - double_coin_timer.time_left
+		print('remaining time : ', remaining_time)
+		animation_player.stop()
+		animation_player.play("blink")
+		animation_player.seek(remaining_time)
  
 
 func change_coins():
