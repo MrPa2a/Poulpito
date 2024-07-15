@@ -78,7 +78,7 @@ func coin_bomb():
 	var remaining_coins_from_bomb = 0
 	# remove coins
 	for coin in current_coins:
-		if is_instance_valid(coin):
+		if is_instance_valid(coin) && !coin.get_node("AnimationPlayer").is_playing():
 			coin.queue_free()
 			remaining_coins_from_bomb += 1
 	pickup_coins_from_bomb = 10 - remaining_coins_from_bomb
