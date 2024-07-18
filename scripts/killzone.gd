@@ -14,7 +14,7 @@ func _on_body_entered(body):
 	global_body = body
 	
 	# only applies for player
-	if !body.is_in_group("player"):
+	if !body.is_in_group("player") || body.invulne:
 		return
 		
 	# not apply if has shield
@@ -23,6 +23,7 @@ func _on_body_entered(body):
 		await get_tree().create_timer(0.3).timeout
 		if body.has_node("Shield") && !body.is_upgraded_shield:
 			body.get_node("Shield").queue_free()
+			body.trigger_invulne()
 		return
 	
 	GameVariables.has_died = true

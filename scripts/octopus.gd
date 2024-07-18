@@ -10,6 +10,7 @@ signal octopus_collided
 var started = false
 var direction = 1
 var upgrade_spell = false
+var invulne = false
 
 var button_transparent_overlay = null;
 
@@ -392,3 +393,8 @@ func display_upgrade_icon(isDisplay):
 	magnet_button.get_node('SpellBuffed').visible = isDisplay
 	if isDisplay:
 		display_shoot_amo(true, true, true)
+
+func trigger_invulne():
+	invulne = true;
+	#await get_tree().create_timer(0.2).timeout
+	invulne = false;
