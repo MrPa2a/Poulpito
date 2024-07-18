@@ -30,7 +30,7 @@ func play_death(node = null):
 		else:
 			killzone.queue_free()
 	# if node is upgraded shield don't get rid of it
-	if node != null && (node.name == "Shield" && not node.is_upgraded_shield):
+	if node != null && (node.name != "Shield" || not node.is_upgraded_shield):
 		node.queue_free()
 	animated_sprite.stop()
 	animated_sprite.play("hit")
@@ -43,6 +43,6 @@ func _on_animated_sprite_2d_animation_finished():
 		first_anim = false
 	# when dead animation finish
 	elif dead:
-		queue_free()
+		animated_sprite.visible = false
 	else:
 		animated_sprite.play("idle")

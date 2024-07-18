@@ -271,6 +271,9 @@ script = ExtResource("7_y0vnr")
 [node name="SharkSpawnTimer" type="Timer" parent="GameManager/SharkManager"]
 wait_time = 10.0
 
+[node name="SharkIndicatorTimer" type="Timer" parent="GameManager/SharkManager"]
+wait_time = 1.5
+
 [node name="Path2DToLeft" type="Path2D" parent="GameManager/SharkManager"]
 position = Vector2(102, 620)
 scale = Vector2(2.12303, 2)
@@ -325,9 +328,6 @@ amount = 10
 amount_ratio = 0.3339
 process_material = SubResource("ParticleProcessMaterial_jpgyh")
 texture = ExtResource("15_46vcj")
-
-[node name="SharkIndicatorTimer" type="Timer" parent="GameManager/SharkManager"]
-wait_time = 1.5
 
 [node name="PickableManager" type="Node2D" parent="GameManager"]
 unique_name_in_owner = true
