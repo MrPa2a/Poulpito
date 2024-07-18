@@ -21,6 +21,8 @@ const leaderboard_id = "poulpito-poulpito-leader-TaF5"
 @export var DASH_CD = 25 
 @export var MAGNET_CD = 30
 
+@export var SHOOT_BUFFER = 0.5
+
 @export var SHARK_CD = 10
 
 @export var previous_scene = ""

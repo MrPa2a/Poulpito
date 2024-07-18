@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://b6i4iovj1ysgk"]
+[gd_scene load_steps=16 format=3 uid="uid://b6i4iovj1ysgk"]
 
 [ext_resource type="Script" path="res://scripts/ui_buttons_canvas_layer.gd" id="1_257my"]
 [ext_resource type="Texture2D" uid="uid://ba557e6fsj74w" path="res://assets/background/pause_button.png" id="1_feh4q"]
@@ -14,8 +14,6 @@
 [ext_resource type="Texture2D" uid="uid://cihw4s4mnjdfx" path="res://assets/background/dash_button.png" id="12_wsk20"]
 [ext_resource type="Texture2D" uid="uid://bbk7n3pbdxo7c" path="res://assets/background/magnet_button.png" id="13_jlviq"]
 [ext_resource type="PackedScene" uid="uid://cim7inv77yl75" path="res://scenes/fade_scene_transition.tscn" id="14_iyodt"]
-
-[sub_resource type="GDScript" id="GDScript_wdpvf"]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_cow0k"]
 
@@ -83,7 +81,15 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 fill_mode = 5
-script = SubResource("GDScript_wdpvf")
+
+[node name="ShootBufferBar" type="TextureProgressBar" parent="FullScreenContainer/ShootWrapperButton/ShootButton/TextureButton" groups=["buffer_bars"]]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+fill_mode = 5
 
 [node name="MarginContainer" type="MarginContainer" parent="FullScreenContainer/ShootWrapperButton/ShootButton"]
 anchors_preset = 3
@@ -159,7 +165,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 fill_mode = 5
-script = SubResource("GDScript_wdpvf")
 
 [node name="MarginContainer" type="MarginContainer" parent="FullScreenContainer/ShieldWrapperButton/ShieldButton"]
 anchors_preset = 3
@@ -217,7 +222,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 fill_mode = 5
-script = SubResource("GDScript_wdpvf")
 
 [node name="MarginContainer" type="MarginContainer" parent="FullScreenContainer/DashWrapperButton/DashButton"]
 anchors_preset = 3
@@ -276,7 +280,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 fill_mode = 5
-script = SubResource("GDScript_wdpvf")
 
 [node name="MarginContainer" type="MarginContainer" parent="FullScreenContainer/MagnetWrapperButton/MagnetButton"]
 anchors_preset = 3
