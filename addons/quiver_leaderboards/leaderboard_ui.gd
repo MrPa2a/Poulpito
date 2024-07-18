@@ -57,6 +57,7 @@ func refresh_scores():
 	next_button.disabled = true
 
 	score_list.clear()
+	score_list.set_column_clip_content(1, true)
 	var root: TreeItem = score_list.create_item()
 	var score_data: Dictionary
 	if score_filter == Leaderboards.ScoreFilter.ALL:
