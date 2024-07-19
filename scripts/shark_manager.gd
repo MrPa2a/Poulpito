@@ -33,7 +33,7 @@ func _ready():
 	shark_spawn_timer.wait_time = GameVariables.SHARK_CD
 	# get a random shark generator (left or right)
 	for number in range(game_manager.nb_sharks):
-		var random_node_id = randi_range(1, 2)
+		var random_node_id = randi_range(2, 3)
 		var current_path = get_child(random_node_id)
 		var new_path = current_path.duplicate()
 		var current_path_follow = new_path.get_node("SharkPathFollow")
@@ -56,30 +56,32 @@ func _on_timer_timeout():
 		for current_path_follow in current_paths_follow:
 			# remove current shark pathing
 			current_path_follow.queue_free()
-			current_paths_follow.erase(current_path_follow)
+		current_paths_follow = []
 			
 		for current_path in current_paths:
 			remove_child(current_path)
 			current_path.queue_free()
-			current_paths.erase(current_path)
+		current_paths = []
 		
 		print("number of sharks to generate :", game_manager.nb_sharks)
 		shark_indicator_timer.start()
 		for number in range(game_manager.nb_sharks):
 			# get random shark path generator
-			var random_node_id = randi_range(1, 2)
+			var random_node_id = randi_range(2, 3)
 			var current_path = get_child(random_node_id)
 			var new_path = current_path.duplicate()
 			var current_path_follow = new_path.get_child(0)
-			#var current_shark_indicator = new_path.get_child(1)
-			var current_shark_indicator = new_path.get_child(2) as GPUParticles2D
+			current_path_follow.play = true
+			
 			apply_pos(new_path, current_path_follow)
-			#current_shark_indicator.visible = true
+			
+			var current_shark_indicator = new_path.get_child(2) as GPUParticles2D
 			current_shark_indicator.emitting = true
 			current_indicators.append(current_shark_indicator)
-			current_path_follow.play = true
+			
 			current_paths_follow.append(current_path_follow)
 			current_paths.append(new_path)
+			
 			add_child(new_path)
 	shark_spawn_timer.start()
 

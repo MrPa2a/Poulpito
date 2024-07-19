@@ -105,7 +105,7 @@ func double_coin():
 	
 	double_coin_timer = Timer.new()
 	add_child(double_coin_timer)
-	double_coin_timer.wait_time = 15
+	double_coin_timer.wait_time = 10
 	double_coin_timer.one_shot = true
 	double_coin_timer.start()
 	double_coin_timer.timeout.connect(_on_coin_timer_timeout)
@@ -136,3 +136,8 @@ func upgrade_spells():
 func nuke_bomb():
 	jelly_manager.kill_all_entities()
 	shark_manager.kill_all_entities()
+
+func _on_octopus_octopus_collided(direction):
+	print("collided from octopus")
+	update_jelly_number()
+	jelly_manager.clear_and_generate_jellies(direction, nb_jellies)

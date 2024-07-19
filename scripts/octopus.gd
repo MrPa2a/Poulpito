@@ -5,9 +5,12 @@ const JUMP_VELOCITY = -120.0
 var gravity = 200
 
 signal octopus_started
+signal octopus_collided
+
 var started = false
 var direction = 1
 var upgrade_spell = false
+var invulne = false
 
 var button_transparent_overlay = null;
 
@@ -15,6 +18,8 @@ var shoot_on_cd = false
 var shoot_timer : Timer
 var remaining_shoot = 1
 var upgraded_shoot = false
+var shoot_on_buffer = false
+var buffer_shoot_timer : Timer
 
 var shield_on_cd = false
 var shield_timer : Timer
@@ -30,6 +35,7 @@ var buffer_collision_scale
 var buffer_magnet_speed
 
 var progress_bars
+var buffer_bars
 
 @onready var ray_cast_right = $RayCastRight
 @onready var ray_cast_left = $RayCastLeft
@@ -42,14 +48,14 @@ var progress_bars
 @onready var water_jump_sound = $WaterJumpSound
 @onready var dash_sound = $DashSound
 
-@onready var shoot_button = %ShootButton
-@onready var shield_button = %ShieldButton
-@onready var dash_button = %DashButton
-@onready var magnet_button = %MagnetButton
+@onready var shoot_button = get_tree().get_nodes_in_group("spell_buttons")[0]
+@onready var shield_button = get_tree().get_nodes_in_group("spell_buttons")[1]
+@onready var dash_button = get_tree().get_nodes_in_group("spell_buttons")[2]
+@onready var magnet_button = get_tree().get_nodes_in_group("spell_buttons")[3]
 
-@onready var amo_1 = %Amo1
-@onready var amo_2 = %Amo2
-@onready var amo_3 = %Amo3
+@onready var amo_1 = get_tree().get_nodes_in_group("cooldown_icons")[0]
+@onready var amo_2 = get_tree().get_nodes_in_group("cooldown_icons")[1]
+@onready var amo_3 = get_tree().get_nodes_in_group("cooldown_icons")[2]
 
 const BULLET = preload("res://scenes/bullet.tscn")
 const SHIELD = preload("res://scenes/shield.tscn")
@@ -85,6 +91,13 @@ func _ready():
 	magnet_timer.timeout.connect(on_magnet_cd_timeout)
 	add_child(magnet_timer)
 	
+	# handle buffer timer
+	buffer_shoot_timer = Timer.new()
+	buffer_shoot_timer.wait_time = GameVariables.SHOOT_BUFFER
+	buffer_shoot_timer.one_shot = true
+	buffer_shoot_timer.timeout.connect(on_buffer_shoot_cd_timeout)
+	add_child(buffer_shoot_timer)
+	
 	# handle black transparent texture
 	button_transparent_overlay = TRANSPARENT_BLACK_BACKGROUND
 	
@@ -104,6 +117,11 @@ func _ready():
 	progress_bars[2].value = 0
 	progress_bars[3].texture_progress = magnet_button.texture_normal
 	progress_bars[3].value = 0
+	
+	# handle spells texture in buffer bar
+	buffer_bars = get_tree().get_nodes_in_group("buffer_bars")
+	buffer_bars[0].texture_progress = shoot_button.texture_normal
+	buffer_bars[0].value = 0
 	
 	# handle shoot indicator
 	display_shoot_amo(false, false, false)
@@ -128,8 +146,9 @@ func _physics_process(delta):
 		scale.x *= -1
 		velocity.x = direction * SPEED
 		gravity = 200
-		game_manager.update_jelly_number()
-		jelly_manager.clear_and_generate_jellies(direction, game_manager.nb_jellies)
+		octopus_collided.emit(direction)
+		#game_manager.update_jelly_number()
+		#jelly_manager.clear_and_generate_jellies(direction, game_manager.nb_jellies)
 
 	# Handle jump.
 	if Input.is_action_just_pressed("jump") && not GameVariables.has_died:
@@ -144,7 +163,7 @@ func _physics_process(delta):
 		velocity.x = direction * SPEED
 		
 	# Handle shoot
-	if started && Input.is_action_just_pressed("shoot") && !shoot_on_cd && not GameVariables.has_died:
+	if started && Input.is_action_just_pressed("shoot") && !shoot_on_cd && !shoot_on_buffer && not GameVariables.has_died:
 		if direction == -1:
 			marker_2d.rotation_degrees = 180
 		if direction == 1:
@@ -157,6 +176,10 @@ func _physics_process(delta):
 			display_upgrade_icon(false)
 		
 		shoot(direction, upgraded_shoot)
+		
+		if remaining_shoot > 0:
+			buffer_shoot_timer.start()
+			shoot_on_buffer = true
 		
 		if remaining_shoot == 2 && upgraded_shoot && !shoot_on_cd:
 			display_shoot_amo(true, true, false)
@@ -257,6 +280,22 @@ func _physics_process(delta):
 			currBar.value = int((currTimer.time_left / currCD) * 100)
 		else:
 			label.text = ''
+	
+	#handle buffer display
+	var buffers = get_tree().get_nodes_in_group("buffer_bars")
+	var currBufferTimer = null
+	var currBufferBar = null
+	var currBufferCD = null
+	for buffer in buffers:
+		var index = buffers.find(buffer)
+		currBufferBar = buffer_bars[index]
+		match buffer.name:
+			"ShootBufferBar":
+				currBufferTimer = buffer_shoot_timer
+				currBufferCD = GameVariables.SHOOT_BUFFER
+		if currBufferTimer && currBufferTimer.time_left > 0:
+			currBufferBar.value = int((currBufferTimer.time_left / currBufferCD) * 100)
+	
 	move_and_slide()
 
 
@@ -281,6 +320,13 @@ func shoot(direction, is_upgraded = false):
 			marker_2d.rotation = -0.3 if direction == 1 else 3.14159 - 0.3
 		bullet.transform = marker_2d.transform
 	remaining_shoot -= 1
+
+
+func on_buffer_shoot_cd_timeout():
+	shoot_on_buffer = false
+	buffer_shoot_timer.stop()
+	buffer_bars[0].value = 0
+	shoot_button.get_node("TextureButton").texture_normal = null
 
 
 func on_shoot_cd_timeout():
@@ -347,3 +393,8 @@ func display_upgrade_icon(isDisplay):
 	magnet_button.get_node('SpellBuffed').visible = isDisplay
 	if isDisplay:
 		display_shoot_amo(true, true, true)
+
+func trigger_invulne():
+	invulne = true;
+	#await get_tree().create_timer(0.2).timeout
+	invulne = false;

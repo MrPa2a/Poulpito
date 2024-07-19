@@ -17,25 +17,31 @@ func _physics_process(delta):
 		# if there is a weapon in area and body not already dead
 		if node.is_in_group("weapons") && !dead:
 			play_death(node)
+			break
 
 
 func play_death(node = null):
 	dead = true
 	if killzone != null:
+		# don't get rid of the killzone as it created side effects
 		if node != null:
 			killzone.get_child(1).disabled = true
+		# in case it's comming from a nuke, no direct node is overlapped
 		else:
 			killzone.queue_free()
-	if node != null && (node.name != "Shield" || node.is_upgraded_shield == false):
+	# if node is upgraded shield don't get rid of it
+	if node != null && (node.name != "Shield" || not node.is_upgraded_shield):
 		node.queue_free()
 	animated_sprite.stop()
 	animated_sprite.play("hit")
 
 
 func _on_animated_sprite_2d_animation_finished():
+	# when hit animation finish
 	if first_anim && dead:
 		animated_sprite.play("death")
 		first_anim = false
+	# when dead animation finish
 	elif dead:
 		animated_sprite.visible = false
 	else:

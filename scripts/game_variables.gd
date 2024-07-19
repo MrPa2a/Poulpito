@@ -21,6 +21,8 @@ const leaderboard_id = "poulpito-poulpito-leader-TaF5"
 @export var DASH_CD = 25 
 @export var MAGNET_CD = 30
 
+@export var SHOOT_BUFFER = 0.5
+
 @export var SHARK_CD = 10
 
 @export var previous_scene = ""
@@ -30,6 +32,7 @@ func _ready():
 	load_player()
 	load_settings()
 	update_score_from_leaderboard()
+
 
 func load_score():
 	print("Loading score...")
@@ -106,4 +109,13 @@ func update_score_from_leaderboard():
 					save_score()
 				elif player_score && player_score < best_score:
 					print("updating best score to leaderboard : ", best_score)
-					await Leaderboards.post_guest_score(GameVariables.leaderboard_id, GameVariables.best_score, player_name)
+					Leaderboards.post_guest_score(GameVariables.leaderboard_id, GameVariables.best_score, player_name, {"platform": get_user_platform()})
+
+func get_user_platform():
+	match OS.get_name():
+		"Windows", "macOS", "Linux", "FreeBSD", "NetBSD", "OpenBSD", "BSD":
+			return "Desktop"
+		"Android", "iOS":
+			return "Mobile"
+		"Web":
+			return "Web"

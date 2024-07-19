@@ -10,3 +10,8 @@ func _ready():
 func _physics_process(delta):
 	# Handle bullet movement
 	position += transform.x * speed * delta
+	
+	# remove bullet if it hits tilemap
+	for overlap_area in get_overlapping_bodies():
+		if overlap_area.name == 'TileMap':
+			queue_free()

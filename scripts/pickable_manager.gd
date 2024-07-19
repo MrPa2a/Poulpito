@@ -69,7 +69,7 @@ func _process(delta):
 	if nb_pickables == 0 && pickable_spawn_timer.time_left == 0 && has_started:
 		set_timer_randomness(pickable_spawn_timer)
 		pickable_spawn_timer.start()
-	if nb_pickables > 0 && pickable_decay_timer.time_left <= 5 && pickable_decay_timer.time_left >= 4:
+	if nb_pickables > 0 && pickable_decay_timer.time_left <= 3 && pickable_decay_timer.time_left >= 2:
 		pickables.get_child(0).get_node("BlinkEffect").play("blink")
 
 
