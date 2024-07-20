@@ -26,6 +26,7 @@ func play_death(node = null):
 		# don't get rid of the killzone as it created side effects
 		if node != null:
 			killzone.get_child(1).disabled = true
+			hitbox.get_child(0).disabled = true
 		# in case it's comming from a nuke, no direct node is overlapped
 		else:
 			killzone.queue_free()
