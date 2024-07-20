@@ -48,6 +48,8 @@ var buffer_bars
 @onready var water_jump_sound = $WaterJumpSound
 @onready var dash_sound = $DashSound
 
+@onready var dead_anim_timer = $DeadAnimTimer
+
 @onready var shoot_button = get_tree().get_nodes_in_group("spell_buttons")[0]
 @onready var shield_button = get_tree().get_nodes_in_group("spell_buttons")[1]
 @onready var dash_button = get_tree().get_nodes_in_group("spell_buttons")[2]
@@ -147,8 +149,6 @@ func _physics_process(delta):
 		velocity.x = direction * SPEED
 		gravity = 200
 		octopus_collided.emit(direction)
-		#game_manager.update_jelly_number()
-		#jelly_manager.clear_and_generate_jellies(direction, game_manager.nb_jellies)
 
 	# Handle jump.
 	if Input.is_action_just_pressed("jump") && not GameVariables.has_died:
@@ -312,6 +312,8 @@ func shoot(direction, is_upgraded = false):
 		if direction == -1:
 			bullet.get_node("Sprite2D").flip_v = true
 		marker_2d.position = octopus.position
+		# slight shift of bullet spawn pos
+		marker_2d.position.x += direction * 10
 		owner.add_child(bullet)
 		print(index)
 		if index == 1:
@@ -398,3 +400,14 @@ func trigger_invulne():
 	invulne = true;
 	#await get_tree().create_timer(0.2).timeout
 	invulne = false;
+
+
+func _on_dead_anim_timer_timeout():
+	dead_anim_timer.stop()
+		
+	Engine.time_scale = 1.0
+
+	get_tree().get_nodes_in_group("ui_screens")[0].visible = true
+	
+	# remove player from scene
+	queue_free()
