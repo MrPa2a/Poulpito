@@ -9,9 +9,9 @@ extends CanvasLayer
 
 signal close_settings
 
-var master_bus = AudioServer.get_bus_index("Master")
-var music_bus = AudioServer.get_bus_index("Music")
-var effects_bus = AudioServer.get_bus_index("Effects")
+var master_bus = GameVariables.master_bus
+var music_bus = GameVariables.music_bus
+var effects_bus = GameVariables.effects_bus
 
 @onready var music_slider = %MusicSlider as HSlider
 @onready var effects_slider = %EffectsSlider as HSlider
@@ -30,6 +30,7 @@ func _ready():
 	
 
 func _on_close_button_pressed():
+	GameVariables.save_settings()
 	if GameVariables.previous_scene.contains("main_menu"):
 		get_tree().change_scene_to_file(GameVariables.previous_scene)
 	else:
@@ -37,7 +38,7 @@ func _on_close_button_pressed():
 
 
 func _on_username_edit_text_changed(new_text):
-	GameVariables.player_name = username_edit.text
+	GameVariables.player_name = new_text
 
 
 func _on_play_sound_button_pressed():
@@ -74,9 +75,4 @@ func mute_sound(mute: bool):
 
 
 func handle_music_bus_volume(bus, value):
-	if (value > 0):
-		var db_value = lerp(-30, 0, value / 100.0)
-		AudioServer.set_bus_mute(bus, false)
-		AudioServer.set_bus_volume_db(bus, db_value)
-	else:
-		AudioServer.set_bus_mute(bus, true)
+	GameVariables.apply_sound_setting(bus, value)
