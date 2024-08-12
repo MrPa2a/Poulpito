@@ -105,7 +105,7 @@ func double_coin():
 	
 	double_coin_timer = Timer.new()
 	add_child(double_coin_timer)
-	double_coin_timer.wait_time = 10
+	double_coin_timer.wait_time = 12
 	double_coin_timer.one_shot = true
 	double_coin_timer.start()
 	double_coin_timer.timeout.connect(_on_coin_timer_timeout)
