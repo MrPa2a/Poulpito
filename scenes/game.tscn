@@ -242,6 +242,7 @@ layer_0/tile_data = PackedInt32Array(327683, 0, 2, 262147, 0, 3, 196611, 0, 2, 1
 
 [node name="SoundEffect" type="AudioStreamPlayer" parent="Map"]
 stream = ExtResource("6_e1lh1")
+bus = &"Effects"
 
 [node name="GameManager" type="Node" parent="." groups=["game_manager"]]
 unique_name_in_owner = true

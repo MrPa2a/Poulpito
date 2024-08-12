@@ -68,6 +68,7 @@ shape = SubResource("CircleShape2D_wp878")
 
 [node name="ShieldSound" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("3_8u87c")
+bus = &"Effects"
 
 [node name="BlinkEffect" type="AnimationPlayer" parent="."]
 libraries = {

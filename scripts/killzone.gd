@@ -1,13 +1,7 @@
 extends Area2D
 
-@onready var timer = $Timer
-
-var jump_input_events
-
-var global_body
 
 func _on_body_entered(body):
-	global_body = body
 	
 	# only applies for player
 	if !body.is_in_group("player") || body.invulne:
@@ -44,7 +38,7 @@ func _on_body_entered(body):
 	print("You died !")
 	Engine.time_scale = 0.5
 	
-	#handle animation
+	# handle animation
 	var animated_sprite = body.get_node("AnimatedSprite2D")
 	animated_sprite.stop()
 	animated_sprite.play("death")

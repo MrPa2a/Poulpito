@@ -62,7 +62,7 @@ var consent_dialog_showing := false
 var data_collection_enabled := false
 var config = ConfigFile.new()
 var player_id: int
-var isDebug = false
+var isDebug = true
 var time_since_first_request_in_batch := Time.get_ticks_msec()
 var requests_in_batch_count := 0
 var request_in_flight := false
