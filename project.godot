@@ -25,6 +25,7 @@ Leaderboards="*res://addons/quiver_leaderboards/leaderboards.tscn"
 PlayerAccounts="*res://addons/quiver_player_accounts/player_accounts.tscn"
 CustomAnalytics="*res://scripts/custom_analytics.gd"
 Analytics="*res://addons/quiver_analytics/analytics.tscn"
+GlobalMusic="*res://scenes/global_music.tscn"
 
 [display]
 

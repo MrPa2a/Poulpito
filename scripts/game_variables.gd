@@ -15,6 +15,8 @@ const leaderboard_id = "poulpito-poulpito-leader-TaF5"
 @export var player_name = ""
 
 @export var muted = false;
+@export var music_bus_value = 100;
+@export var effect_bus_value = 100;
 
 @export var SHOOT_CD = 5
 @export var SHIELD_CD = 15

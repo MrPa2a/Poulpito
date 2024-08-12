@@ -242,4 +242,6 @@ text = "CLOSE"
 [connection signal="text_changed" from="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/PlayerSettings/MarginContainer/VBoxContainer/PlayerName/UsernameEdit" to="." method="_on_username_edit_text_changed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/SoundSettings/MarginContainer/VBoxContainer/MuteSound/PlaySoundButton" to="." method="_on_play_sound_button_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/SoundSettings/MarginContainer/VBoxContainer/MuteSound/MuteSoundButton" to="." method="_on_mute_sound_button_pressed"]
+[connection signal="value_changed" from="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/SoundSettings/MarginContainer/VBoxContainer/MusicSound/HBoxContainer/MusicSlider" to="." method="_on_music_slider_value_changed"]
+[connection signal="value_changed" from="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/SoundSettings/MarginContainer/VBoxContainer/EffectSound/HBoxContainer/EffectsSlider" to="." method="_on_effects_slider_value_changed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/MarginContainer/CloseButton" to="." method="_on_close_button_pressed"]

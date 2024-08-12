@@ -60,6 +60,7 @@ func _on_fade_timer_timeout():
 		GameVariables.previous_scene = "res://scenes/main_menu_screen.tscn"
 		get_tree().change_scene_to_file("res://scenes/game_help_screen.tscn")
 	elif button_pressed == "settings":
+		GameVariables.previous_scene = "res://scenes/main_menu_screen.tscn"
 		get_tree().change_scene_to_file("res://scenes/game_settings_screen.tscn")
 	elif button_pressed == "quit":
 		await Analytics.handle_exit()

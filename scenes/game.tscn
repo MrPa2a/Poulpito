@@ -1,4 +1,4 @@
-[gd_scene load_steps=37 format=3 uid="uid://dc6q361jids8s"]
+[gd_scene load_steps=38 format=3 uid="uid://dc6q361jids8s"]
 
 [ext_resource type="Script" path="res://scripts/game_manager.gd" id="1_6wqvh"]
 [ext_resource type="PackedScene" uid="uid://egfwmsktjq5e" path="res://scenes/octopus.tscn" id="1_11wsb"]
@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://bal1w3088wl23" path="res://scenes/game_pause_screen.tscn" id="15_cjc0f"]
 [ext_resource type="Script" path="res://scripts/pickable_manager.gd" id="15_pipfd"]
 [ext_resource type="PackedScene" uid="uid://cetas7w63a6bd" path="res://scenes/pickable_clock.tscn" id="16_64dgb"]
+[ext_resource type="AudioStream" uid="uid://bnrqs4284nrw0" path="res://assets/musics/underwater-ambience-soft.mp3" id="24_e2v0d"]
 [ext_resource type="Texture2D" uid="uid://md7e88tgwgtd" path="res://assets/background/background_at_scale.png" id="25_gxfd5"]
 [ext_resource type="PackedScene" uid="uid://dh8x6eusl1ur" path="res://scenes/game_high_score_screen.tscn" id="30_45plf"]
 
@@ -388,6 +389,12 @@ unique_name_in_owner = true
 [node name="Octopus" parent="." instance=ExtResource("1_11wsb")]
 unique_name_in_owner = true
 scale = Vector2(0.7, 0.7)
+
+[node name="AmbiantMusic" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("24_e2v0d")
+volume_db = 5.0
+autoplay = true
+bus = &"Effects"
 
 [connection signal="body_entered" from="Map/KillzoneFloor/FloorProtect" to="Map/KillzoneFloor/FloorProtect" method="_on_body_entered"]
 [connection signal="body_exited" from="Map/KillzoneFloor/FloorProtect" to="Map/KillzoneFloor/FloorProtect" method="_on_body_exited"]

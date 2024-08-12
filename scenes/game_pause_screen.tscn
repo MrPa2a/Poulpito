@@ -1,10 +1,11 @@
-[gd_scene load_steps=7 format=3 uid="uid://bal1w3088wl23"]
+[gd_scene load_steps=8 format=3 uid="uid://bal1w3088wl23"]
 
 [ext_resource type="Script" path="res://scripts/game_pause_screen.gd" id="1_tb6yc"]
 [ext_resource type="Texture2D" uid="uid://diqtyddl2ayak" path="res://assets/background/menu_background.png" id="2_cxlvp"]
 [ext_resource type="FontFile" uid="uid://84or4n718anx" path="res://assets/font/PixelOperator8-Bold.ttf" id="3_wlexm"]
 [ext_resource type="FontFile" uid="uid://o3bpaisa7noi" path="res://assets/font/PixelOperator8.ttf" id="4_ss23o"]
 [ext_resource type="PackedScene" uid="uid://cim7inv77yl75" path="res://scenes/fade_scene_transition.tscn" id="5_6nkyu"]
+[ext_resource type="PackedScene" uid="uid://bxeke7kbo0a62" path="res://scenes/game_settings_screen.tscn" id="6_tl77i"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_drr70"]
 texture = ExtResource("2_cxlvp")
@@ -69,6 +70,13 @@ theme_override_fonts/font = ExtResource("4_ss23o")
 theme_override_font_sizes/font_size = 24
 text = "  RESTART  "
 
+[node name="SettingsButton" type="Button" parent="FullScreenContainer/CardMarginContainer/CardContainer/ContentMarginContainer/Rows/CenterContainer/RowsButton"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_ss23o")
+theme_override_font_sizes/font_size = 24
+text = "  SETTINGS  "
+
 [node name="MenuButton" type="Button" parent="FullScreenContainer/CardMarginContainer/CardContainer/ContentMarginContainer/Rows/CenterContainer/RowsButton"]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
@@ -100,7 +108,13 @@ grow_vertical = 1
 wait_time = 0.3
 one_shot = true
 
+[node name="GameSettingsScreen" parent="." instance=ExtResource("6_tl77i")]
+unique_name_in_owner = true
+visible = false
+
 [connection signal="pressed" from="FullScreenContainer/CardMarginContainer/CardContainer/ContentMarginContainer/Rows/CenterContainer/RowsButton/ResumeButton" to="." method="_on_resume_button_pressed"]
 [connection signal="pressed" from="FullScreenContainer/CardMarginContainer/CardContainer/ContentMarginContainer/Rows/CenterContainer/RowsButton/RestartButton" to="." method="_on_restart_button_pressed"]
+[connection signal="pressed" from="FullScreenContainer/CardMarginContainer/CardContainer/ContentMarginContainer/Rows/CenterContainer/RowsButton/SettingsButton" to="." method="_on_settings_button_pressed"]
 [connection signal="pressed" from="FullScreenContainer/CardMarginContainer/CardContainer/ContentMarginContainer/Rows/CenterContainer/RowsButton/MenuButton" to="." method="_on_quit_button_pressed"]
 [connection signal="timeout" from="Control/FadeControl/FadeTimer" to="." method="_on_fade_timer_timeout"]
+[connection signal="close_settings" from="GameSettingsScreen" to="." method="_on_game_settings_screen_close_settings"]

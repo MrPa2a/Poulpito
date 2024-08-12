@@ -6,6 +6,8 @@ extends CanvasLayer
 
 @onready var full_screen_container = %FullScreenContainer
 
+@onready var game_settings_screen = %GameSettingsScreen
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	visible = false
@@ -42,3 +44,14 @@ func _on_restart_button_pressed():
 
 func _on_fade_timer_timeout():
 	get_tree().change_scene_to_file("res://scenes/main_menu_screen.tscn")
+
+
+func _on_settings_button_pressed():
+	GameVariables.previous_scene = "res://scenes/game_pause_screen.tscn"
+	game_settings_screen.visible = true
+	visible = false
+
+
+func _on_game_settings_screen_close_settings():
+	game_settings_screen.visible = false
+	visible = true
