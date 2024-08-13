@@ -14,7 +14,7 @@ extends CanvasLayer
 
 @onready var fade_control = $FullScreenContainer/FadeControl
 
-var music_bus = AudioServer.get_bus_index("Master")
+var master_bus = AudioServer.get_bus_index("Master")
 
 var actual_y_size = null
 
@@ -32,7 +32,13 @@ func _process(delta):
 	if actual_y_size != full_screen_container.size.y:
 		actual_y_size = full_screen_container.size.y
 		set_spellbar_and_jump_position()
-		
+	# hande icon refresh display if settings has change
+	if GameVariables.muted == false && button_sound_mute.visible:
+		mute_sound(false)
+	if GameVariables.muted == true && button_sound_play.visible:
+		mute_sound(true)
+	
+	
 func set_spellbar_and_jump_position():
 	var y_pos = full_screen_container.size.y - 190
 	shoot_wrapper_button.position.y = y_pos
@@ -52,11 +58,11 @@ func mute_sound(mute: bool):
 	if mute:
 		button_sound_play.visible = false
 		button_sound_mute.visible = true
-		AudioServer.set_bus_mute(music_bus, true)
+		AudioServer.set_bus_mute(master_bus, true)
 	else:
 		button_sound_play.visible = true
 		button_sound_mute.visible = false
-		AudioServer.set_bus_mute(music_bus, false)
+		AudioServer.set_bus_mute(master_bus, false)
 
 
 func _on_touch_screen_button_sound_play_pressed():

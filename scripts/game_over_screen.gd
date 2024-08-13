@@ -7,8 +7,6 @@ extends CanvasLayer
 @onready var fade_control = $Control/FadeControl
 @onready var fade_timer = $Control/FadeControl/FadeTimer
 
-@onready var game_high_score_screen = %GameHighScoreScreen
-
 func _ready():
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	visible = false

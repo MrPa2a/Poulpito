@@ -27,7 +27,14 @@ func _ready():
 	handle_music_bus_volume(effects_bus, effect_bus_value)
 	music_slider.set_value_no_signal(music_bus_value)
 	effects_slider.set_value_no_signal(effect_bus_value)
-	
+
+func _process(delta):
+	# update mute buttons display if changed from game buttons
+	if visible :
+		if GameVariables.muted == false && mute_sound_button.visible:
+			mute_sound(false)
+		if GameVariables.muted == true && play_sound_button.visible:
+			mute_sound(true)
 
 func _on_close_button_pressed():
 	GameVariables.save_settings()

@@ -4,8 +4,6 @@ extends CanvasLayer
 @onready var fade_control = $Control/FadeControl
 @onready var fade_timer = $Control/FadeControl/FadeTimer
 
-@onready var full_screen_container = %FullScreenContainer
-
 @onready var game_settings_screen = %GameSettingsScreen
 
 # Called when the node enters the scene tree for the first time.
