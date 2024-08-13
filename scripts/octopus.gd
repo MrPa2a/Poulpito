@@ -13,6 +13,7 @@ var upgrade_spell = false
 var invulne = false
 
 var button_transparent_overlay = null;
+var button_transparent_overlay_variant = null;
 
 var shoot_on_cd = false
 var shoot_timer : Timer
@@ -27,6 +28,8 @@ var is_upgraded_shield = false
 
 var dash_on_cd = false
 var dash_timer : Timer
+var upgraded_dash_timer : Timer
+var is_moving_up = false
 
 var magnet_on_cd = false
 var magnet_timer : Timer
@@ -64,6 +67,7 @@ const SHIELD = preload("res://scenes/shield.tscn")
 const MAGNET = preload("res://scenes/magnet.tscn")
 
 const TRANSPARENT_BLACK_BACKGROUND = preload("res://assets/background/transparent_black_background.png")
+const TRANSPARENT_WHITE_BACKGROUND = preload("res://assets/background/transparent_white_background.png")
 const BUBBLE_INK = preload("res://assets/sprites/bullet/bubble_ink.png")
 
 
@@ -100,8 +104,15 @@ func _ready():
 	buffer_shoot_timer.timeout.connect(on_buffer_shoot_cd_timeout)
 	add_child(buffer_shoot_timer)
 	
+	upgraded_dash_timer = Timer.new()
+	upgraded_dash_timer.wait_time = 3
+	upgraded_dash_timer.one_shot = true
+	upgraded_dash_timer.timeout.connect(on_upgraded_dash_timeout)
+	add_child(upgraded_dash_timer)
+	
 	# handle black transparent texture
 	button_transparent_overlay = TRANSPARENT_BLACK_BACKGROUND
+	button_transparent_overlay_variant = TRANSPARENT_WHITE_BACKGROUND
 	
 	shoot_button.get_node('TextureButton').texture_normal = null
 	shield_button.get_node('TextureButton').texture_normal = null
@@ -155,6 +166,7 @@ func _physics_process(delta):
 		if started == false:
 			octopus_started.emit()
 			started = true
+		is_moving_up = false
 		gravity = 200
 		animated_sprite.stop()
 		animated_sprite.play("jump")
@@ -191,6 +203,7 @@ func _physics_process(delta):
 			display_shoot_amo(false, false, false)
 			shoot_timer.start()
 			shoot_button.get_node('TextureButton').texture_normal = button_transparent_overlay
+			shoot_button.get_node('TextureButton').modulate = Color(0.156863, 0.156863, 0.156863, 0.666667)
 			remaining_shoot = 1
 			
 	# Handle shield
@@ -211,6 +224,7 @@ func _physics_process(delta):
 			shield_on_cd = true
 			shield_timer.start()
 			shield_button.get_node('TextureButton').texture_normal = button_transparent_overlay
+			shield_button.get_node('TextureButton').modulate = Color(0.156863, 0.156863, 0.156863, 0.666667)
 	
 	# Handle dash
 	if started && Input.is_action_just_pressed("dash") && !dash_on_cd && not GameVariables.has_died:
@@ -220,9 +234,16 @@ func _physics_process(delta):
 			display_shoot_amo(false, false, false)
 			upgrade_spell = false
 			display_upgrade_icon(false)
+			
+			upgraded_dash_timer.start()
+			is_moving_up = true
 			gravity = 0
-			velocity.y = 0
+			velocity.y = -1 * SPEED / 3
 			velocity.x = 0
+			dash_button.get_node('TextureButton').texture_normal = button_transparent_overlay_variant
+			dash_button.get_node('TextureButton').modulate =  Color(1, 1, 1, 1)
+		elif is_moving_up:
+			handle_upgraded_dash_end()
 		else:
 			animated_sprite.play("dash")
 			gravity = 0
@@ -231,6 +252,7 @@ func _physics_process(delta):
 			dash_on_cd = true
 			dash_timer.start()
 			dash_button.get_node('TextureButton').texture_normal = button_transparent_overlay
+			dash_button.get_node('TextureButton').modulate = Color(0.156863, 0.156863, 0.156863, 0.666667)
 			
 	# Handle magnet
 	if started && Input.is_action_just_pressed("magnet") && !magnet_on_cd && not GameVariables.has_died:
@@ -253,6 +275,7 @@ func _physics_process(delta):
 			magnet_on_cd = true
 			magnet_timer.start()
 			magnet_button.get_node('TextureButton').texture_normal = button_transparent_overlay
+			magnet_button.get_node('TextureButton').modulate = Color(0.156863, 0.156863, 0.156863, 0.666667)
 	
 	# Handle cooldown display
 	var labels = get_tree().get_nodes_in_group("cooldown_labels")
@@ -329,6 +352,21 @@ func on_buffer_shoot_cd_timeout():
 	buffer_shoot_timer.stop()
 	buffer_bars[0].value = 0
 	shoot_button.get_node("TextureButton").texture_normal = null
+
+
+func on_upgraded_dash_timeout():
+	if is_moving_up:
+		handle_upgraded_dash_end()
+
+func handle_upgraded_dash_end():
+	is_moving_up = false
+	gravity = 200
+	velocity.x = 0
+	velocity.y = 0
+	dash_on_cd = true
+	dash_timer.start()
+	dash_button.get_node('TextureButton').texture_normal = button_transparent_overlay
+	dash_button.get_node('TextureButton').modulate = Color(0.156863, 0.156863, 0.156863, 0.666667)
 
 
 func on_shoot_cd_timeout():
