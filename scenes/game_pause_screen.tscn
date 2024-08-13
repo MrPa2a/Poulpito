@@ -5,7 +5,7 @@
 [ext_resource type="FontFile" uid="uid://84or4n718anx" path="res://assets/font/PixelOperator8-Bold.ttf" id="3_wlexm"]
 [ext_resource type="FontFile" uid="uid://o3bpaisa7noi" path="res://assets/font/PixelOperator8.ttf" id="4_ss23o"]
 [ext_resource type="PackedScene" uid="uid://cim7inv77yl75" path="res://scenes/fade_scene_transition.tscn" id="5_6nkyu"]
-[ext_resource type="PackedScene" uid="uid://bxeke7kbo0a62" path="res://scenes/game_settings_screen.tscn" id="6_tl77i"]
+[ext_resource type="PackedScene" uid="uid://b4l4biubtofin" path="res://scenes/game_settings_screen.tscn" id="6_tl77i"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_drr70"]
 texture = ExtResource("2_cxlvp")

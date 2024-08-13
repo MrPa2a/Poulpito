@@ -1,11 +1,11 @@
-[gd_scene load_steps=7 format=3 uid="uid://bxeke7kbo0a62"]
+[gd_scene load_steps=7 format=3 uid="uid://b4l4biubtofin"]
 
 [ext_resource type="Script" path="res://scripts/game_settings_screen.gd" id="1_ar4kd"]
 [ext_resource type="Texture2D" uid="uid://md7e88tgwgtd" path="res://assets/background/background_at_scale.png" id="1_lpqyr"]
 [ext_resource type="FontFile" uid="uid://o3bpaisa7noi" path="res://assets/font/PixelOperator8.ttf" id="2_nbsm7"]
 [ext_resource type="StyleBox" uid="uid://doc5jeye7x3pg" path="res://ressources/style/separator.tres" id="3_d45ik"]
-[ext_resource type="Texture2D" uid="uid://nosis66i31fs" path="res://assets/background/volume_play_white.png" id="4_pmsof"]
-[ext_resource type="Texture2D" uid="uid://b5whx35yqetdh" path="res://assets/background/volume_mute_white.png" id="5_tlkov"]
+[ext_resource type="Texture2D" path="res://assets/background/volume_play_white.png" id="4_pmsof"]
+[ext_resource type="Texture2D" path="res://assets/background/volume_mute_white.png" id="5_tlkov"]
 
 [node name="GameSettingsScreen" type="CanvasLayer"]
 script = ExtResource("1_ar4kd")

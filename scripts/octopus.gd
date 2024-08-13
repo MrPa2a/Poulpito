@@ -166,13 +166,14 @@ func _physics_process(delta):
 		if started == false:
 			octopus_started.emit()
 			started = true
-		is_moving_up = false
 		gravity = 200
 		animated_sprite.stop()
 		animated_sprite.play("jump")
 		water_jump_sound.play()
 		velocity.y = JUMP_VELOCITY
 		velocity.x = direction * SPEED
+		if is_moving_up:
+			handle_upgraded_dash_end(true)
 		
 	# Handle shoot
 	if started && Input.is_action_just_pressed("shoot") && !shoot_on_cd && !shoot_on_buffer && not GameVariables.has_died:
@@ -358,11 +359,14 @@ func on_upgraded_dash_timeout():
 	if is_moving_up:
 		handle_upgraded_dash_end()
 
-func handle_upgraded_dash_end():
+
+func handle_upgraded_dash_end(by_jump = false):
 	is_moving_up = false
 	gravity = 200
-	velocity.x = 0
-	velocity.y = 0
+	# in case it's the second part of the upgraded dash (move down)
+	if not by_jump:
+		velocity.x = 0
+		velocity.y = 0
 	dash_on_cd = true
 	dash_timer.start()
 	dash_button.get_node('TextureButton').texture_normal = button_transparent_overlay
@@ -383,6 +387,7 @@ func reset_shoot_cd():
 func on_shield_cd_timeout():
 	is_upgraded_shield = false
 	reset_shield_cooldown()
+
 
 func reset_shield_cooldown():
 	shield_on_cd = false
@@ -426,6 +431,7 @@ func display_shoot_amo(amoOneVisibility, amoTwoVisibility, amoThreeVisibility):
 	amo_2.visible = amoTwoVisibility
 	amo_3.visible = amoThreeVisibility
 
+
 func display_upgrade_icon(isDisplay):
 	shoot_button.get_node('SpellBuffed').visible = isDisplay
 	shield_button.get_node('SpellBuffed').visible = isDisplay
@@ -433,6 +439,7 @@ func display_upgrade_icon(isDisplay):
 	magnet_button.get_node('SpellBuffed').visible = isDisplay
 	if isDisplay:
 		display_shoot_amo(true, true, true)
+
 
 func trigger_invulne():
 	invulne = true;
