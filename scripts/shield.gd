@@ -10,7 +10,7 @@ func _ready():
 	shield_sound.play()
 	
 func _process(delta):
-	if timer.time_left <= 1 && timer.time_left >= 0:
+	if timer.time_left <= 1.6 && timer.time_left >= 0:
 			get_node("BlinkEffect").play("blink")
 
 func _on_timer_timeout():

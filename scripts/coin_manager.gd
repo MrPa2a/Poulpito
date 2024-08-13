@@ -56,7 +56,6 @@ func _process(delta):
 	if double_coin_timer && double_coin_timer.time_left <= 3:
 		var animation_player = get_child(0).get_node("BlinkEffect") as AnimationPlayer
 		var remaining_time = 3 - double_coin_timer.time_left
-		print('remaining time : ', remaining_time)
 		animation_player.stop()
 		animation_player.play("blink")
 		animation_player.seek(remaining_time)
