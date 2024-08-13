@@ -131,7 +131,7 @@ func update_score_from_leaderboard():
 					save_score()
 				elif player_score && player_score < best_score:
 					print("updating best score to leaderboard : ", best_score)
-					Leaderboards.post_guest_score(GameVariables.leaderboard_id, GameVariables.best_score, player_name, {"platform": get_user_platform()})
+					CustomAnalytics.post_new_score(leaderboard_id, best_score)
 
 
 func get_user_platform():
