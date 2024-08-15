@@ -7,6 +7,7 @@ extends Node
 @onready var octopus = %Octopus
 
 @onready var label = $"../ScoreLabel"
+@onready var hint_label = %HintLabel
 
 @export var double_coin_timer : Timer
 
@@ -47,6 +48,7 @@ func _ready():
 	get_tree().paused = false
 	jelly_manager.clear_and_generate_jellies(1, nb_jellies)
 	shark_manager.play = true;
+
 
 # add a point when coin is grabbed, update best score
 func add_point(score):
@@ -89,8 +91,10 @@ func update_shark_number():
 			nb_sharks = shark_map[key]
 			print("update shark nb : ", nb_sharks)
 
+
 func reset_cooldown():
 	octopus.reset_all_cooldown()
+
 
 func double_coin():
 	#if we pickup a double bonus while bonus already applied
@@ -105,15 +109,17 @@ func double_coin():
 	
 	double_coin_timer = Timer.new()
 	add_child(double_coin_timer)
-	double_coin_timer.wait_time = 10
+	double_coin_timer.wait_time = 12
 	double_coin_timer.one_shot = true
 	double_coin_timer.start()
 	double_coin_timer.timeout.connect(_on_coin_timer_timeout)
+
 
 func _on_coin_timer_timeout():
 	coin_manager.double_coin = false
 	coin_manager.change_coins()
 	double_coin_timer = null
+
 
 func weighted_random(items, weights):
 	# Accumulate the weights
@@ -126,18 +132,26 @@ func weighted_random(items, weights):
 		if weights[j] >= random:
 			return items[j]
 
+
 func coin_bomb():
 	print("coin_bomb")
 	coin_manager.coin_bomb()
 
+
 func upgrade_spells():
 	octopus.upgrade_spell = true
+
 
 func nuke_bomb():
 	jelly_manager.kill_all_entities()
 	shark_manager.kill_all_entities()
 
+
 func _on_octopus_octopus_collided(direction):
 	print("collided from octopus")
 	update_jelly_number()
 	jelly_manager.clear_and_generate_jellies(direction, nb_jellies)
+
+
+func _on_octopus_octopus_started():
+	hint_label.visible = false

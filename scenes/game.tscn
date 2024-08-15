@@ -1,4 +1,4 @@
-[gd_scene load_steps=37 format=3 uid="uid://dc6q361jids8s"]
+[gd_scene load_steps=38 format=3 uid="uid://dc6q361jids8s"]
 
 [ext_resource type="Script" path="res://scripts/game_manager.gd" id="1_6wqvh"]
 [ext_resource type="PackedScene" uid="uid://egfwmsktjq5e" path="res://scenes/octopus.tscn" id="1_11wsb"]
@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://bal1w3088wl23" path="res://scenes/game_pause_screen.tscn" id="15_cjc0f"]
 [ext_resource type="Script" path="res://scripts/pickable_manager.gd" id="15_pipfd"]
 [ext_resource type="PackedScene" uid="uid://cetas7w63a6bd" path="res://scenes/pickable_clock.tscn" id="16_64dgb"]
+[ext_resource type="AudioStream" uid="uid://bnrqs4284nrw0" path="res://assets/musics/underwater-ambience-soft.mp3" id="24_e2v0d"]
 [ext_resource type="Texture2D" uid="uid://md7e88tgwgtd" path="res://assets/background/background_at_scale.png" id="25_gxfd5"]
 [ext_resource type="PackedScene" uid="uid://dh8x6eusl1ur" path="res://scenes/game_high_score_screen.tscn" id="30_45plf"]
 
@@ -242,6 +243,7 @@ layer_0/tile_data = PackedInt32Array(327683, 0, 2, 262147, 0, 3, 196611, 0, 2, 1
 
 [node name="SoundEffect" type="AudioStreamPlayer" parent="Map"]
 stream = ExtResource("6_e1lh1")
+bus = &"Effects"
 
 [node name="GameManager" type="Node" parent="." groups=["game_manager"]]
 unique_name_in_owner = true
@@ -361,6 +363,21 @@ horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
+[node name="HintLabel" type="RichTextLabel" parent="."]
+unique_name_in_owner = true
+offset_left = -73.0
+offset_top = -99.0
+offset_right = 82.0
+offset_bottom = -74.0
+theme_override_colors/default_color = Color(0, 0.658824, 0.92549, 1)
+theme_override_fonts/normal_font = ExtResource("10_1mdul")
+theme_override_font_sizes/normal_font_size = 8
+bbcode_enabled = true
+text = "[wave amp=20.0 freq=5.0 connected=1]
+Click to start jumping..!
+[/wave]"
+scroll_active = false
+
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(0, 25)
 zoom = Vector2(3, 3)
@@ -388,6 +405,11 @@ unique_name_in_owner = true
 unique_name_in_owner = true
 scale = Vector2(0.7, 0.7)
 
+[node name="AmbiantMusic" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("24_e2v0d")
+volume_db = 8.0
+bus = &"Effects"
+
 [connection signal="body_entered" from="Map/KillzoneFloor/FloorProtect" to="Map/KillzoneFloor/FloorProtect" method="_on_body_entered"]
 [connection signal="body_exited" from="Map/KillzoneFloor/FloorProtect" to="Map/KillzoneFloor/FloorProtect" method="_on_body_exited"]
 [connection signal="body_entered" from="Map/KillzoneRoof/RoofProtect" to="Map/KillzoneRoof/RoofProtect" method="_on_body_entered"]
@@ -397,5 +419,6 @@ scale = Vector2(0.7, 0.7)
 [connection signal="timeout" from="GameManager/PickableManager/PickableSpawnTimer" to="GameManager/PickableManager" method="_on_pickable_spawn_timer_timeout"]
 [connection signal="timeout" from="GameManager/PickableManager/PickableDecayTimer" to="GameManager/PickableManager" method="_on_pickable_decay_timer_timeout"]
 [connection signal="octopus_collided" from="Octopus" to="GameManager" method="_on_octopus_octopus_collided"]
+[connection signal="octopus_started" from="Octopus" to="GameManager" method="_on_octopus_octopus_started"]
 [connection signal="octopus_started" from="Octopus" to="GameManager/SharkManager" method="_on_octopus_octopus_started"]
 [connection signal="octopus_started" from="Octopus" to="GameManager/PickableManager" method="_on_octopus_started"]

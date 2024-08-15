@@ -244,6 +244,7 @@ shape = SubResource("CircleShape2D_i7b3y")
 
 [node name="PickupSound" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("3_kt2ki")
+bus = &"Effects"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

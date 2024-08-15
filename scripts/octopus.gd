@@ -13,6 +13,7 @@ var upgrade_spell = false
 var invulne = false
 
 var button_transparent_overlay = null;
+var button_transparent_overlay_variant = null;
 
 var shoot_on_cd = false
 var shoot_timer : Timer
@@ -27,6 +28,7 @@ var is_upgraded_shield = false
 
 var dash_on_cd = false
 var dash_timer : Timer
+var is_moving_up = false
 
 var magnet_on_cd = false
 var magnet_timer : Timer
@@ -48,6 +50,8 @@ var buffer_bars
 @onready var water_jump_sound = $WaterJumpSound
 @onready var dash_sound = $DashSound
 
+@onready var dead_anim_timer = $DeadAnimTimer
+
 @onready var shoot_button = get_tree().get_nodes_in_group("spell_buttons")[0]
 @onready var shield_button = get_tree().get_nodes_in_group("spell_buttons")[1]
 @onready var dash_button = get_tree().get_nodes_in_group("spell_buttons")[2]
@@ -62,6 +66,7 @@ const SHIELD = preload("res://scenes/shield.tscn")
 const MAGNET = preload("res://scenes/magnet.tscn")
 
 const TRANSPARENT_BLACK_BACKGROUND = preload("res://assets/background/transparent_black_background.png")
+const TRANSPARENT_WHITE_BACKGROUND = preload("res://assets/background/transparent_white_background.png")
 const BUBBLE_INK = preload("res://assets/sprites/bullet/bubble_ink.png")
 
 
@@ -100,6 +105,7 @@ func _ready():
 	
 	# handle black transparent texture
 	button_transparent_overlay = TRANSPARENT_BLACK_BACKGROUND
+	button_transparent_overlay_variant = TRANSPARENT_WHITE_BACKGROUND
 	
 	shoot_button.get_node('TextureButton').texture_normal = null
 	shield_button.get_node('TextureButton').texture_normal = null
@@ -147,8 +153,6 @@ func _physics_process(delta):
 		velocity.x = direction * SPEED
 		gravity = 200
 		octopus_collided.emit(direction)
-		#game_manager.update_jelly_number()
-		#jelly_manager.clear_and_generate_jellies(direction, game_manager.nb_jellies)
 
 	# Handle jump.
 	if Input.is_action_just_pressed("jump") && not GameVariables.has_died:
@@ -161,6 +165,8 @@ func _physics_process(delta):
 		water_jump_sound.play()
 		velocity.y = JUMP_VELOCITY
 		velocity.x = direction * SPEED
+		if is_moving_up:
+			handle_upgraded_dash_end(true)
 		
 	# Handle shoot
 	if started && Input.is_action_just_pressed("shoot") && !shoot_on_cd && !shoot_on_buffer && not GameVariables.has_died:
@@ -191,6 +197,7 @@ func _physics_process(delta):
 			display_shoot_amo(false, false, false)
 			shoot_timer.start()
 			shoot_button.get_node('TextureButton').texture_normal = button_transparent_overlay
+			shoot_button.get_node('TextureButton').modulate = Color(0.156863, 0.156863, 0.156863, 0.666667)
 			remaining_shoot = 1
 			
 	# Handle shield
@@ -211,18 +218,26 @@ func _physics_process(delta):
 			shield_on_cd = true
 			shield_timer.start()
 			shield_button.get_node('TextureButton').texture_normal = button_transparent_overlay
+			shield_button.get_node('TextureButton').modulate = Color(0.156863, 0.156863, 0.156863, 0.666667)
 	
 	# Handle dash
 	if started && Input.is_action_just_pressed("dash") && !dash_on_cd && not GameVariables.has_died:
 		dash_sound.play()
 		if upgrade_spell == true:
-			animated_sprite.play("stop")
+			animated_sprite.play("idle")
 			display_shoot_amo(false, false, false)
 			upgrade_spell = false
 			display_upgrade_icon(false)
+
+			is_moving_up = true
 			gravity = 0
-			velocity.y = 0
+			velocity.y = -1 * SPEED * 2
 			velocity.x = 0
+			dash_button.get_node('TextureButton').texture_normal = button_transparent_overlay_variant
+			dash_button.get_node('TextureButton').modulate =  Color(1, 1, 1, 1)
+		elif is_moving_up:
+			animated_sprite.play("fall")
+			handle_upgraded_dash_end()
 		else:
 			animated_sprite.play("dash")
 			gravity = 0
@@ -231,6 +246,7 @@ func _physics_process(delta):
 			dash_on_cd = true
 			dash_timer.start()
 			dash_button.get_node('TextureButton').texture_normal = button_transparent_overlay
+			dash_button.get_node('TextureButton').modulate = Color(0.156863, 0.156863, 0.156863, 0.666667)
 			
 	# Handle magnet
 	if started && Input.is_action_just_pressed("magnet") && !magnet_on_cd && not GameVariables.has_died:
@@ -253,6 +269,7 @@ func _physics_process(delta):
 			magnet_on_cd = true
 			magnet_timer.start()
 			magnet_button.get_node('TextureButton').texture_normal = button_transparent_overlay
+			magnet_button.get_node('TextureButton').modulate = Color(0.156863, 0.156863, 0.156863, 0.666667)
 	
 	# Handle cooldown display
 	var labels = get_tree().get_nodes_in_group("cooldown_labels")
@@ -312,6 +329,8 @@ func shoot(direction, is_upgraded = false):
 		if direction == -1:
 			bullet.get_node("Sprite2D").flip_v = true
 		marker_2d.position = octopus.position
+		# slight shift of bullet spawn pos
+		marker_2d.position.x += direction * 10
 		owner.add_child(bullet)
 		print(index)
 		if index == 1:
@@ -329,6 +348,19 @@ func on_buffer_shoot_cd_timeout():
 	shoot_button.get_node("TextureButton").texture_normal = null
 
 
+func handle_upgraded_dash_end(by_jump = false):
+	is_moving_up = false
+	gravity = 200
+	# in case it's the second part of the upgraded dash (move down)
+	if not by_jump:
+		velocity.x = 0
+		velocity.y = 0
+	dash_on_cd = true
+	dash_timer.start()
+	dash_button.get_node('TextureButton').texture_normal = button_transparent_overlay
+	dash_button.get_node('TextureButton').modulate = Color(0.156863, 0.156863, 0.156863, 0.666667)
+
+
 func on_shoot_cd_timeout():
 	reset_shoot_cd()
 
@@ -343,6 +375,7 @@ func reset_shoot_cd():
 func on_shield_cd_timeout():
 	is_upgraded_shield = false
 	reset_shield_cooldown()
+
 
 func reset_shield_cooldown():
 	shield_on_cd = false
@@ -386,6 +419,7 @@ func display_shoot_amo(amoOneVisibility, amoTwoVisibility, amoThreeVisibility):
 	amo_2.visible = amoTwoVisibility
 	amo_3.visible = amoThreeVisibility
 
+
 func display_upgrade_icon(isDisplay):
 	shoot_button.get_node('SpellBuffed').visible = isDisplay
 	shield_button.get_node('SpellBuffed').visible = isDisplay
@@ -394,7 +428,19 @@ func display_upgrade_icon(isDisplay):
 	if isDisplay:
 		display_shoot_amo(true, true, true)
 
+
 func trigger_invulne():
 	invulne = true;
 	#await get_tree().create_timer(0.2).timeout
 	invulne = false;
+
+
+func _on_dead_anim_timer_timeout():
+	dead_anim_timer.stop()
+		
+	Engine.time_scale = 1.0
+
+	get_tree().get_nodes_in_group("ui_screens")[0].visible = true
+	
+	# remove player from scene
+	queue_free()

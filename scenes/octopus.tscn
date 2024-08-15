@@ -307,8 +307,14 @@ script = ExtResource("5_f8ldl")
 
 [node name="WaterJumpSound" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("8_5k2hv")
+bus = &"Effects"
 
 [node name="DashSound" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("11_rfbm0")
+bus = &"Effects"
+
+[node name="DeadAnimTimer" type="Timer" parent="."]
+one_shot = true
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="timeout" from="DeadAnimTimer" to="." method="_on_dead_anim_timer_timeout"]

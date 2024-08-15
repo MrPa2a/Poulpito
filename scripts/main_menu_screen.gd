@@ -23,6 +23,11 @@ func _on_play_button_pressed():
 
 func _on_settings_button_pressed():
 	button_pressed = "settings"
+	play_fade_animation()
+
+
+func _on_leaderboard_button_pressed():
+	leaderboard_ui.show()
 
 
 func _on_help_button_pressed():
@@ -51,19 +56,18 @@ func _on_fade_timer_timeout():
 			get_tree().change_scene_to_file("res://scenes/game_help_screen.tscn")
 		else:
 			get_tree().change_scene_to_file("res://scenes/game.tscn")
-	if button_pressed == "help":
+	elif button_pressed == "help":
 		GameVariables.previous_scene = "res://scenes/main_menu_screen.tscn"
 		get_tree().change_scene_to_file("res://scenes/game_help_screen.tscn")
+	elif button_pressed == "settings":
+		GameVariables.previous_scene = "res://scenes/main_menu_screen.tscn"
+		get_tree().change_scene_to_file("res://scenes/game_settings_screen.tscn")
 	elif button_pressed == "quit":
 		await Analytics.handle_exit()
 		get_tree().quit()
 	else:
 		print('fade control visible false')
 		fade_control.visible = false
-
-
-func _on_leaderboard_button_pressed():
-	leaderboard_ui.show()
 
 
 func _on_close_button_pressed():

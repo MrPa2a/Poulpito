@@ -4,6 +4,13 @@ var natural_earn_coin_count = 0
 var double_earn_coin_count = 0
 var bomb_earn_coin_count = 0
 
+var last_data = {
+	"score": GameVariables.score, 
+	"natural": "unknown",
+	"double": "unknown",
+	"bomb": "unknown"
+}
+
 func new_played_game():
 	natural_earn_coin_count -= bomb_earn_coin_count
 	var data = {
@@ -12,8 +19,21 @@ func new_played_game():
 		"double": double_earn_coin_count,
 		"bomb": bomb_earn_coin_count
 	}
+	last_data = data
 	print("data", data)
 	Analytics.add_event("Game score", data)
 	natural_earn_coin_count = 0
 	double_earn_coin_count = 0
 	bomb_earn_coin_count = 0
+
+func post_new_score(leaderbord_id, best_score):
+	Leaderboards.post_guest_score(
+		leaderbord_id, 
+		best_score, 
+		GameVariables.player_name, 
+		{
+			"platform": GameVariables.get_user_platform(),
+			"double_coin": last_data.double,
+			"bomb_coin": last_data.bomb
+		}
+	)

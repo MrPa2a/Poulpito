@@ -1,17 +1,7 @@
 extends Area2D
 
-@onready var timer = $Timer
-
-var jump_input_events
-
-var global_body
-
-func _on_body_exited(body):
-	pass
-
 
 func _on_body_entered(body):
-	global_body = body
 	
 	# only applies for player
 	if !body.is_in_group("player") || body.invulne:
@@ -35,10 +25,6 @@ func _on_body_entered(body):
 	# remove ui buttons
 	get_tree().get_first_node_in_group("ui_buttons").queue_free()
 	
-	# remove jump action
-	jump_input_events = InputMap.action_get_events("jump")
-	InputMap.action_erase_events("jump")
-	
 	# play enemy kill sound
 	var sound_effect = get_parent().get_node("SoundEffect")
 	if sound_effect:
@@ -52,24 +38,9 @@ func _on_body_entered(body):
 	print("You died !")
 	Engine.time_scale = 0.5
 	
-	#handle animation
+	# handle animation
 	var animated_sprite = body.get_node("AnimatedSprite2D")
 	animated_sprite.stop()
 	animated_sprite.play("death")
 	
-	timer.start()
-
-func _on_timer_timeout():
-	timer.stop()
-	
-	# add jump action
-	for input_event in jump_input_events:
-		InputMap.action_add_event("jump", input_event)
-		
-	# remove player from scene
-	if global_body:
-		global_body.queue_free()
-		
-	Engine.time_scale = 1.0
-
-	get_tree().get_nodes_in_group("ui_screens")[0].visible = true
+	body.dead_anim_timer.start()

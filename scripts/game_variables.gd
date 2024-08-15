@@ -15,6 +15,12 @@ const leaderboard_id = "poulpito-poulpito-leader-TaF5"
 @export var player_name = ""
 
 @export var muted = false;
+@export var music_bus_value = 100;
+@export var effect_bus_value = 100;
+
+@export var master_bus = AudioServer.get_bus_index("Master")
+@export var music_bus = AudioServer.get_bus_index("Music")
+@export var effects_bus = AudioServer.get_bus_index("Effects")
 
 @export var SHOOT_CD = 5
 @export var SHIELD_CD = 15
@@ -27,10 +33,12 @@ const leaderboard_id = "poulpito-poulpito-leader-TaF5"
 
 @export var previous_scene = ""
 
+
 func _ready():
 	load_score()
 	load_player()
 	load_settings()
+	apply_sound_settings()
 	update_score_from_leaderboard()
 
 
@@ -57,6 +65,7 @@ func save_score():
 	score_file.store_32(best_score)
 	score_file.close()
 
+
 func load_settings():
 	print("Loading settings...")
 
@@ -66,15 +75,27 @@ func load_settings():
 
 	var setting_file = FileAccess.open(setting_file_path, FileAccess.READ)
 	muted = setting_file.get_var()
-	print("is muted from settings : ", muted)
+	music_bus_value = setting_file.get_var()
+	effect_bus_value = setting_file.get_var()
+	
+	# check for nil values :
+	muted = muted if typeof(muted) != TYPE_NIL else false
+	music_bus_value = music_bus_value if typeof(music_bus_value) != TYPE_NIL else 100
+	effect_bus_value = effect_bus_value if typeof(effect_bus_value) != TYPE_NIL else 100
+	
 	setting_file.close()
+
 
 func save_settings():
 	print("Saving settings...")
-
+	save_player()
+	
 	var setting_file = FileAccess.open(setting_file_path, FileAccess.WRITE)
 	setting_file.store_var(muted)
+	setting_file.store_var(music_bus_value)
+	setting_file.store_var(effect_bus_value)
 	setting_file.close()
+
 
 func load_player():
 	print("Loading player data...")
@@ -87,6 +108,7 @@ func load_player():
 	player_name = player_file.get_as_text()
 	print("player name from settings : ", player_name)
 	player_file.close()
+
 
 func save_player():
 	print("Saving player data...")
@@ -109,7 +131,8 @@ func update_score_from_leaderboard():
 					save_score()
 				elif player_score && player_score < best_score:
 					print("updating best score to leaderboard : ", best_score)
-					Leaderboards.post_guest_score(GameVariables.leaderboard_id, GameVariables.best_score, player_name, {"platform": get_user_platform()})
+					CustomAnalytics.post_new_score(leaderboard_id, best_score)
+
 
 func get_user_platform():
 	match OS.get_name():
@@ -119,3 +142,17 @@ func get_user_platform():
 			return "Mobile"
 		"Web":
 			return "Web"
+
+
+func apply_sound_settings():
+	apply_sound_setting(music_bus, music_bus_value if not muted else 0)
+	apply_sound_setting(effects_bus, effect_bus_value if not muted else 0)
+
+
+func apply_sound_setting(bus, value):
+	if (value > 0):
+		var db_value = lerp(-30, 0, value / 100.0)
+		AudioServer.set_bus_mute(bus, false)
+		AudioServer.set_bus_volume_db(bus, db_value)
+	else:
+		AudioServer.set_bus_mute(bus, true)

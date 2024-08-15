@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://bd2g6m25gavai"]
+
+[ext_resource type="AudioStream" uid="uid://bnrqs4284nrw0" path="res://assets/musics/underwater-ambience-soft.mp3" id="1_gmi7x"]
+
+[node name="Music" type="AudioStreamPlayer2D"]
+process_mode = 3
+stream = ExtResource("1_gmi7x")
+volume_db = 10.0
+autoplay = true
+bus = &"Music"
