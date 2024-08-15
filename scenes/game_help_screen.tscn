@@ -754,7 +754,7 @@ Shot : Increases three shot charges, each shot firing 3 bullets simultaneously.
 
 Shield : Grants a shield that kills any enemy that touches it and remains active for the whole duration of the effect.
 
-Dash : On the first activation, Poulpito swims upwards; on second activation or after three seconds, lets himself sink down. Other spells can be used at the same time and jump can be used to cancel.
+Dash : On the first activation, Poulpito swims upwards; on second activation, lets himself sink down. Other spells can be used at the same time and jump can be used to cancel.
 
 Magnet : Double the magnet's range and attraction speed."
 fit_content = true

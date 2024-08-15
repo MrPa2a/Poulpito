@@ -407,8 +407,7 @@ scale = Vector2(0.7, 0.7)
 
 [node name="AmbiantMusic" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("24_e2v0d")
-volume_db = 5.0
-autoplay = true
+volume_db = 8.0
 bus = &"Effects"
 
 [connection signal="body_entered" from="Map/KillzoneFloor/FloorProtect" to="Map/KillzoneFloor/FloorProtect" method="_on_body_entered"]

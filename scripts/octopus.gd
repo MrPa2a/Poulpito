@@ -28,7 +28,6 @@ var is_upgraded_shield = false
 
 var dash_on_cd = false
 var dash_timer : Timer
-var upgraded_dash_timer : Timer
 var is_moving_up = false
 
 var magnet_on_cd = false
@@ -103,12 +102,6 @@ func _ready():
 	buffer_shoot_timer.one_shot = true
 	buffer_shoot_timer.timeout.connect(on_buffer_shoot_cd_timeout)
 	add_child(buffer_shoot_timer)
-	
-	upgraded_dash_timer = Timer.new()
-	upgraded_dash_timer.wait_time = 3
-	upgraded_dash_timer.one_shot = true
-	upgraded_dash_timer.timeout.connect(on_upgraded_dash_timeout)
-	add_child(upgraded_dash_timer)
 	
 	# handle black transparent texture
 	button_transparent_overlay = TRANSPARENT_BLACK_BACKGROUND
@@ -231,19 +224,19 @@ func _physics_process(delta):
 	if started && Input.is_action_just_pressed("dash") && !dash_on_cd && not GameVariables.has_died:
 		dash_sound.play()
 		if upgrade_spell == true:
-			animated_sprite.play("stop")
+			animated_sprite.play("idle")
 			display_shoot_amo(false, false, false)
 			upgrade_spell = false
 			display_upgrade_icon(false)
-			
-			upgraded_dash_timer.start()
+
 			is_moving_up = true
 			gravity = 0
-			velocity.y = -1 * SPEED / 3
+			velocity.y = -1 * SPEED * 2
 			velocity.x = 0
 			dash_button.get_node('TextureButton').texture_normal = button_transparent_overlay_variant
 			dash_button.get_node('TextureButton').modulate =  Color(1, 1, 1, 1)
 		elif is_moving_up:
+			animated_sprite.play("fall")
 			handle_upgraded_dash_end()
 		else:
 			animated_sprite.play("dash")
@@ -353,11 +346,6 @@ func on_buffer_shoot_cd_timeout():
 	buffer_shoot_timer.stop()
 	buffer_bars[0].value = 0
 	shoot_button.get_node("TextureButton").texture_normal = null
-
-
-func on_upgraded_dash_timeout():
-	if is_moving_up:
-		handle_upgraded_dash_end()
 
 
 func handle_upgraded_dash_end(by_jump = false):
