@@ -42,6 +42,7 @@ var shark_map = {
 }
 
 func _ready():
+	hint_label.visible = GameVariables.best_score == 0
 	GameVariables.score = 0
 	GameVariables.has_died = false
 	Engine.time_scale = 1
