@@ -172,26 +172,28 @@ text = "Music volume :    "
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/SoundSettings/MarginContainer/VBoxContainer/MusicSound"]
 layout_mode = 2
+size_flags_horizontal = 5
 
-[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/SoundSettings/MarginContainer/VBoxContainer/MusicSound/HBoxContainer"]
+[node name="MusicVolumeLbl" type="Label" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/SoundSettings/MarginContainer/VBoxContainer/MusicSound/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(55, 0)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_nbsm7")
-theme_override_font_sizes/font_size = 16
-text = "0
-"
+theme_override_font_sizes/font_size = 20
+text = "100"
+horizontal_alignment = 2
+
+[node name="Label3" type="Label" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/SoundSettings/MarginContainer/VBoxContainer/MusicSound/HBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_nbsm7")
+theme_override_font_sizes/font_size = 20
+text = "% "
 
 [node name="MusicSlider" type="HSlider" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/SoundSettings/MarginContainer/VBoxContainer/MusicSound/HBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 value = 100.0
-
-[node name="Label3" type="Label" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/SoundSettings/MarginContainer/VBoxContainer/MusicSound/HBoxContainer"]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("2_nbsm7")
-theme_override_font_sizes/font_size = 16
-text = "100
-"
 
 [node name="EffectSound" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/SoundSettings/MarginContainer/VBoxContainer"]
 layout_mode = 2
@@ -206,25 +208,26 @@ text = "Effects volume :   "
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/SoundSettings/MarginContainer/VBoxContainer/EffectSound"]
 layout_mode = 2
 
-[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/SoundSettings/MarginContainer/VBoxContainer/EffectSound/HBoxContainer"]
+[node name="EffectVolumeLbl" type="Label" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/SoundSettings/MarginContainer/VBoxContainer/EffectSound/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(55, 0)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_nbsm7")
-theme_override_font_sizes/font_size = 16
-text = "0
-"
+theme_override_font_sizes/font_size = 20
+text = "100"
+horizontal_alignment = 2
+
+[node name="Label3" type="Label" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/SoundSettings/MarginContainer/VBoxContainer/EffectSound/HBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_nbsm7")
+theme_override_font_sizes/font_size = 20
+text = "% "
 
 [node name="EffectsSlider" type="HSlider" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/SoundSettings/MarginContainer/VBoxContainer/EffectSound/HBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 value = 100.0
-
-[node name="Label3" type="Label" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/SoundSettings/MarginContainer/VBoxContainer/EffectSound/HBoxContainer"]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("2_nbsm7")
-theme_override_font_sizes/font_size = 16
-text = "100
-"
 
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer"]
 layout_mode = 2
@@ -237,7 +240,7 @@ custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_nbsm7")
 theme_override_font_sizes/font_size = 36
-text = "CLOSE"
+text = "SAVE AND CLOSE"
 
 [connection signal="text_changed" from="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/PlayerSettings/MarginContainer/VBoxContainer/PlayerName/UsernameEdit" to="." method="_on_username_edit_text_changed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/SoundSettings/MarginContainer/VBoxContainer/MuteSound/PlaySoundButton" to="." method="_on_play_sound_button_pressed"]
