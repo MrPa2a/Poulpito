@@ -1,10 +1,10 @@
 [gd_scene load_steps=7 format=3 uid="uid://bhk1s1lkrg1fg"]
 
-[ext_resource type="Script" path="res://scripts/main_menu_screen.gd" id="1_cbkvk"]
+[ext_resource type="Script" path="res://scenes/main_menu_screen.gd" id="1_cbkvk"]
 [ext_resource type="FontFile" uid="uid://o3bpaisa7noi" path="res://assets/font/PixelOperator8.ttf" id="1_dyrlo"]
-[ext_resource type="Texture2D" uid="uid://bpl1iumi5xi85" path="res://assets/background/main_menu.png" id="1_mm3ga"]
-[ext_resource type="PackedScene" uid="uid://cim7inv77yl75" path="res://scenes/fade_scene_transition.tscn" id="4_g78jq"]
-[ext_resource type="Texture2D" uid="uid://c4ly28yjq7val" path="res://assets/background/POULPITO-20-06-2024.png" id="5_yh45l"]
+[ext_resource type="Texture2D" uid="uid://bpl1iumi5xi85" path="res://scenes/assets/main_menu.png" id="1_mm3ga"]
+[ext_resource type="PackedScene" uid="uid://cim7inv77yl75" path="res://common/ui/fade_scene_transition.tscn" id="4_g78jq"]
+[ext_resource type="Texture2D" uid="uid://c4ly28yjq7val" path="res://scenes/assets/POULPITO-20-06-2024.png" id="5_yh45l"]
 [ext_resource type="PackedScene" uid="uid://dgygkbtm0burn" path="res://addons/quiver_leaderboards/leaderboard_ui.tscn" id="6_l3jyw"]
 
 [node name="CanvasLayer" type="CanvasLayer"]

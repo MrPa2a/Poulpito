@@ -1,0 +1,305 @@
+[gd_scene load_steps=31 format=3 uid="uid://brhdddsewha1e"]
+
+[ext_resource type="Script" path="res://entities/pickables/coin/coin.gd" id="1_4ljay"]
+[ext_resource type="Shader" path="res://common/shaders/blink.gdshader" id="2_mo2g3"]
+[ext_resource type="Texture2D" uid="uid://flrjc7wvlxw1" path="res://entities/pickables/coin/sprites/coin_gold.png" id="3_mmc0u"]
+[ext_resource type="Texture2D" uid="uid://ca3c6nmss4asx" path="res://entities/pickables/coin/sprites/coin_red.png" id="4_5ino1"]
+[ext_resource type="Texture2D" uid="uid://cpuyc88c18tx5" path="res://entities/pickables/coin/sprites/coin_grey.png" id="5_sm27r"]
+[ext_resource type="AudioStream" uid="uid://bycmhl8jmywjd" path="res://entities/pickables/coin/sounds/coin_pickup.wav" id="6_iaf3c"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qonnt"]
+shader = ExtResource("2_mo2g3")
+shader_parameter/flash_opacity = 0.0
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f5nap"]
+atlas = ExtResource("3_mmc0u")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5c238"]
+atlas = ExtResource("3_mmc0u")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1c85c"]
+atlas = ExtResource("3_mmc0u")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q7u7x"]
+atlas = ExtResource("3_mmc0u")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lsdps"]
+atlas = ExtResource("3_mmc0u")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wks0i"]
+atlas = ExtResource("4_5ino1")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fi3rg"]
+atlas = ExtResource("4_5ino1")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iiqsl"]
+atlas = ExtResource("4_5ino1")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cr2jp"]
+atlas = ExtResource("4_5ino1")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f16wn"]
+atlas = ExtResource("4_5ino1")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fqqff"]
+atlas = ExtResource("5_sm27r")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bt7mf"]
+atlas = ExtResource("5_sm27r")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ve6y"]
+atlas = ExtResource("5_sm27r")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_123oi"]
+atlas = ExtResource("5_sm27r")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_etbqw"]
+atlas = ExtResource("5_sm27r")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5b46d"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f5nap")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5c238")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1c85c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q7u7x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lsdps")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wks0i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fi3rg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iiqsl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cr2jp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f16wn")
+}],
+"loop": true,
+"name": &"double_coin",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fqqff")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bt7mf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ve6y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_123oi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_etbqw")
+}],
+"loop": true,
+"name": &"neutral_coin",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_k65vp"]
+radius = 8.0
+
+[sub_resource type="Animation" id="Animation_lb1gf"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PickupSound:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_gwpq5"]
+resource_name = "pickup_animation"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PickupSound:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.2),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_k1epa"]
+_data = {
+"RESET": SubResource("Animation_lb1gf"),
+"pickup_animation": SubResource("Animation_gwpq5")
+}
+
+[sub_resource type="Animation" id="Animation_b24xr"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../AnimatedSprite2D:material:shader_parameter/flash_opacity")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_vin2v"]
+resource_name = "blink"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../AnimatedSprite2D:material:shader_parameter/flash_opacity")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.5, 0.8, 0.9, 1.3, 1.4, 1.6, 1.7, 1.9, 2, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5xbee"]
+_data = {
+"RESET": SubResource("Animation_b24xr"),
+"blink": SubResource("Animation_vin2v")
+}
+
+[node name="Coin" type="Area2D"]
+collision_mask = 2
+script = ExtResource("1_4ljay")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+material = SubResource("ShaderMaterial_qonnt")
+sprite_frames = SubResource("SpriteFrames_5b46d")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+visibility_layer = 2
+shape = SubResource("CircleShape2D_k65vp")
+
+[node name="PickupSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_iaf3c")
+bus = &"Effects"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_k1epa")
+}
+
+[node name="BlinkEffect" type="AnimationPlayer" parent="."]
+root_node = NodePath("../AnimationPlayer")
+libraries = {
+"": SubResource("AnimationLibrary_5xbee")
+}
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

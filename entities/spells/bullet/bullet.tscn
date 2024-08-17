@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3 uid="uid://u1dfen0aufrc"]
+
+[ext_resource type="Script" path="res://entities/spells/bullet/bullet.gd" id="1_i4jlk"]
+[ext_resource type="Texture2D" uid="uid://wh86xqpxbh76" path="res://entities/spells/bullet/sprites/bubble_ink.png" id="2_j0r7p"]
+[ext_resource type="AudioStream" uid="uid://bpl7fu8acumxl" path="res://entities/spells/bullet/sounds/new_shoot_bubble.mp3" id="3_y74po"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yf627"]
+radius = 4.0
+
+[node name="Bullet" type="Area2D" groups=["weapons"]]
+collision_layer = 5
+collision_mask = 5
+script = ExtResource("1_i4jlk")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("2_j0r7p")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+shape = SubResource("CircleShape2D_yf627")
+
+[node name="BulletSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_y74po")
+bus = &"Effects"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

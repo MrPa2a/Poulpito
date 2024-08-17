@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://b8oby55fbc41d"]
+
+[ext_resource type="Script" path="res://entities/mobs/shark/utils/shark_path_follow.gd" id="1_m1x5g"]
+[ext_resource type="PackedScene" uid="uid://cydhcc6wdld32" path="res://entities/mobs/shark/shark.tscn" id="1_uixcl"]
+
+[node name="SharkPathFollow" type="PathFollow2D"]
+script = ExtResource("1_m1x5g")
+
+[node name="Shark" parent="." instance=ExtResource("1_uixcl")]
+scale = Vector2(0.5, 0.5)

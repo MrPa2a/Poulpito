@@ -1,0 +1,250 @@
+[gd_scene load_steps=7 format=3 uid="uid://b4l4biubtofin"]
+
+[ext_resource type="Script" path="res://scenes/ui/settings/game_settings_screen.gd" id="1_6cex0"]
+[ext_resource type="Texture2D" uid="uid://md7e88tgwgtd" path="res://common/ui/assets/background_at_scale.png" id="2_cxpnt"]
+[ext_resource type="FontFile" uid="uid://o3bpaisa7noi" path="res://assets/font/PixelOperator8.ttf" id="3_g2iqs"]
+[ext_resource type="StyleBox" uid="uid://doc5jeye7x3pg" path="res://common/style/separator.tres" id="4_8fh5v"]
+[ext_resource type="Texture2D" uid="uid://nosis66i31fs" path="res://common/ui/assets/volume_play_white.png" id="5_y8cwj"]
+[ext_resource type="Texture2D" uid="uid://b5whx35yqetdh" path="res://common/ui/assets/volume_mute_white.png" id="6_ga1y8"]
+
+[node name="GameSettingsScreen" type="CanvasLayer"]
+script = ExtResource("1_6cex0")
+
+[node name="Panel" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("2_cxpnt")
+expand_mode = 5
+stretch_mode = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 70
+
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_g2iqs")
+theme_override_font_sizes/font_size = 64
+text = "Settings"
+horizontal_alignment = 1
+
+[node name="ScrollControl" type="ScrollContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxMainContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollControl"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 50
+
+[node name="PlayerSettings" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer"]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="PlayerTitle" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/PlayerSettings"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/PlayerSettings/PlayerTitle"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_g2iqs")
+theme_override_font_sizes/font_size = 40
+text = "PLAYER"
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/PlayerSettings/PlayerTitle"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/PlayerSettings/PlayerTitle"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/separator = ExtResource("4_8fh5v")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/PlayerSettings"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/PlayerSettings/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="PlayerName" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/PlayerSettings/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/PlayerSettings/MarginContainer/VBoxContainer/PlayerName"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_g2iqs")
+theme_override_font_sizes/font_size = 32
+text = "Player name : "
+
+[node name="UsernameEdit" type="LineEdit" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/PlayerSettings/MarginContainer/VBoxContainer/PlayerName"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("3_g2iqs")
+theme_override_font_sizes/font_size = 32
+placeholder_text = "Username"
+max_length = 15
+
+[node name="SoundSettings" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer"]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="SoundTitle" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/SoundSettings"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/SoundSettings/SoundTitle"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_g2iqs")
+theme_override_font_sizes/font_size = 40
+text = "SOUND"
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/SoundSettings/SoundTitle"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/SoundSettings/SoundTitle"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/separator = ExtResource("4_8fh5v")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/SoundSettings"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/SoundSettings/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="MuteSound" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/SoundSettings/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/SoundSettings/MarginContainer/VBoxContainer/MuteSound"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_g2iqs")
+theme_override_font_sizes/font_size = 32
+text = "Mute all sounds :"
+
+[node name="PlaySoundButton" type="TouchScreenButton" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/SoundSettings/MarginContainer/VBoxContainer/MuteSound"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.686275)
+position = Vector2(440, -7)
+scale = Vector2(0.1, 0.1)
+texture_normal = ExtResource("5_y8cwj")
+
+[node name="MuteSoundButton" type="TouchScreenButton" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/SoundSettings/MarginContainer/VBoxContainer/MuteSound"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.686275)
+position = Vector2(440, -7)
+scale = Vector2(0.1, 0.1)
+texture_normal = ExtResource("6_ga1y8")
+
+[node name="MusicSound" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/SoundSettings/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/SoundSettings/MarginContainer/VBoxContainer/MusicSound"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_g2iqs")
+theme_override_font_sizes/font_size = 32
+text = "Music volume :    "
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/SoundSettings/MarginContainer/VBoxContainer/MusicSound"]
+layout_mode = 2
+size_flags_horizontal = 5
+
+[node name="MusicVolumeLbl" type="Label" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/SoundSettings/MarginContainer/VBoxContainer/MusicSound/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(55, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_g2iqs")
+theme_override_font_sizes/font_size = 20
+text = "100"
+horizontal_alignment = 2
+
+[node name="Label3" type="Label" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/SoundSettings/MarginContainer/VBoxContainer/MusicSound/HBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_g2iqs")
+theme_override_font_sizes/font_size = 20
+text = "% "
+
+[node name="MusicSlider" type="HSlider" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/SoundSettings/MarginContainer/VBoxContainer/MusicSound/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+value = 100.0
+
+[node name="EffectSound" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/SoundSettings/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/SoundSettings/MarginContainer/VBoxContainer/EffectSound"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_g2iqs")
+theme_override_font_sizes/font_size = 32
+text = "Effects volume :   "
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/SoundSettings/MarginContainer/VBoxContainer/EffectSound"]
+layout_mode = 2
+
+[node name="EffectVolumeLbl" type="Label" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/SoundSettings/MarginContainer/VBoxContainer/EffectSound/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(55, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_g2iqs")
+theme_override_font_sizes/font_size = 20
+text = "100"
+horizontal_alignment = 2
+
+[node name="Label3" type="Label" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/SoundSettings/MarginContainer/VBoxContainer/EffectSound/HBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_g2iqs")
+theme_override_font_sizes/font_size = 20
+text = "% "
+
+[node name="EffectsSlider" type="HSlider" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/SoundSettings/MarginContainer/VBoxContainer/EffectSound/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+value = 100.0
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/margin_bottom = 50
+
+[node name="CloseButton" type="Button" parent="MarginContainer/VBoxContainer/MarginContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_g2iqs")
+theme_override_font_sizes/font_size = 36
+text = "SAVE AND CLOSE"
+
+[connection signal="text_changed" from="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/PlayerSettings/MarginContainer/VBoxContainer/PlayerName/UsernameEdit" to="." method="_on_username_edit_text_changed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/SoundSettings/MarginContainer/VBoxContainer/MuteSound/PlaySoundButton" to="." method="_on_play_sound_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/SoundSettings/MarginContainer/VBoxContainer/MuteSound/MuteSoundButton" to="." method="_on_mute_sound_button_pressed"]
+[connection signal="value_changed" from="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/SoundSettings/MarginContainer/VBoxContainer/MusicSound/HBoxContainer/MusicSlider" to="." method="_on_music_slider_value_changed"]
+[connection signal="value_changed" from="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/SoundSettings/MarginContainer/VBoxContainer/EffectSound/HBoxContainer/EffectsSlider" to="." method="_on_effects_slider_value_changed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/MarginContainer/CloseButton" to="." method="_on_close_button_pressed"]
