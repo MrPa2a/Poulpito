@@ -43,7 +43,9 @@ func _process(delta):
 			mute_sound(true)
 
 func _on_close_button_pressed():
-	GameVariables.player_name = new_name if new_name != '' else GameVariables.player_name
+	if GameVariables.player_name != new_name && new_name != '':
+		GameVariables.player_name = new_name
+		#CustomAnalytics.update_player_name()
 	GameVariables.save_settings()
 	if GameVariables.previous_scene.contains("main_menu"):
 		get_tree().change_scene_to_file(GameVariables.previous_scene)

@@ -37,3 +37,18 @@ func post_new_score(leaderbord_id, best_score):
 			"bomb_coin": last_data.bomb
 		}
 	)
+
+func update_player_name():
+	var current_data_dict = await Leaderboards.get_player_scores(GameVariables.leaderboard_id)
+	if !current_data_dict.scores.is_empty():
+		var player_score = current_data_dict.scores[0]
+		print(player_score)
+		Leaderboards.post_guest_score(
+			GameVariables.leaderboard_id,
+			player_score.score, 
+			GameVariables.player_name, 
+			player_score.metadata,
+			player_score.timestamp + 1
+		)
+		
+
