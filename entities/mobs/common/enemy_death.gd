@@ -35,7 +35,9 @@ func play_death(node = null):
 	# start get hit animation
 	animated_sprite.stop()
 	animated_sprite.play("hit")
-	hitmarker.play()
+	# if node is null, it's coming from a nuke, we don't play the sound to avoid interferance
+	if node != null:
+		hitmarker.play()
 
 
 func _on_animated_sprite_2d_animation_finished():
