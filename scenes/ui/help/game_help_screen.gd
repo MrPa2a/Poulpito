@@ -14,9 +14,9 @@ var inital_scroll
 func _ready():
 	inital_scroll = scroll_control.scroll_vertical
 	previous_scene_path = GameVariables.previous_scene
-	if previous_scene_path == "res://scenes/game.tscn":
+	if previous_scene_path == "res://scenes/gamemode/free/game.tscn":
 		button.text = "SKIP"
-	pass
+
 
 func _on_tab_bar_tab_selected(tab):
 	if tab == 0:

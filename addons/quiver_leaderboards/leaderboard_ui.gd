@@ -29,6 +29,8 @@ extends Control
 ## The color to highlight the current player's scores.
 @export var current_player_highlight_color := Color("#005216")
 
+@export var current_leaderboard = GameVariables.gamemode
+
 @onready var next_button := %NextButton
 @onready var prev_button := %PrevButton
 @onready var score_list := %ScoreList
@@ -37,6 +39,9 @@ extends Control
 
 
 func _ready() -> void:
+	scores_label.text = current_leaderboard.to_pascal_case()
+	prev_button.disabled = current_leaderboard == "classic"
+	next_button.disabled = current_leaderboard == "spelless"
 	score_list.set_column_expand_ratio(1, 3)
 	var column_names := ["Rank", "Name", "Score"]
 	for column_index in range(column_names.size()):
@@ -44,6 +49,7 @@ func _ready() -> void:
 		score_list.set_column_title(column_index, cname)
 		score_list.set_column_title_alignment(column_index, HORIZONTAL_ALIGNMENT_LEFT)
 		column_index += 1
+	leaderboard_id = GameVariables.get_current_mode_leaderboard_id()
 	if leaderboard_id:
 		refresh_scores()
 
@@ -53,8 +59,10 @@ func refresh_scores():
 		printerr("[Quiver Leaderboards] Scores couldn't be fetched since leaderboard ID not set in Leaderboard UI.")
 		return
 
-	prev_button.disabled = score_offset == 0
-	next_button.disabled = true
+	scores_label.text = current_leaderboard.to_pascal_case()
+
+	prev_button.disabled = current_leaderboard == "classic"
+	next_button.disabled = current_leaderboard == "spelless"
 
 	score_list.clear()
 	score_list.set_column_clip_content(1, true)
@@ -89,15 +97,21 @@ func refresh_scores():
 		else:
 			row.set_text(0, "No scores were found")
 
-	next_button.disabled = not score_data["has_more_scores"]
+	#next_button.disabled = not score_data["has_more_scores"]
 
 
 func _on_prev_button_pressed() -> void:
-	if score_offset > 0:
-		score_offset = max(0, score_offset - score_limit)
-		refresh_scores()
+	leaderboard_id = GameVariables.leaderboard_id
+	current_leaderboard = "classic"
+	refresh_scores()
 
 
 func _on_next_button_pressed() -> void:
-	score_offset = score_offset + score_limit
+	leaderboard_id = GameVariables.leaderboard_id_spelless
+	current_leaderboard = "spelless"
 	refresh_scores()
+
+
+func _on_visibility_changed():
+	if visible:
+		refresh_scores()

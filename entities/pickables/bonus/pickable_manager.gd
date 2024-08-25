@@ -26,6 +26,12 @@ const PICKABLE_SCENES = [
 	UPGRADE_SCENE,
 ]
 
+const PICKABLE_SPELLESS_SCENES = [
+	DOUBLE_SCENE,
+	BOMB_SCENE,
+	NUKE_SCENE,
+]
+
 # max and min spawn locations
 const min_x = -70
 const max_x = 70
@@ -33,7 +39,9 @@ const min_y = -150
 const max_y = 150
 
 func get_random_pickable_scene():
-	return PICKABLE_SCENES.pick_random()
+	var gamemode = GameVariables.gamemode
+	var pickable_list = PICKABLE_SCENES if gamemode == "classic" else PICKABLE_SPELLESS_SCENES
+	return pickable_list.pick_random()
 
 func generate_pickable():
 	var random_scene = get_random_pickable_scene()

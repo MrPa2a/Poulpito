@@ -42,7 +42,7 @@ var shark_map = {
 }
 
 func _ready():
-	hint_label.visible = GameVariables.best_score == 0
+	hint_label.visible = GameVariables.best_score == 0 && GameVariables.best_score_spelless == 0
 	GameVariables.score = 0
 	GameVariables.has_died = false
 	Engine.time_scale = 1
@@ -54,8 +54,8 @@ func _ready():
 # add a point when coin is grabbed, update best score
 func add_point(score):
 	GameVariables.score += score
-	if GameVariables.score > GameVariables.best_score:
-		GameVariables.best_score = GameVariables.score
+	if GameVariables.score > GameVariables.get_current_mode_best_score():
+		GameVariables.set_current_mode_best_score(GameVariables.score)
 	label.text = str(GameVariables.score) 
 	print("score: ", GameVariables.score)
 	

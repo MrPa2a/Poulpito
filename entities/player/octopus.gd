@@ -169,7 +169,7 @@ func _physics_process(delta):
 			handle_upgraded_dash_end(true)
 		
 	# Handle shoot
-	if started && Input.is_action_just_pressed("shoot") && !shoot_on_cd && !shoot_on_buffer && not GameVariables.has_died:
+	if started && Input.is_action_just_pressed("shoot") && !shoot_on_cd && !shoot_on_buffer && not GameVariables.has_died && GameVariables.gamemode != "spelless":
 		if direction == -1:
 			marker_2d.rotation_degrees = 180
 		if direction == 1:
@@ -201,7 +201,7 @@ func _physics_process(delta):
 			remaining_shoot = 1
 			
 	# Handle shield
-	if started && Input.is_action_just_pressed("shield") && !shield_on_cd && not GameVariables.has_died:
+	if started && Input.is_action_just_pressed("shield") && !shield_on_cd && not GameVariables.has_died && GameVariables.gamemode != "spelless":
 		if !has_node("Shield"):
 			var shield = SHIELD.instantiate()
 			
@@ -221,7 +221,7 @@ func _physics_process(delta):
 			shield_button.get_node('TextureButton').modulate = Color(0.156863, 0.156863, 0.156863, 0.666667)
 	
 	# Handle dash
-	if started && Input.is_action_just_pressed("dash") && !dash_on_cd && not GameVariables.has_died:
+	if started && Input.is_action_just_pressed("dash") && !dash_on_cd && not GameVariables.has_died && GameVariables.gamemode != "spelless":
 		dash_sound.play()
 		if upgrade_spell == true:
 			animated_sprite.play("idle")
@@ -249,7 +249,7 @@ func _physics_process(delta):
 			dash_button.get_node('TextureButton').modulate = Color(0.156863, 0.156863, 0.156863, 0.666667)
 			
 	# Handle magnet
-	if started && Input.is_action_just_pressed("magnet") && !magnet_on_cd && not GameVariables.has_died:
+	if started && Input.is_action_just_pressed("magnet") && !magnet_on_cd && not GameVariables.has_died && GameVariables.gamemode != "spelless":
 		if !has_node("Magnet"):
 			var magnet = MAGNET.instantiate()
 			if upgrade_spell == true:

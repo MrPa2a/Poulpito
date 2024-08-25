@@ -37,7 +37,7 @@ func _on_visibility_changed():
 	if visible:
 		# update score labels
 		var score = GameVariables.score
-		var best_score = GameVariables.best_score
+		var best_score = GameVariables.get_current_mode_best_score()
 		score_label.text = "Score : " + str(score)
 		best_score_label.text = "Best score : " + str(best_score)
 		

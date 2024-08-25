@@ -55,7 +55,7 @@ func _ready() -> void:
 
 	await PlayerAccounts.ready
 	print("user logged in")
-	GameVariables.update_score_from_leaderboard()
+	GameVariables.update_score_from_all_leaderboards()
 
 	_load_failed_queue_from_disk()
 	if not _failed_queue.is_empty():

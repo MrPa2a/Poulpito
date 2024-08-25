@@ -20,6 +20,12 @@ var actual_y_size = null
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	if GameVariables.gamemode == "spelless":
+		dash_wrapper_button.visible = false
+		shield_wrapper_button.visible = false
+		shoot_wrapper_button.visible = false
+		magnet_wrapper_button.visible = false
+	
 	fade_control.get_node("AnimationPlayer").play("fade_out")
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	actual_y_size = full_screen_container.size.y
@@ -45,7 +51,7 @@ func set_spellbar_and_jump_position():
 	shield_wrapper_button.position.y = y_pos
 	dash_wrapper_button.position.y = y_pos
 	magnet_wrapper_button.position.y = y_pos
-	jump_button.scale.y = y_pos - 110
+	jump_button.scale.y = y_pos - (110 if GameVariables.gamemode != "spelless" else -80)
 
 
 func _on_touch_screen_button_pause_pressed():

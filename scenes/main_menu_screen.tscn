@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://bhk1s1lkrg1fg"]
+[gd_scene load_steps=25 format=3 uid="uid://bhk1s1lkrg1fg"]
 
 [ext_resource type="Script" path="res://scenes/main_menu_screen.gd" id="1_cbkvk"]
 [ext_resource type="FontFile" uid="uid://o3bpaisa7noi" path="res://assets/font/PixelOperator8.ttf" id="1_dyrlo"]
@@ -18,6 +18,12 @@
 [ext_resource type="Texture2D" uid="uid://c5s5pwkbcw5wh" path="res://assets/theme/buttons/button_credits_normal.png" id="12_d4mci"]
 [ext_resource type="Texture2D" uid="uid://njwna6tcr214" path="res://assets/theme/buttons/button_quit_pressed.png" id="13_gl1w8"]
 [ext_resource type="Texture2D" uid="uid://cmt4l835qahse" path="res://assets/theme/buttons/button_credits_pressed.png" id="13_lasps"]
+[ext_resource type="Texture2D" uid="uid://dmuq2e43mnpd5" path="res://assets/theme/buttons/button_classic_normal.png" id="16_xl510"]
+[ext_resource type="Texture2D" uid="uid://b5cjfkf13ql87" path="res://assets/theme/buttons/button_classic_pressed.png" id="17_v4dyq"]
+[ext_resource type="Texture2D" uid="uid://wo5rmwyv8sg0" path="res://assets/theme/buttons/button_spelless_normal.png" id="18_ucv6a"]
+[ext_resource type="Texture2D" uid="uid://crh2dxqddr4f" path="res://assets/theme/buttons/button_spelless_pressed.png" id="19_qn5ub"]
+[ext_resource type="Texture2D" uid="uid://6hynyva50bjf" path="res://assets/theme/buttons/button_back_normal.png" id="20_4upmy"]
+[ext_resource type="Texture2D" uid="uid://b6vup5nh6dv3" path="res://assets/theme/buttons/button_back_pressed.png" id="21_jtxcu"]
 
 [node name="CanvasLayer" type="CanvasLayer"]
 script = ExtResource("1_cbkvk")
@@ -63,12 +69,14 @@ theme_override_constants/margin_bottom = 150
 [node name="CenterContainer" type="CenterContainer" parent="Container/MarginContainer"]
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Container/MarginContainer/CenterContainer"]
+[node name="MainButtonsContainer" type="VBoxContainer" parent="Container/MarginContainer/CenterContainer"]
+unique_name_in_owner = true
+visible = false
 layout_mode = 2
 theme_override_constants/separation = 20
 alignment = 1
 
-[node name="PlayButton" type="TextureButton" parent="Container/MarginContainer/CenterContainer/VBoxContainer"]
+[node name="PlayButton" type="TextureButton" parent="Container/MarginContainer/CenterContainer/MainButtonsContainer"]
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 keep_pressed_outside = true
@@ -76,7 +84,7 @@ texture_normal = ExtResource("4_26uci")
 texture_pressed = ExtResource("5_il438")
 stretch_mode = 5
 
-[node name="LeaderboardButton" type="TextureButton" parent="Container/MarginContainer/CenterContainer/VBoxContainer"]
+[node name="LeaderboardButton" type="TextureButton" parent="Container/MarginContainer/CenterContainer/MainButtonsContainer"]
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 keep_pressed_outside = true
@@ -84,7 +92,7 @@ texture_normal = ExtResource("6_qrcp1")
 texture_pressed = ExtResource("7_cosxq")
 stretch_mode = 5
 
-[node name="SettingsButton" type="TextureButton" parent="Container/MarginContainer/CenterContainer/VBoxContainer"]
+[node name="SettingsButton" type="TextureButton" parent="Container/MarginContainer/CenterContainer/MainButtonsContainer"]
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 keep_pressed_outside = true
@@ -92,24 +100,48 @@ texture_normal = ExtResource("8_6j2iw")
 texture_pressed = ExtResource("9_ci4ec")
 stretch_mode = 5
 
-[node name="HelpButton" type="TextureButton" parent="Container/MarginContainer/CenterContainer/VBoxContainer"]
+[node name="HelpButton" type="TextureButton" parent="Container/MarginContainer/CenterContainer/MainButtonsContainer"]
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 keep_pressed_outside = true
 texture_normal = ExtResource("10_ysnf6")
 texture_pressed = ExtResource("11_pcqpj")
 
-[node name="CreditsButton" type="TextureButton" parent="Container/MarginContainer/CenterContainer/VBoxContainer"]
+[node name="CreditsButton" type="TextureButton" parent="Container/MarginContainer/CenterContainer/MainButtonsContainer"]
 layout_mode = 2
 texture_normal = ExtResource("12_d4mci")
 texture_pressed = ExtResource("13_lasps")
 
-[node name="QuitButton" type="TextureButton" parent="Container/MarginContainer/CenterContainer/VBoxContainer"]
+[node name="QuitButton" type="TextureButton" parent="Container/MarginContainer/CenterContainer/MainButtonsContainer"]
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 keep_pressed_outside = true
 texture_normal = ExtResource("12_66tqw")
 texture_pressed = ExtResource("13_gl1w8")
+
+[node name="PlayButtonsContainer" type="VBoxContainer" parent="Container/MarginContainer/CenterContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="ClassicModeButton" type="TextureButton" parent="Container/MarginContainer/CenterContainer/PlayButtonsContainer"]
+layout_mode = 2
+keep_pressed_outside = true
+texture_normal = ExtResource("16_xl510")
+texture_pressed = ExtResource("17_v4dyq")
+
+[node name="SpellessModeButton" type="TextureButton" parent="Container/MarginContainer/CenterContainer/PlayButtonsContainer"]
+layout_mode = 2
+keep_pressed_outside = true
+texture_normal = ExtResource("18_ucv6a")
+texture_pressed = ExtResource("19_qn5ub")
+
+[node name="BackModeButton" type="TextureButton" parent="Container/MarginContainer/CenterContainer/PlayButtonsContainer"]
+layout_mode = 2
+keep_pressed_outside = true
+texture_normal = ExtResource("20_4upmy")
+texture_pressed = ExtResource("21_jtxcu")
 
 [node name="FadeControl" parent="Container" instance=ExtResource("4_g78jq")]
 visible = false
@@ -160,11 +192,14 @@ theme_override_fonts/font = ExtResource("1_dyrlo")
 theme_override_font_sizes/font_size = 48
 text = "CLOSE"
 
-[connection signal="pressed" from="Container/MarginContainer/CenterContainer/VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
-[connection signal="pressed" from="Container/MarginContainer/CenterContainer/VBoxContainer/LeaderboardButton" to="." method="_on_leaderboard_button_pressed"]
-[connection signal="pressed" from="Container/MarginContainer/CenterContainer/VBoxContainer/SettingsButton" to="." method="_on_settings_button_pressed"]
-[connection signal="pressed" from="Container/MarginContainer/CenterContainer/VBoxContainer/HelpButton" to="." method="_on_help_button_pressed"]
-[connection signal="pressed" from="Container/MarginContainer/CenterContainer/VBoxContainer/CreditsButton" to="." method="_on_credits_button_pressed"]
-[connection signal="pressed" from="Container/MarginContainer/CenterContainer/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="Container/MarginContainer/CenterContainer/MainButtonsContainer/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="Container/MarginContainer/CenterContainer/MainButtonsContainer/LeaderboardButton" to="." method="_on_leaderboard_button_pressed"]
+[connection signal="pressed" from="Container/MarginContainer/CenterContainer/MainButtonsContainer/SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="Container/MarginContainer/CenterContainer/MainButtonsContainer/HelpButton" to="." method="_on_help_button_pressed"]
+[connection signal="pressed" from="Container/MarginContainer/CenterContainer/MainButtonsContainer/CreditsButton" to="." method="_on_credits_button_pressed"]
+[connection signal="pressed" from="Container/MarginContainer/CenterContainer/MainButtonsContainer/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="Container/MarginContainer/CenterContainer/PlayButtonsContainer/ClassicModeButton" to="." method="_on_classic_mode_button_pressed"]
+[connection signal="pressed" from="Container/MarginContainer/CenterContainer/PlayButtonsContainer/SpellessModeButton" to="." method="_on_spelless_mode_button_pressed"]
+[connection signal="pressed" from="Container/MarginContainer/CenterContainer/PlayButtonsContainer/BackModeButton" to="." method="_on_back_mode_button_pressed"]
 [connection signal="timeout" from="Container/FadeControl/FadeTimer" to="." method="_on_fade_timer_timeout"]
 [connection signal="pressed" from="LeaderboardUI/Control/MarginContainer/CloseButton" to="." method="_on_close_button_pressed"]
