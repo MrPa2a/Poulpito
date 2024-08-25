@@ -1,11 +1,21 @@
-[gd_scene load_steps=7 format=3 uid="uid://bhk1s1lkrg1fg"]
+[gd_scene load_steps=17 format=3 uid="uid://bhk1s1lkrg1fg"]
 
 [ext_resource type="Script" path="res://scenes/main_menu_screen.gd" id="1_cbkvk"]
 [ext_resource type="FontFile" uid="uid://o3bpaisa7noi" path="res://assets/font/PixelOperator8.ttf" id="1_dyrlo"]
 [ext_resource type="Texture2D" uid="uid://bpl1iumi5xi85" path="res://scenes/assets/main_menu.png" id="1_mm3ga"]
+[ext_resource type="Texture2D" uid="uid://bh5ygrigll6u0" path="res://assets/theme/buttons/button_play_normal.png" id="4_26uci"]
 [ext_resource type="PackedScene" uid="uid://cim7inv77yl75" path="res://common/ui/fade_scene_transition.tscn" id="4_g78jq"]
+[ext_resource type="Texture2D" uid="uid://dk47vats2ta5a" path="res://assets/theme/buttons/button_play_pressed.png" id="5_il438"]
 [ext_resource type="Texture2D" uid="uid://c4ly28yjq7val" path="res://scenes/assets/POULPITO-20-06-2024.png" id="5_yh45l"]
 [ext_resource type="PackedScene" uid="uid://dgygkbtm0burn" path="res://addons/quiver_leaderboards/leaderboard_ui.tscn" id="6_l3jyw"]
+[ext_resource type="Texture2D" uid="uid://d2gwesa76alx4" path="res://assets/theme/buttons/button_score_normal.png" id="6_qrcp1"]
+[ext_resource type="Texture2D" uid="uid://0ingc76202hv" path="res://assets/theme/buttons/button_score_pressed.png" id="7_cosxq"]
+[ext_resource type="Texture2D" uid="uid://c67ydl47pm0wp" path="res://assets/theme/buttons/button_settings_normal.png" id="8_ww0ka"]
+[ext_resource type="Texture2D" uid="uid://cmlqun1eo4kc1" path="res://assets/theme/buttons/button_settings_pressed.png" id="9_ci4ec"]
+[ext_resource type="Texture2D" uid="uid://cskayujfp36dy" path="res://assets/theme/buttons/button_help_normal.png" id="10_ysnf6"]
+[ext_resource type="Texture2D" uid="uid://cjhxxu2quywoh" path="res://assets/theme/buttons/button_help_pressed.png" id="11_pcqpj"]
+[ext_resource type="Texture2D" uid="uid://d0yype8yhiifs" path="res://assets/theme/buttons/button_quit_normal.png" id="12_66tqw"]
+[ext_resource type="Texture2D" uid="uid://njwna6tcr214" path="res://assets/theme/buttons/button_quit_pressed.png" id="13_gl1w8"]
 
 [node name="CanvasLayer" type="CanvasLayer"]
 script = ExtResource("1_cbkvk")
@@ -53,42 +63,46 @@ layout_mode = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Container/MarginContainer/CenterContainer"]
 layout_mode = 2
-theme_override_constants/separation = 25
+theme_override_constants/separation = 20
+alignment = 1
 
-[node name="PlayButton" type="Button" parent="Container/MarginContainer/CenterContainer/VBoxContainer"]
+[node name="PlayButton" type="TextureButton" parent="Container/MarginContainer/CenterContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("1_dyrlo")
-theme_override_font_sizes/font_size = 48
-text = "   PLAY   "
+keep_pressed_outside = true
+texture_normal = ExtResource("4_26uci")
+texture_pressed = ExtResource("5_il438")
+stretch_mode = 5
 
-[node name="LeaderboardButton" type="Button" parent="Container/MarginContainer/CenterContainer/VBoxContainer"]
+[node name="LeaderboardButton" type="TextureButton" parent="Container/MarginContainer/CenterContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("1_dyrlo")
-theme_override_font_sizes/font_size = 48
-text = "SCORES"
+keep_pressed_outside = true
+texture_normal = ExtResource("6_qrcp1")
+texture_pressed = ExtResource("7_cosxq")
+stretch_mode = 5
 
-[node name="SettingsButton" type="Button" parent="Container/MarginContainer/CenterContainer/VBoxContainer"]
+[node name="SettingsButton" type="TextureButton" parent="Container/MarginContainer/CenterContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("1_dyrlo")
-theme_override_font_sizes/font_size = 48
-text = " SETTINGS "
+keep_pressed_outside = true
+texture_normal = ExtResource("8_ww0ka")
+texture_pressed = ExtResource("9_ci4ec")
+stretch_mode = 5
 
-[node name="HelpButton" type="Button" parent="Container/MarginContainer/CenterContainer/VBoxContainer"]
+[node name="HelpButton" type="TextureButton" parent="Container/MarginContainer/CenterContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("1_dyrlo")
-theme_override_font_sizes/font_size = 48
-text = "   HELP   "
+keep_pressed_outside = true
+texture_normal = ExtResource("10_ysnf6")
+texture_pressed = ExtResource("11_pcqpj")
 
-[node name="QuitButton" type="Button" parent="Container/MarginContainer/CenterContainer/VBoxContainer"]
+[node name="QuitButton" type="TextureButton" parent="Container/MarginContainer/CenterContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("1_dyrlo")
-theme_override_font_sizes/font_size = 48
-text = "   QUIT   "
+keep_pressed_outside = true
+texture_normal = ExtResource("12_66tqw")
+texture_pressed = ExtResource("13_gl1w8")
 
 [node name="FadeControl" parent="Container" instance=ExtResource("4_g78jq")]
 visible = false

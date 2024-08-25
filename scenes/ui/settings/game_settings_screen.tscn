@@ -239,7 +239,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_g2iqs")
-theme_override_font_sizes/font_size = 36
+theme_override_font_sizes/font_size = 40
 text = "SAVE AND CLOSE"
 
 [connection signal="text_changed" from="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/PlayerSettings/MarginContainer/VBoxContainer/PlayerName/UsernameEdit" to="." method="_on_username_edit_text_changed"]
