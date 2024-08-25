@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3 uid="uid://coc8noshsk5pb"]
+[gd_scene load_steps=28 format=3 uid="uid://coc8noshsk5pb"]
 
 [ext_resource type="Script" path="res://entities/mobs/common/enemy_death.gd" id="1_ug0r4"]
 [ext_resource type="Texture2D" uid="uid://2wnkpb3rvtid" path="res://entities/mobs/jellyfish/sprites/Attack.png" id="2_75rvh"]
@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://c48dng7q0ge12" path="res://entities/mobs/jellyfish/sprites/Hurt.png" id="4_w7ius"]
 [ext_resource type="Texture2D" uid="uid://dob5giudjcrlj" path="res://entities/mobs/jellyfish/sprites/Idle.png" id="5_bcxbk"]
 [ext_resource type="AudioStream" uid="uid://bd6kihmkw8m4d" path="res://entities/mobs/jellyfish/sounds/jelly_zap.mp3" id="5_nx4k1"]
+[ext_resource type="AudioStream" uid="uid://gjljxvmsrg5c" path="res://common/sounds/hitmarker.mp3" id="8_4vanv"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2x378"]
 atlas = ExtResource("2_75rvh")
@@ -178,5 +179,9 @@ shape = SubResource("CapsuleShape2D_gg2j8")
 [node name="SoundEffect" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("5_nx4k1")
 bus = &"Effects"
+
+[node name="Hitmarker" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_4vanv")
+volume_db = -15.0
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]

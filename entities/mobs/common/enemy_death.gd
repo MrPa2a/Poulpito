@@ -7,6 +7,7 @@ var first_anim = true;
 
 @onready var hitbox = $Hitbox
 @onready var killzone = $Killzone
+@onready var hitmarker = $Hitmarker
 
 @onready var animated_sprite = $AnimatedSprite2D
 
@@ -34,6 +35,7 @@ func play_death(node = null):
 	# start get hit animation
 	animated_sprite.stop()
 	animated_sprite.play("hit")
+	hitmarker.play()
 
 
 func _on_animated_sprite_2d_animation_finished():
