@@ -1,9 +1,13 @@
-[gd_scene load_steps=6 format=3 uid="uid://dh8x6eusl1ur"]
+[gd_scene load_steps=10 format=3 uid="uid://dh8x6eusl1ur"]
 
 [ext_resource type="Script" path="res://scenes/ui/high_score/game_high_score_screen.gd" id="1_foxfb"]
 [ext_resource type="Texture2D" uid="uid://diqtyddl2ayak" path="res://common/ui/assets/menu_background.png" id="1_ljldb"]
 [ext_resource type="FontFile" uid="uid://84or4n718anx" path="res://assets/font/PixelOperator8-Bold.ttf" id="2_fggo0"]
 [ext_resource type="FontFile" uid="uid://o3bpaisa7noi" path="res://assets/font/PixelOperator8.ttf" id="3_lgc48"]
+[ext_resource type="Texture2D" uid="uid://d1o2vs8mxhfcs" path="res://assets/theme/buttons/button_publish_normal.png" id="5_mvjn6"]
+[ext_resource type="Texture2D" uid="uid://0ysa3b4duk1a" path="res://assets/theme/buttons/button_publish_pressed.png" id="6_olfbi"]
+[ext_resource type="Texture2D" uid="uid://dabublxr2yc0d" path="res://assets/theme/buttons/button_ignore_normal.png" id="7_5lutj"]
+[ext_resource type="Texture2D" uid="uid://cgs8sxwrya68c" path="res://assets/theme/buttons/button_ignore_pressed.png" id="8_0qig8"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wnse0"]
 texture = ExtResource("1_ljldb")
@@ -79,19 +83,23 @@ layout_mode = 2
 layout_mode = 2
 theme_override_constants/separation = 20
 
-[node name="PublishButton" type="Button" parent="FullScreenContainer/CardMarginContainer/CardContainer/ContentMarginContainer/Rows/CenterContainer/RowsButton"]
-custom_minimum_size = Vector2(0, 50)
+[node name="PublishButton" type="TextureButton" parent="FullScreenContainer/CardMarginContainer/CardContainer/ContentMarginContainer/Rows/CenterContainer/RowsButton"]
+custom_minimum_size = Vector2(300, 70)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("3_lgc48")
-theme_override_font_sizes/font_size = 24
-text = "  PUBLISH TO BOARD  "
+keep_pressed_outside = true
+texture_normal = ExtResource("5_mvjn6")
+texture_pressed = ExtResource("6_olfbi")
+ignore_texture_size = true
+stretch_mode = 5
 
-[node name="IgnoreButton" type="Button" parent="FullScreenContainer/CardMarginContainer/CardContainer/ContentMarginContainer/Rows/CenterContainer/RowsButton"]
-custom_minimum_size = Vector2(0, 50)
+[node name="IgnoreButton" type="TextureButton" parent="FullScreenContainer/CardMarginContainer/CardContainer/ContentMarginContainer/Rows/CenterContainer/RowsButton"]
+custom_minimum_size = Vector2(300, 70)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("3_lgc48")
-theme_override_font_sizes/font_size = 24
-text = "IGNORE"
+keep_pressed_outside = true
+texture_normal = ExtResource("7_5lutj")
+texture_pressed = ExtResource("8_0qig8")
+ignore_texture_size = true
+stretch_mode = 5
 
 [connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
 [connection signal="pressed" from="FullScreenContainer/CardMarginContainer/CardContainer/ContentMarginContainer/Rows/CenterContainer/RowsButton/PublishButton" to="." method="_on_publish_button_pressed"]

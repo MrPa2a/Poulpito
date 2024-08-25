@@ -1,10 +1,14 @@
-[gd_scene load_steps=7 format=3 uid="uid://dem3cc87oh5b4"]
+[gd_scene load_steps=11 format=3 uid="uid://dem3cc87oh5b4"]
 
 [ext_resource type="FontFile" uid="uid://84or4n718anx" path="res://assets/font/PixelOperator8-Bold.ttf" id="1_06pdn"]
 [ext_resource type="Texture2D" uid="uid://diqtyddl2ayak" path="res://common/ui/assets/menu_background.png" id="1_i766s"]
 [ext_resource type="Script" path="res://scenes/ui/game_over/game_over_screen.gd" id="1_oahhy"]
 [ext_resource type="FontFile" uid="uid://o3bpaisa7noi" path="res://assets/font/PixelOperator8.ttf" id="3_0itwu"]
 [ext_resource type="PackedScene" uid="uid://cim7inv77yl75" path="res://common/ui/fade_scene_transition.tscn" id="5_i6m2l"]
+[ext_resource type="Texture2D" uid="uid://baufhemwqe2p0" path="res://assets/theme/buttons/button_restart_normal.png" id="5_kogsl"]
+[ext_resource type="Texture2D" uid="uid://bdh5f6bog8dw" path="res://assets/theme/buttons/button_restart_pressed.png" id="6_0idcu"]
+[ext_resource type="Texture2D" uid="uid://chwq0frw2frkt" path="res://assets/theme/buttons/button_menu_normal.png" id="7_npwln"]
+[ext_resource type="Texture2D" uid="uid://cwihc87lavdva" path="res://assets/theme/buttons/button_menu_pressed.png" id="8_g4kyn"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_drr70"]
 texture = ExtResource("1_i766s")
@@ -76,19 +80,23 @@ layout_mode = 2
 layout_mode = 2
 theme_override_constants/separation = 20
 
-[node name="RestartButton" type="Button" parent="FullScreenContainer/CardMarginContainer/CardContainer/ContentMarginContainer/Rows/CenterContainer/RowsButton"]
-custom_minimum_size = Vector2(0, 50)
+[node name="RestartButton" type="TextureButton" parent="FullScreenContainer/CardMarginContainer/CardContainer/ContentMarginContainer/Rows/CenterContainer/RowsButton"]
+custom_minimum_size = Vector2(300, 70)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("3_0itwu")
-theme_override_font_sizes/font_size = 24
-text = "  RESTART  "
+keep_pressed_outside = true
+texture_normal = ExtResource("5_kogsl")
+texture_pressed = ExtResource("6_0idcu")
+ignore_texture_size = true
+stretch_mode = 5
 
-[node name="MenuButton" type="Button" parent="FullScreenContainer/CardMarginContainer/CardContainer/ContentMarginContainer/Rows/CenterContainer/RowsButton"]
-custom_minimum_size = Vector2(0, 50)
+[node name="MenuButton" type="TextureButton" parent="FullScreenContainer/CardMarginContainer/CardContainer/ContentMarginContainer/Rows/CenterContainer/RowsButton"]
+custom_minimum_size = Vector2(300, 70)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("3_0itwu")
-theme_override_font_sizes/font_size = 24
-text = "MENU"
+keep_pressed_outside = true
+texture_normal = ExtResource("7_npwln")
+texture_pressed = ExtResource("8_g4kyn")
+ignore_texture_size = true
+stretch_mode = 5
 
 [node name="Control" type="Control" parent="."]
 visible = false
