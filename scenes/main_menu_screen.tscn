@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://bhk1s1lkrg1fg"]
+[gd_scene load_steps=19 format=3 uid="uid://bhk1s1lkrg1fg"]
 
 [ext_resource type="Script" path="res://scenes/main_menu_screen.gd" id="1_cbkvk"]
 [ext_resource type="FontFile" uid="uid://o3bpaisa7noi" path="res://assets/font/PixelOperator8.ttf" id="1_dyrlo"]
@@ -10,12 +10,14 @@
 [ext_resource type="PackedScene" uid="uid://dgygkbtm0burn" path="res://addons/quiver_leaderboards/leaderboard_ui.tscn" id="6_l3jyw"]
 [ext_resource type="Texture2D" uid="uid://d2gwesa76alx4" path="res://assets/theme/buttons/button_score_normal.png" id="6_qrcp1"]
 [ext_resource type="Texture2D" uid="uid://0ingc76202hv" path="res://assets/theme/buttons/button_score_pressed.png" id="7_cosxq"]
-[ext_resource type="Texture2D" uid="uid://c67ydl47pm0wp" path="res://assets/theme/buttons/button_settings_normal.png" id="8_ww0ka"]
+[ext_resource type="Texture2D" uid="uid://c67ydl47pm0wp" path="res://assets/theme/buttons/button_settings_normal.png" id="8_6j2iw"]
 [ext_resource type="Texture2D" uid="uid://cmlqun1eo4kc1" path="res://assets/theme/buttons/button_settings_pressed.png" id="9_ci4ec"]
 [ext_resource type="Texture2D" uid="uid://cskayujfp36dy" path="res://assets/theme/buttons/button_help_normal.png" id="10_ysnf6"]
 [ext_resource type="Texture2D" uid="uid://cjhxxu2quywoh" path="res://assets/theme/buttons/button_help_pressed.png" id="11_pcqpj"]
 [ext_resource type="Texture2D" uid="uid://d0yype8yhiifs" path="res://assets/theme/buttons/button_quit_normal.png" id="12_66tqw"]
+[ext_resource type="Texture2D" uid="uid://c5s5pwkbcw5wh" path="res://assets/theme/buttons/button_credits_normal.png" id="12_d4mci"]
 [ext_resource type="Texture2D" uid="uid://njwna6tcr214" path="res://assets/theme/buttons/button_quit_pressed.png" id="13_gl1w8"]
+[ext_resource type="Texture2D" uid="uid://cmt4l835qahse" path="res://assets/theme/buttons/button_credits_pressed.png" id="13_lasps"]
 
 [node name="CanvasLayer" type="CanvasLayer"]
 script = ExtResource("1_cbkvk")
@@ -86,7 +88,7 @@ stretch_mode = 5
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 keep_pressed_outside = true
-texture_normal = ExtResource("8_ww0ka")
+texture_normal = ExtResource("8_6j2iw")
 texture_pressed = ExtResource("9_ci4ec")
 stretch_mode = 5
 
@@ -96,6 +98,11 @@ layout_mode = 2
 keep_pressed_outside = true
 texture_normal = ExtResource("10_ysnf6")
 texture_pressed = ExtResource("11_pcqpj")
+
+[node name="CreditsButton" type="TextureButton" parent="Container/MarginContainer/CenterContainer/VBoxContainer"]
+layout_mode = 2
+texture_normal = ExtResource("12_d4mci")
+texture_pressed = ExtResource("13_lasps")
 
 [node name="QuitButton" type="TextureButton" parent="Container/MarginContainer/CenterContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 80)
@@ -157,6 +164,7 @@ text = "CLOSE"
 [connection signal="pressed" from="Container/MarginContainer/CenterContainer/VBoxContainer/LeaderboardButton" to="." method="_on_leaderboard_button_pressed"]
 [connection signal="pressed" from="Container/MarginContainer/CenterContainer/VBoxContainer/SettingsButton" to="." method="_on_settings_button_pressed"]
 [connection signal="pressed" from="Container/MarginContainer/CenterContainer/VBoxContainer/HelpButton" to="." method="_on_help_button_pressed"]
+[connection signal="pressed" from="Container/MarginContainer/CenterContainer/VBoxContainer/CreditsButton" to="." method="_on_credits_button_pressed"]
 [connection signal="pressed" from="Container/MarginContainer/CenterContainer/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]
 [connection signal="timeout" from="Container/FadeControl/FadeTimer" to="." method="_on_fade_timer_timeout"]
 [connection signal="pressed" from="LeaderboardUI/Control/MarginContainer/CloseButton" to="." method="_on_close_button_pressed"]

@@ -38,6 +38,12 @@ func _on_help_button_pressed():
 func _on_quit_button_pressed():
 	button_pressed = "quit"
 	play_fade_animation()
+	
+
+
+func _on_credits_button_pressed():
+	button_pressed = "credits"
+	play_fade_animation()
 
 
 func play_fade_animation():
@@ -62,6 +68,9 @@ func _on_fade_timer_timeout():
 	elif button_pressed == "settings":
 		GameVariables.previous_scene = "res://scenes/main_menu_screen.tscn"
 		get_tree().change_scene_to_file("res://scenes/ui/settings/game_settings_screen.tscn")
+	elif button_pressed == "credits":
+		GameVariables.previous_scene = "res://scenes/main_menu_screen.tscn"
+		get_tree().change_scene_to_file("res://scenes/ui/credits/game_credits_screen.tscn")
 	elif button_pressed == "quit":
 		await Analytics.handle_exit()
 		get_tree().quit()
