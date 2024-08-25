@@ -58,6 +58,7 @@ func _ready():
 	# remove default coin added to the world
 	var current_pickable = pickables.get_child(0)
 	pickables.remove_child(current_pickable)
+	current_pickable.queue_free()
 	default_spawn_time = pickable_spawn_timer.wait_time
 	set_timer_randomness(pickable_spawn_timer)
 	

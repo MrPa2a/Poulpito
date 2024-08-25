@@ -65,6 +65,7 @@ func clear_and_generate_jellies(direction, num_enemies):
 	var jellies = get_children()
 	for jelly in jellies:
 		remove_child(jelly)
+		jelly.queue_free()
 		
 	var enemy_positions = generate_enemy_positions(num_enemies)
 
