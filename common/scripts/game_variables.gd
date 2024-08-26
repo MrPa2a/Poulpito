@@ -13,6 +13,7 @@ const leaderboard_id_spelless = "poulpito-poulpito-spelle-Ik0y"
 @export var score = 0
 @export var best_score = 0
 @export var best_score_spelless = 0
+@export var best_score_adventure = 0
 
 @export var gamemode = "classic"
 
@@ -60,6 +61,7 @@ func load_score():
 		var score_file = FileAccess.open(score_file_path, FileAccess.READ)
 		best_score = score_file.get_32()
 		best_score_spelless = score_file.get_32()
+		#best_score_adventure = score_file.get_32()
 		
 		best_score_spelless = best_score_spelless if typeof(best_score_spelless) != TYPE_NIL else 0
 		
@@ -72,6 +74,7 @@ func save_score():
 	var score_file = FileAccess.open(score_file_path, FileAccess.WRITE)
 	score_file.store_32(best_score)
 	score_file.store_32(best_score_spelless)
+	#score_file.store_32(best_score_adventure)
 	score_file.close()
 
 
@@ -163,10 +166,17 @@ func set_current_mode_best_score(score):
 		best_score = score
 	elif gamemode == "spelless":
 		best_score_spelless = score
+	elif gamemode == "adventure":
+		best_score_adventure = score
 
 
 func get_current_mode_best_score():
-	return best_score if gamemode == "classic" else best_score_spelless
+	if gamemode == "classic":
+		return best_score
+	elif gamemode == "spelless":
+		return best_score_spelless
+	elif gamemode == "adventure":
+		return best_score_adventure
 
 
 func get_current_mode_leaderboard_id():

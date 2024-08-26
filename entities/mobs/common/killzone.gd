@@ -44,3 +44,4 @@ func _on_body_entered(body):
 	animated_sprite.play("death")
 	
 	body.dead_anim_timer.start()
+	body.octopus_died.emit()

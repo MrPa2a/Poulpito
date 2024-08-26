@@ -6,6 +6,7 @@ var gravity = 200
 
 signal octopus_started
 signal octopus_collided
+signal octopus_died
 
 var started = false
 var direction = 1
@@ -441,7 +442,6 @@ func _on_dead_anim_timer_timeout():
 	Engine.time_scale = 1.0
 
 	get_tree().get_nodes_in_group("ui_screens")[0].visible = true
-	octopus_collided.emit()
 	
 	# remove player from scene
 	queue_free()

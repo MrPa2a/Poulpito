@@ -35,6 +35,13 @@ func _on_spelless_mode_button_pressed():
 	play_fade_animation()
 
 
+
+func _on_adventure_mode_button_pressed():
+	GameVariables.gamemode = "adventure"
+	button_pressed = "play-adventure"
+	play_fade_animation()
+
+
 func _on_play_button_pressed():
 	main_buttons_container.visible = false
 	play_buttons_container.visible = true
@@ -84,7 +91,14 @@ func _on_fade_timer_timeout():
 		if first_time:
 			get_tree().change_scene_to_file("res://scenes/ui/help/game_help_screen.tscn")
 		else:
-			get_tree().change_scene_to_file("res://scenes/gamemode/free/game.tscn")
+			get_tree().change_scene_to_file(scene_path)
+	elif button_pressed == "play-adventure":
+		var scene_path = "res://scenes/gamemode/adventure/game_adventure.tscn"
+		GameVariables.previous_scene = scene_path
+		if first_time:
+			get_tree().change_scene_to_file("res://scenes/ui/help/game_help_screen.tscn")
+		else:
+			get_tree().change_scene_to_file(scene_path)
 	elif button_pressed == "help":
 		GameVariables.previous_scene = "res://scenes/main_menu_screen.tscn"
 		get_tree().change_scene_to_file("res://scenes/ui/help/game_help_screen.tscn")

@@ -15,6 +15,7 @@ var moving_elements;
 
 var score = 0;
 var started = false
+var died = false
 var offset_y = 16
 var tile_y = 10
 
@@ -66,7 +67,11 @@ func _process(delta):
 		for element in moving_elements:
 			element.position.y -= delta * 15
 		score += delta
-		score_label.text = str(int(score))
+		if not died:
+			GameVariables.score = int(score)
+			if GameVariables.score > GameVariables.get_current_mode_best_score():
+				GameVariables.set_current_mode_best_score(GameVariables.score)
+		score_label.text = str(GameVariables.score)
 	clean_overflow_mobs()
 	clean_overflow_pickables()
 
@@ -135,10 +140,12 @@ func _on_octopus_started():
 	spawn_timer.start()
 
 
-func _on_octopus_octopus_collided():
+func _on_octopus_octopus_died():
 	started = false
+	died = true
 
 
 func _on_spawn_timer_timeout():
 	update_jelly_number()
 	generate_tile_and_mobs()
+
