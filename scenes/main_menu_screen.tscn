@@ -71,7 +71,6 @@ layout_mode = 2
 
 [node name="MainButtonsContainer" type="VBoxContainer" parent="Container/MarginContainer/CenterContainer"]
 unique_name_in_owner = true
-visible = false
 layout_mode = 2
 theme_override_constants/separation = 20
 alignment = 1
@@ -121,6 +120,7 @@ texture_pressed = ExtResource("13_gl1w8")
 
 [node name="PlayButtonsContainer" type="VBoxContainer" parent="Container/MarginContainer/CenterContainer"]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 theme_override_constants/separation = 20
 alignment = 1
@@ -192,6 +192,7 @@ theme_override_fonts/font = ExtResource("1_dyrlo")
 theme_override_font_sizes/font_size = 48
 text = "CLOSE"
 
+[connection signal="button_down" from="Container/MarginContainer/CenterContainer/MainButtonsContainer/PlayButton" to="." method="_on_play_button_button_down"]
 [connection signal="pressed" from="Container/MarginContainer/CenterContainer/MainButtonsContainer/PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="Container/MarginContainer/CenterContainer/MainButtonsContainer/LeaderboardButton" to="." method="_on_leaderboard_button_pressed"]
 [connection signal="pressed" from="Container/MarginContainer/CenterContainer/MainButtonsContainer/SettingsButton" to="." method="_on_settings_button_pressed"]

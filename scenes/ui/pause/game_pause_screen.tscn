@@ -75,6 +75,7 @@ stretch_mode = 5
 [node name="RestartButton" type="TextureButton" parent="FullScreenContainer/CardMarginContainer/CardContainer/ContentMarginContainer/Rows/CenterContainer/RowsButton"]
 custom_minimum_size = Vector2(300, 70)
 layout_mode = 2
+keep_pressed_outside = true
 texture_normal = ExtResource("6_185wy")
 texture_pressed = ExtResource("7_3womb")
 ignore_texture_size = true

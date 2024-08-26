@@ -11,6 +11,7 @@ extends CanvasLayer
 var button_pressed = null
 var first_time = null
 
+
 func _ready():
 	print('main menu ready')
 	print("button pressed : ", button_pressed)
@@ -39,6 +40,11 @@ func _on_play_button_pressed():
 	play_buttons_container.visible = true
 
 
+func _on_back_mode_button_pressed():
+	main_buttons_container.visible = true
+	play_buttons_container.visible = false
+
+
 func _on_settings_button_pressed():
 	button_pressed = "settings"
 	play_fade_animation()
@@ -56,7 +62,6 @@ func _on_help_button_pressed():
 func _on_quit_button_pressed():
 	button_pressed = "quit"
 	play_fade_animation()
-	
 
 
 func _on_credits_button_pressed():
@@ -100,7 +105,3 @@ func _on_fade_timer_timeout():
 func _on_close_button_pressed():
 	leaderboard_ui.hide()
 
-
-func _on_back_mode_button_pressed():
-	main_buttons_container.visible = true
-	play_buttons_container.visible = false
