@@ -7,6 +7,7 @@ const player_file_path = "user://player.save"
 
 const leaderboard_id = "poulpito-poulpito-leader-TaF5"
 const leaderboard_id_spelless = "poulpito-poulpito-spelle-Ik0y"
+const leaderboard_id_adventure = "poulpito-poulpito-adventure-dummy"
 
 @export var has_died = false
 
@@ -135,20 +136,22 @@ func update_score_from_all_leaderboards():
 	update_score_from_leaderboard(leaderboard_id_spelless, best_score_spelless)
 
 
-func update_score_from_leaderboard(leaderboard_id, score):
-	var all_scores = (await Leaderboards.get_player_scores(leaderboard_id)).scores
+func update_score_from_leaderboard(current_leaderboard_id, current_best_score):
+	var all_scores = (await Leaderboards.get_player_scores(current_leaderboard_id)).scores
 	print('user logged in ? ', PlayerAccounts.is_logged_in())
 	if PlayerAccounts.is_logged_in():
 		for curr_score in all_scores:
 			if curr_score.is_current_player == true:
 				var player_score = curr_score.score
-				if player_score && player_score > score:
-					print("updating best score from leaderboard : ", player_score)
-					score = player_score
-					save_score()
-				elif player_score && player_score < score:
-					print("updating best score to leaderboard : ", score)
-					CustomAnalytics.post_new_score(leaderboard_id, score)
+				# disabled as get score does not return value from the right leaderboard
+				#if player_score && player_score > current_best_score:
+					#print("updating best score from leaderboard : ", player_score)
+					#current_best_score = player_score
+					#set_current_best_score_from_board_id(leaderboard_id, current_best_score)
+					#save_score()
+				#elif player_score && player_score < current_best_score:
+					#print("updating best score to leaderboard : ", current_best_score)
+					#CustomAnalytics.post_new_score(leaderboard_id, current_best_score)
 
 
 func get_user_platform():
@@ -161,13 +164,13 @@ func get_user_platform():
 			return "Web"
 
 
-func set_current_mode_best_score(score):
+func set_current_mode_best_score(new_score):
 	if gamemode == "classic":
-		best_score = score
+		best_score = new_score
 	elif gamemode == "spelless":
-		best_score_spelless = score
+		best_score_spelless = new_score
 	elif gamemode == "adventure":
-		best_score_adventure = score
+		best_score_adventure = new_score
 
 
 func get_current_mode_best_score():
@@ -179,8 +182,22 @@ func get_current_mode_best_score():
 		return best_score_adventure
 
 
+func set_current_best_score_from_board_id(curr_leaderboard_id: String, new_score):
+	if curr_leaderboard_id.contains("leader"):
+		best_score = new_score
+	elif curr_leaderboard_id.contains("spelless"):
+		best_score_spelless = new_score
+	elif curr_leaderboard_id.contains("adventure"):
+		best_score_adventure = new_score
+
+
 func get_current_mode_leaderboard_id():
-	return leaderboard_id if gamemode == "classic" else leaderboard_id_spelless
+	if gamemode == "classic":
+		return leaderboard_id
+	elif gamemode == "spelless":
+		return leaderboard_id_spelless
+	elif gamemode == "adventure":
+		return leaderboard_id_adventure
 
 
 func apply_sound_settings():

@@ -21,11 +21,11 @@ run/bg_color=Color(0.14, 0.14, 0.14, 1)
 
 [autoload]
 
-GameVariables="*res://common/scripts/game_variables.gd"
-Leaderboards="*res://addons/quiver_leaderboards/leaderboards.tscn"
 PlayerAccounts="*res://addons/quiver_player_accounts/player_accounts.tscn"
-CustomAnalytics="*res://common/scripts/custom_analytics.gd"
+Leaderboards="*res://addons/quiver_leaderboards/leaderboards.tscn"
 Analytics="*res://addons/quiver_analytics/analytics.tscn"
+GameVariables="*res://common/scripts/game_variables.gd"
+CustomAnalytics="*res://common/scripts/custom_analytics.gd"
 GlobalMusic="*res://common/music/global_music.tscn"
 
 [display]
