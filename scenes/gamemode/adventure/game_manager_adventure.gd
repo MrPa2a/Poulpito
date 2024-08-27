@@ -6,12 +6,20 @@ var moving_elements;
 
 @onready var jelly_manager = $JellyManager
 @onready var pickable_manager = $PickableManager
+@onready var boss_manager = $BossManager
 
 @onready var octopus = %Octopus
 
 @onready var spawn_timer = $SpawnTimer
 
 @onready var tile_map = %TileMap
+
+enum GameStates {
+	Diving,
+	Fighting
+}
+
+var current_state = null
 
 var score = 0;
 var started = false
@@ -39,6 +47,7 @@ var jellies_map = {
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	current_state = GameStates.Diving
 	moving_elements = get_tree().get_nodes_in_group("moving")
 	GameVariables.score = 0
 	GameVariables.has_died = false
@@ -62,18 +71,25 @@ func generate_tile_and_mobs():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
-	if started:
+	score_label.text = str(GameVariables.score)
+	if started && current_state == GameStates.Diving:
 		moving_elements = get_tree().get_nodes_in_group("moving")
 		for element in moving_elements:
 			element.position.y -= delta * 15
 		score += delta
 		if not died:
 			GameVariables.score = int(score)
+			if GameVariables.score != 0 && GameVariables.score % 5 == 0:
+				current_state = GameStates.Fighting
 			if GameVariables.score > GameVariables.get_current_mode_best_score():
 				GameVariables.set_current_mode_best_score(GameVariables.score)
-		score_label.text = str(GameVariables.score)
-	clean_overflow_mobs()
-	clean_overflow_pickables()
+		clean_overflow_mobs()
+		clean_overflow_pickables()
+	elif started && current_state == GameStates.Fighting:
+		if not boss_manager.has_spawned:
+			jelly_manager.kill_all_entities()
+			boss_manager.spawn_boss()
+			
 
 
 func clean_overflow_mobs():
@@ -146,6 +162,11 @@ func _on_octopus_octopus_died():
 
 
 func _on_spawn_timer_timeout():
-	update_jelly_number()
-	generate_tile_and_mobs()
+	if current_state == GameStates.Diving:
+		update_jelly_number()
+		generate_tile_and_mobs()
 
+
+func _on_boss_manager_boss_dead():
+	score += 1
+	current_state = GameStates.Diving

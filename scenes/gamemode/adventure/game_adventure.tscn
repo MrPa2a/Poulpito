@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://bogentbgwwvmf"]
+[gd_scene load_steps=23 format=3 uid="uid://bogentbgwwvmf"]
 
 [ext_resource type="Texture2D" uid="uid://md7e88tgwgtd" path="res://common/ui/assets/background_at_scale.png" id="2_wy8sb"]
 [ext_resource type="PackedScene" uid="uid://cs3wlj72poswh" path="res://entities/mobs/common/killzone.tscn" id="3_x3cou"]
@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://egfwmsktjq5e" path="res://entities/player/octopus.tscn" id="8_56oon"]
 [ext_resource type="Script" path="res://entities/pickables/bonus/pickable_manager_adventure.gd" id="8_byqui"]
 [ext_resource type="Script" path="res://entities/mobs/jellyfish/manager/jelly_manager_adventure.gd" id="8_jt0dk"]
+[ext_resource type="Script" path="res://entities/bosses/boss_manager.gd" id="9_itl7y"]
 [ext_resource type="PackedScene" uid="uid://dem3cc87oh5b4" path="res://scenes/ui/game_over/game_over_screen.tscn" id="10_b767w"]
 [ext_resource type="PackedScene" uid="uid://bal1w3088wl23" path="res://scenes/ui/pause/game_pause_screen.tscn" id="11_vj1cj"]
 [ext_resource type="PackedScene" uid="uid://dh8x6eusl1ur" path="res://scenes/ui/high_score/game_high_score_screen.tscn" id="12_niw25"]
@@ -177,6 +178,10 @@ wait_time = 20.0
 [node name="Pickables" type="Node2D" parent="GameManager/PickableManager"]
 unique_name_in_owner = true
 
+[node name="BossManager" type="Node2D" parent="GameManager"]
+position = Vector2(128, -193)
+script = ExtResource("9_itl7y")
+
 [node name="UiElements" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 15
@@ -226,5 +231,6 @@ scale = Vector2(0.7, 0.7)
 [connection signal="body_entered" from="Map/KillzoneRoof/RoofProtect" to="Map/KillzoneRoof/RoofProtect" method="_on_body_entered"]
 [connection signal="body_exited" from="Map/KillzoneRoof/RoofProtect" to="Map/KillzoneRoof/RoofProtect" method="_on_body_exited"]
 [connection signal="timeout" from="GameManager/SpawnTimer" to="GameManager" method="_on_spawn_timer_timeout"]
+[connection signal="boss_dead" from="GameManager/BossManager" to="GameManager" method="_on_boss_manager_boss_dead"]
 [connection signal="octopus_died" from="Octopus" to="GameManager" method="_on_octopus_octopus_died"]
 [connection signal="octopus_started" from="Octopus" to="GameManager" method="_on_octopus_started"]

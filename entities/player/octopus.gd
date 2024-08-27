@@ -44,9 +44,7 @@ var buffer_bars
 @onready var ray_cast_left = $RayCastLeft
 @onready var animated_sprite = $AnimatedSprite2D
 
-@onready var jelly_manager = %JellyManager
 @onready var octopus = %Octopus
-@onready var game_manager = %GameManager
 @onready var marker_2d = $Marker2D
 @onready var water_jump_sound = $WaterJumpSound
 @onready var dash_sound = $DashSound
