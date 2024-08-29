@@ -1,7 +1,33 @@
-[gd_resource type="Theme" load_steps=2 format=3 uid="uid://csl2i5o2nnn32"]
+[gd_resource type="Theme" load_steps=4 format=3 uid="uid://csl2i5o2nnn32"]
 
 [ext_resource type="FontFile" uid="uid://o3bpaisa7noi" path="res://assets/font/PixelOperator8.ttf" id="1_ffsbj"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p356t"]
+bg_color = Color(1, 1, 1, 0.145098)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.244776, 0.244776, 0.244776, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j7ngm"]
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+anti_aliasing = false
 
 [resource]
 default_font = ExtResource("1_ffsbj")
 default_font_size = 24
+ProgressBar/styles/background = SubResource("StyleBoxFlat_p356t")
+ProgressBar/styles/fill = SubResource("StyleBoxFlat_j7ngm")

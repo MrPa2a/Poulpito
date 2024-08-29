@@ -1,4 +1,4 @@
-[gd_scene load_steps=37 format=3 uid="uid://c0l52kh7xt872"]
+[gd_scene load_steps=43 format=3 uid="uid://c0l52kh7xt872"]
 
 [ext_resource type="PackedScene" uid="uid://0xnh37t2moqe" path="res://entities/bosses/boss_base.tscn" id="1_tkiuw"]
 [ext_resource type="Texture2D" uid="uid://b8tyou5uyy52u" path="res://entities/mobs/fish/sprites/Attack.png" id="2_df4i4"]
@@ -9,8 +9,10 @@
 [ext_resource type="Texture2D" uid="uid://d3mb5whcnof0p" path="res://entities/mobs/fish/sprites/Walk.png" id="4_23tja"]
 [ext_resource type="Script" path="res://entities/bosses/common/idle_state.gd" id="4_os704"]
 [ext_resource type="Script" path="res://entities/bosses/common/spawning_state.gd" id="5_py7r0"]
+[ext_resource type="Texture2D" uid="uid://0udilmjghd6h" path="res://entities/mobs/fish/sprites/Regen.png" id="6_x84np"]
 [ext_resource type="AudioStream" uid="uid://dx40v3pbudmeh" path="res://entities/mobs/shark/sounds/shark_bite.mp3" id="8_uhwge"]
 [ext_resource type="Script" path="res://entities/bosses/common/dead_state.gd" id="10_81hn1"]
+[ext_resource type="Script" path="res://entities/bosses/common/moving_state.gd" id="11_etaxw"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_to1vj"]
 atlas = ExtResource("2_df4i4")
@@ -82,6 +84,22 @@ region = Rect2(96, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hicg3"]
 atlas = ExtResource("2_vdovo")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_feqj2"]
+atlas = ExtResource("6_x84np")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5xwc5"]
+atlas = ExtResource("6_x84np")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g0rmd"]
+atlas = ExtResource("6_x84np")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u5ftn"]
+atlas = ExtResource("6_x84np")
 region = Rect2(144, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_m4y0d"]
@@ -178,6 +196,23 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_feqj2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5xwc5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g0rmd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u5ftn")
+}],
+"loop": true,
+"name": &"regen",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_m4y0d")
 }, {
 "duration": 1.0,
@@ -195,24 +230,26 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_onerq"]
-height = 34.0
+radius = 9.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_pe411"]
-height = 36.0
+height = 34.0
 
 [node name="Boss" instance=ExtResource("1_tkiuw")]
 
 [node name="AnimatedSprite2D" parent="." index="0"]
-position = Vector2(1.90735e-06, -1.90735e-06)
+position = Vector2(5, -2)
 sprite_frames = SubResource("SpriteFrames_xltjx")
-animation = &"idle"
+animation = &"regen"
+frame_progress = 0.311055
 
-[node name="ProgressBar" parent="." index="1"]
-offset_left = -47.0
-offset_top = -28.0
-offset_right = 47.0
-offset_bottom = -16.0
+[node name="HealthBar" parent="." index="1"]
+offset_left = -42.0
+offset_top = -30.0
+offset_right = 43.0
+offset_bottom = -20.0
 theme_override_font_sizes/font_size = 8
+value = 100.0
 
 [node name="Attack" type="Node" parent="StateMachine" index="0"]
 script = ExtResource("3_8fnvo")
@@ -220,22 +257,47 @@ script = ExtResource("3_8fnvo")
 [node name="Idle" type="Node" parent="StateMachine" index="1"]
 script = ExtResource("4_os704")
 
+[node name="RegenTimer" type="Timer" parent="StateMachine/Idle" index="0"]
+
 [node name="Spawn" type="Node" parent="StateMachine" index="2"]
 script = ExtResource("5_py7r0")
 
 [node name="Dead" type="Node" parent="StateMachine" index="3"]
 script = ExtResource("10_81hn1")
 
+[node name="Move" type="Node" parent="StateMachine" index="4"]
+script = ExtResource("11_etaxw")
+
+[node name="Killzone" parent="." index="4"]
+position = Vector2(6, 1.90735e-06)
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone" index="0"]
+visible = false
 position = Vector2(-6, 0)
 rotation = 1.5708
 shape = SubResource("CapsuleShape2D_onerq")
 
+[node name="Hitbox" parent="." index="5"]
+position = Vector2(5, -2)
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" index="0"]
 visible = false
-position = Vector2(-4, 2)
+position = Vector2(-5, 2)
 rotation = 1.5708
 shape = SubResource("CapsuleShape2D_pe411")
 
 [node name="SoundEffect" parent="." index="6"]
 stream = ExtResource("8_uhwge")
+
+[node name="StateLabel" type="Label" parent="." index="8"]
+unique_name_in_owner = true
+offset_left = -49.0
+offset_top = -43.0
+offset_right = 50.0
+offset_bottom = -33.0
+theme_override_font_sizes/font_size = 8
+text = "state"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="timeout" from="StateMachine/Idle/RegenTimer" to="StateMachine/Idle" method="_on_regen_timer_timeout"]

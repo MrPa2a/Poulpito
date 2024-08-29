@@ -22,4 +22,4 @@ func update_state(delta: float):
 
 func on_spawning_complete():
 	state_machine.get_parent().reset_timer()
-	state_machine.change_state("Idle")
+	state_machine.change_state("Moving")

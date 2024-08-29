@@ -8,7 +8,15 @@ var current_health: int
 @onready var state_machine = $StateMachine
 @onready var state_timer = $StateTimer
 
+@onready var attacking_state = $StateMachine/Attack
+@onready var idle_state = $StateMachine/Idle
+@onready var dead_state = $StateMachine/Dead
+@onready var moving_state = $StateMachine/Move
+@onready var spawning_state = $StateMachine/Spawn
+
 @onready var animated_sprite = $AnimatedSprite2D
+
+@onready var state_label = %StateLabel
 
 @onready var hitbox = $Hitbox
 @onready var killzone = $Killzone
@@ -22,28 +30,26 @@ func _ready():
 	dead = false;
 	
 	current_health = max_health
-	$ProgressBar.max_value = max_health
-	$ProgressBar.value = current_health
+	$HealthBar.max_value = max_health
+	$HealthBar.value = current_health
 	
 	# Initialize the StateMachine and add states
-	var spawning_state = preload("res://entities/bosses/common/spawning_state.gd").new()
-	var idle_state = preload("res://entities/bosses/common/idle_state.gd").new()
-	var attacking_state = preload("res://entities/bosses/common/attacking_state.gd").new()
-	var dead_state = preload("res://entities/bosses/common/dead_state.gd").new()
-
 	spawning_state.state_machine = state_machine
 	idle_state.state_machine = state_machine
 	attacking_state.state_machine = state_machine
 	dead_state.state_machine = state_machine
+	moving_state.state_machine = state_machine
 
 	state_machine.add_state("Spawning", spawning_state)
 	state_machine.add_state("Idle", idle_state)
 	state_machine.add_state("Attacking", attacking_state)
 	state_machine.add_state("Dead", dead_state)
+	state_machine.add_state("Moving", moving_state)
 
 	state_machine.set_initial_state("Spawning")
 
 func _physics_process(delta):
+	state_label.text = state_machine.get_current_state_name()
 	if is_instance_valid(hitbox):
 		var nodes = hitbox.get_overlapping_areas()
 		for node in nodes:
@@ -63,15 +69,23 @@ func _physics_process(delta):
 
 func take_damage(amount: int):
 	current_health -= amount
-	$ProgressBar.value = current_health
+	$HealthBar.value = current_health
 	if current_health <= 0:
-		$ProgressBar.value = 0
+		$HealthBar.value = 0
 		dead = true
 
 func _on_animated_sprite_2d_animation_finished():
 	# when any animation finish
 	if not dead:
-		animated_sprite.play("idle")
+		match state_machine.get_current_state_name():
+			"Idle":
+				animated_sprite.play("regen")
+			"Attacking":
+				animated_sprite.play("attack")
+			"Moving":
+				animated_sprite.play('attack')
+			_:
+				animated_sprite.play('idle')
 	elif state_machine.current_state != state_machine.states["Dead"]:
 		reset_timer()
 		state_machine.change_state("Dead")

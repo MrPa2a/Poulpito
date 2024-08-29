@@ -1,8 +1,9 @@
-[gd_scene load_steps=6 format=3 uid="uid://0xnh37t2moqe"]
+[gd_scene load_steps=7 format=3 uid="uid://0xnh37t2moqe"]
 
 [ext_resource type="Script" path="res://entities/bosses/boss_base.gd" id="1_0eyrg"]
 [ext_resource type="FontFile" uid="uid://o3bpaisa7noi" path="res://assets/font/PixelOperator8.ttf" id="1_4sr5u"]
 [ext_resource type="Script" path="res://common/scripts/state_machine.gd" id="3_g7dkw"]
+[ext_resource type="Script" path="res://entities/bosses/boss_progress_bar.gd" id="3_s53wq"]
 [ext_resource type="PackedScene" uid="uid://cs3wlj72poswh" path="res://entities/mobs/common/killzone.tscn" id="4_6mlk2"]
 [ext_resource type="AudioStream" uid="uid://gjljxvmsrg5c" path="res://common/sounds/hitmarker.mp3" id="5_epiu2"]
 
@@ -11,12 +12,13 @@ script = ExtResource("1_0eyrg")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 
-[node name="ProgressBar" type="ProgressBar" parent="."]
+[node name="HealthBar" type="ProgressBar" parent="."]
 z_index = -2
 offset_right = 214.0
 offset_bottom = 27.0
 theme_override_fonts/font = ExtResource("1_4sr5u")
 value = 50.0
+script = ExtResource("3_s53wq")
 
 [node name="StateMachine" type="Node" parent="."]
 script = ExtResource("3_g7dkw")
