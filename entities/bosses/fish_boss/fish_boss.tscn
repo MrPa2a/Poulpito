@@ -1,7 +1,8 @@
-[gd_scene load_steps=43 format=3 uid="uid://c0l52kh7xt872"]
+[gd_scene load_steps=48 format=3 uid="uid://c0l52kh7xt872"]
 
 [ext_resource type="PackedScene" uid="uid://0xnh37t2moqe" path="res://entities/bosses/boss_base.tscn" id="1_tkiuw"]
 [ext_resource type="Texture2D" uid="uid://b8tyou5uyy52u" path="res://entities/mobs/fish/sprites/Attack.png" id="2_df4i4"]
+[ext_resource type="Shader" path="res://common/shaders/blink.gdshader" id="2_u3fds"]
 [ext_resource type="Texture2D" uid="uid://c7adylijj1y0e" path="res://entities/mobs/fish/sprites/Idle.png" id="2_vdovo"]
 [ext_resource type="Script" path="res://entities/bosses/common/attacking_state.gd" id="3_8fnvo"]
 [ext_resource type="Texture2D" uid="uid://deput6b0s37e1" path="res://entities/mobs/fish/sprites/Death.png" id="3_bgbis"]
@@ -13,6 +14,11 @@
 [ext_resource type="AudioStream" uid="uid://dx40v3pbudmeh" path="res://entities/mobs/shark/sounds/shark_bite.mp3" id="8_uhwge"]
 [ext_resource type="Script" path="res://entities/bosses/common/dead_state.gd" id="10_81hn1"]
 [ext_resource type="Script" path="res://entities/bosses/common/moving_state.gd" id="11_etaxw"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_33k1n"]
+shader = ExtResource("2_u3fds")
+shader_parameter/flash_opacity = 0.0
+shader_parameter/flash_color = Color(1, 1, 1, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_to1vj"]
 atlas = ExtResource("2_df4i4")
@@ -235,9 +241,47 @@ radius = 9.0
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_pe411"]
 height = 34.0
 
+[sub_resource type="Animation" id="Animation_4f4cn"]
+resource_name = "charge_attack"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:material:shader_parameter/flash_opacity")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0001, 0.5, 0.6, 0.9, 1, 1.5, 1.6, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [1.0, 1.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_edt82"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:material:shader_parameter/flash_opacity")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ups8b"]
+_data = {
+"RESET": SubResource("Animation_edt82"),
+"charge_attack": SubResource("Animation_4f4cn")
+}
+
 [node name="Boss" instance=ExtResource("1_tkiuw")]
 
 [node name="AnimatedSprite2D" parent="." index="0"]
+material = SubResource("ShaderMaterial_33k1n")
 position = Vector2(5, -2)
 sprite_frames = SubResource("SpriteFrames_xltjx")
 animation = &"regen"
@@ -291,6 +335,7 @@ stream = ExtResource("8_uhwge")
 
 [node name="StateLabel" type="Label" parent="." index="8"]
 unique_name_in_owner = true
+visible = false
 offset_left = -49.0
 offset_top = -43.0
 offset_right = 50.0
@@ -299,5 +344,10 @@ theme_override_font_sizes/font_size = 8
 text = "state"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="9"]
+libraries = {
+"": SubResource("AnimationLibrary_ups8b")
+}
 
 [connection signal="timeout" from="StateMachine/Idle/RegenTimer" to="StateMachine/Idle" method="_on_regen_timer_timeout"]

@@ -333,9 +333,9 @@ func shoot(direction, is_upgraded = false):
 		owner.add_child(bullet)
 		print(index)
 		if index == 1:
-			marker_2d.rotation = 0.3 if direction == 1 else 3.14159 + 0.3
+			marker_2d.rotation = 0.3 if direction == 1 else PI + 0.3
 		if index == 2:
-			marker_2d.rotation = -0.3 if direction == 1 else 3.14159 - 0.3
+			marker_2d.rotation = -0.3 if direction == 1 else PI - 0.3
 		bullet.transform = marker_2d.transform
 	remaining_shoot -= 1
 

@@ -1,6 +1,5 @@
 extends Area2D
 
-
 func _on_body_entered(body):
 	
 	# only applies for player
@@ -30,10 +29,12 @@ func _on_body_entered(body):
 	if sound_effect:
 		sound_effect.play()
 	
-	# play enemy kill anim
+	# play enemy kill anim if self is mob else hide
 	var enemy_sprite = get_parent().get_node("AnimatedSprite2D")
-	if enemy_sprite:
+	if enemy_sprite && not get_parent().is_in_group("projectile"):
 		enemy_sprite.play("attack")
+	else:
+		get_parent().get_node("AnimatedSprite2D").hide()
 	
 	print("You died !")
 	Engine.time_scale = 0.5

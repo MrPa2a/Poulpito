@@ -1,7 +1,7 @@
 extends Node2D
 
 @export var max_health: int = 100
-@export var attack_interval: float = 2.0
+@export var attack_interval: float = 3.0
 @export var idle_interval: float = 5.0
 var current_health: int
 

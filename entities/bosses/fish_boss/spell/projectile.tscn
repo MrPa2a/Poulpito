@@ -1,0 +1,41 @@
+[gd_scene load_steps=7 format=3 uid="uid://c40i5viscrv1m"]
+
+[ext_resource type="Texture2D" uid="uid://wh86xqpxbh76" path="res://entities/spells/bullet/sprites/bubble_ink.png" id="1_7mmv6"]
+[ext_resource type="Script" path="res://entities/bosses/fish_boss/spell/projectile.gd" id="1_hfag8"]
+[ext_resource type="Script" path="res://entities/mobs/common/killzone.gd" id="3_wmjx3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7qo28"]
+atlas = ExtResource("1_7mmv6")
+region = Rect2(0, 0, 174, 178)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bsps7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7qo28")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_olxtd"]
+radius = 4.0
+
+[node name="Projectile" type="Node2D" groups=["projectile"]]
+script = ExtResource("1_hfag8")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.045977, 0.045977)
+sprite_frames = SubResource("SpriteFrames_bsps7")
+
+[node name="Killzone" type="Area2D" parent="."]
+collision_mask = 2
+script = ExtResource("3_wmjx3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone"]
+shape = SubResource("CircleShape2D_olxtd")
+
+[node name="SoundEffect" type="AudioStreamPlayer" parent="."]
+
+[connection signal="body_entered" from="Killzone" to="Killzone" method="_on_body_entered"]

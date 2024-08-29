@@ -51,4 +51,4 @@ func on_move_complete():
 		"Attacking":
 			state_machine.change_state("Idle")
 		"Spawning":
-			state_machine.change_state("Idle")
+			state_machine.change_state("Attacking")
