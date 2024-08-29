@@ -117,7 +117,7 @@ flip_v = true
 
 [node name="Map" type="Node" parent="."]
 
-[node name="KillzoneRoof" parent="Map" groups=["moving"] instance=ExtResource("3_x3cou")]
+[node name="KillzoneRoof" parent="Map" groups=["map_protection", "moving"] instance=ExtResource("3_x3cou")]
 position = Vector2(128, -376)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Map/KillzoneRoof"]
@@ -132,7 +132,7 @@ script = ExtResource("4_4bmuk")
 position = Vector2(128, -8)
 shape = SubResource("RectangleShape2D_ab330")
 
-[node name="KillzoneOverRoof" parent="Map" instance=ExtResource("3_x3cou")]
+[node name="KillzoneOverRoof" parent="Map" groups=["map_protection"] instance=ExtResource("3_x3cou")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/KillzoneOverRoof"]
 position = Vector2(128, -433)
@@ -140,9 +140,9 @@ rotation = 3.14159
 shape = SubResource("WorldBoundaryShape2D_ujfnm")
 debug_color = Color(0.933768, 0.203843, 0.40541, 0.42)
 
-[node name="Killzone" parent="Map" instance=ExtResource("3_x3cou")]
+[node name="KillzoneUnderFloor" parent="Map" groups=["map_protection"] instance=ExtResource("3_x3cou")]
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="Map/Killzone"]
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Map/KillzoneUnderFloor"]
 position = Vector2(128, 91)
 shape = SubResource("WorldBoundaryShape2D_l3k1r")
 one_way_collision_margin = 0.0

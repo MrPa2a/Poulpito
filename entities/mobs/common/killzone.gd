@@ -31,9 +31,9 @@ func _on_body_entered(body):
 	
 	# play enemy kill anim if self is mob else hide
 	var enemy_sprite = get_parent().get_node("AnimatedSprite2D")
-	if enemy_sprite && not get_parent().is_in_group("projectile"):
+	if enemy_sprite && (not get_parent().is_in_group("projectile") || not is_in_group("projectile")):
 		enemy_sprite.play("attack")
-	else:
+	elif not is_in_group("map_protection"):
 		get_parent().get_node("AnimatedSprite2D").hide()
 	
 	print("You died !")

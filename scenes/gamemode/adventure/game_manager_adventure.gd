@@ -24,6 +24,7 @@ var current_state = null
 var score = 0;
 var started = false
 var died = false
+var generation_done = false
 var offset_y = 16
 var tile_y = 10
 
@@ -32,16 +33,16 @@ var nb_jellies = 2
 
 # map of coins range and jellies number
 var jellies_map = {
-	[0,20]: 3,
-	[21,40]: 4,
-	[41,60]: 5,
-	[61,80]: 6,
-	[81,100]: 7,
-	#[17,25]: 5,
-	#[26,32]: 6,
-	#[33,40]: 7,
-	#[41,70]: 8,
-	#[71,1000000000]: 9
+	[0,100]: 3,
+	[101,200]: 4,
+	[201,300]: 5,
+	[301,400]: 6,
+	[401,500]: 7,
+	[501,600]: 5,
+	[601,700]: 6,
+	[701,800]: 7,
+	[801,900]: 8,
+	[901,9223372036854775807]: 9
 }
 
 
@@ -53,7 +54,7 @@ func _ready():
 	GameVariables.has_died = false
 	Engine.time_scale = 1
 	get_tree().paused = false
-	spawn_timer.wait_time = 34.5
+	#spawn_timer.wait_time = 34.5
 	jelly_manager.generate_jellies(1, nb_jellies, false)
 	jelly_manager.generate_jellies(-1, nb_jellies, false)
 	generate_tile_and_mobs()
@@ -79,10 +80,24 @@ func _process(delta):
 		score += delta
 		if not died:
 			GameVariables.score = int(score)
-			if GameVariables.score != 0 && GameVariables.score % 5 == 0:
+			
+			# generate only on multiples of 34 and don't spaw generate at 34 mult
+			if GameVariables.score != 0 && GameVariables.score % 34 == 0 && not generation_done:
+				update_jelly_number()
+				generate_tile_and_mobs()
+				generation_done = true
+			# reset and allow generate if we passed 34
+			elif GameVariables.score != 0 && GameVariables.score % 34 == 1 && generation_done:
+				generation_done = false
+				
+			# go in fight mode to generate boss fight on 100's multiple
+			if GameVariables.score != 0 && GameVariables.score % 100 == 0:
 				current_state = GameStates.Fighting
+				
+			# update best score if increased
 			if GameVariables.score > GameVariables.get_current_mode_best_score():
 				GameVariables.set_current_mode_best_score(GameVariables.score)
+				
 		clean_overflow_mobs()
 		clean_overflow_pickables()
 	elif started && current_state == GameStates.Fighting:
@@ -153,7 +168,7 @@ func nuke_bomb():
 
 func _on_octopus_started():
 	started = true
-	spawn_timer.start()
+	#spawn_timer.start()
 
 
 func _on_octopus_octopus_died():
