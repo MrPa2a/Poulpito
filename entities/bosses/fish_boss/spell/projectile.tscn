@@ -1,33 +1,56 @@
-[gd_scene load_steps=7 format=3 uid="uid://c40i5viscrv1m"]
+[gd_scene load_steps=10 format=3 uid="uid://c40i5viscrv1m"]
 
-[ext_resource type="Texture2D" uid="uid://wh86xqpxbh76" path="res://entities/spells/bullet/sprites/bubble_ink.png" id="1_7mmv6"]
 [ext_resource type="Script" path="res://entities/bosses/fish_boss/spell/projectile.gd" id="1_hfag8"]
+[ext_resource type="Texture2D" uid="uid://da6esa3f4xh4v" path="res://entities/bosses/fish_boss/spell/sprites/lightning_ball.png" id="2_d5vsb"]
 [ext_resource type="Script" path="res://entities/mobs/common/killzone.gd" id="3_wmjx3"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_7qo28"]
-atlas = ExtResource("1_7mmv6")
-region = Rect2(0, 0, 174, 178)
+[sub_resource type="AtlasTexture" id="AtlasTexture_cbiax"]
+atlas = ExtResource("2_d5vsb")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ln0fm"]
+atlas = ExtResource("2_d5vsb")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idexp"]
+atlas = ExtResource("2_d5vsb")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vevwj"]
+atlas = ExtResource("2_d5vsb")
+region = Rect2(144, 0, 48, 48)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_bsps7"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_7qo28")
+"texture": SubResource("AtlasTexture_cbiax")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ln0fm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_idexp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vevwj")
 }],
 "loop": true,
 "name": &"default",
-"speed": 5.0
+"speed": 10.0
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_olxtd"]
-radius = 4.0
+radius = 3.0
 
 [node name="Projectile" type="Node2D" groups=["projectile"]]
 script = ExtResource("1_hfag8")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-scale = Vector2(0.045977, 0.045977)
+scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_bsps7")
+autoplay = "default"
+frame_progress = 0.18701
 
 [node name="Killzone" type="Area2D" parent="."]
 collision_mask = 2

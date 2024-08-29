@@ -73,6 +73,8 @@ func take_damage(amount: int):
 	if current_health <= 0:
 		$HealthBar.value = 0
 		dead = true
+		get_node("Killzone").get_node("CollisionShape2D").disabled = true
+		get_node("Hitbox").get_node("CollisionShape2D").disabled = true
 
 func _on_animated_sprite_2d_animation_finished():
 	# when any animation finish

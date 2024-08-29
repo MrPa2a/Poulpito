@@ -1,6 +1,6 @@
 extends Node2D
 
-@export var speed: float = 220.0
+@export var speed: float = 200.0
 var direction: Vector2 = Vector2.ZERO
 
 @onready var killzone = $Killzone
