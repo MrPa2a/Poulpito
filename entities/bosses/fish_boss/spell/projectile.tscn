@@ -50,7 +50,7 @@ script = ExtResource("1_hfag8")
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_bsps7")
 autoplay = "default"
-frame_progress = 0.18701
+frame_progress = 0.41405
 
 [node name="Killzone" type="Area2D" parent="."]
 collision_mask = 2

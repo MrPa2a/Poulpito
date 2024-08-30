@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3 uid="uid://bogentbgwwvmf"]
+[gd_scene load_steps=29 format=3 uid="uid://bogentbgwwvmf"]
 
 [ext_resource type="Texture2D" uid="uid://md7e88tgwgtd" path="res://common/ui/assets/background_at_scale.png" id="2_wy8sb"]
 [ext_resource type="PackedScene" uid="uid://cs3wlj72poswh" path="res://entities/mobs/common/killzone.tscn" id="3_x3cou"]
@@ -13,8 +13,11 @@
 [ext_resource type="Script" path="res://entities/mobs/jellyfish/manager/jelly_manager_adventure.gd" id="8_jt0dk"]
 [ext_resource type="Script" path="res://entities/bosses/boss_manager.gd" id="9_itl7y"]
 [ext_resource type="PackedScene" uid="uid://dem3cc87oh5b4" path="res://scenes/ui/game_over/game_over_screen.tscn" id="10_b767w"]
+[ext_resource type="Script" path="res://entities/mobs/shark/manager/shark_manager.gd" id="10_d4ovk"]
+[ext_resource type="PackedScene" uid="uid://b8oby55fbc41d" path="res://entities/mobs/shark/utils/shark_path_follow.tscn" id="11_4n1r1"]
 [ext_resource type="PackedScene" uid="uid://bal1w3088wl23" path="res://scenes/ui/pause/game_pause_screen.tscn" id="11_vj1cj"]
 [ext_resource type="PackedScene" uid="uid://dh8x6eusl1ur" path="res://scenes/ui/high_score/game_high_score_screen.tscn" id="12_niw25"]
+[ext_resource type="Texture2D" uid="uid://ctb2448n7jsxk" path="res://entities/spells/shield/sprites/bubble.png" id="12_wjl75"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ab330"]
 size = Vector2(198, 14)
@@ -96,6 +99,31 @@ sources/0 = SubResource("TileSetAtlasSource_31cx2")
 pattern_0 = SubResource("TileMapPattern_jcbu8")
 pattern_1 = SubResource("TileMapPattern_io7g4")
 
+[sub_resource type="Curve2D" id="Curve2D_xmf3k"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 108.5, -315, 0, 0, 0, 0, -43.529, -314.391)
+}
+point_count = 2
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_8ri0n"]
+particle_flag_rotate_y = true
+spread = 61.875
+initial_velocity_min = 104.16
+initial_velocity_max = 104.16
+gravity = Vector3(0, -40, 0)
+linear_accel_min = -68.76
+linear_accel_max = -33.34
+radial_accel_min = -29.17
+radial_accel_max = -29.17
+scale_min = 0.08
+scale_max = 0.08
+
+[sub_resource type="Curve2D" id="Curve2D_o0y7c"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 5.5, -157.5, 0, 0, 0, 0, 166, -157.5)
+}
+point_count = 2
+
 [node name="AdventureGame" type="Node2D"]
 
 [node name="Backgrounds" type="Node" parent="."]
@@ -160,9 +188,8 @@ layer_0/tile_data = PackedInt32Array(327683, 0, 2, 262147, 0, 3, 196611, 0, 2, 1
 stream = ExtResource("6_ucq68")
 
 [node name="GameManager" type="Node" parent="." groups=["game_manager"]]
+unique_name_in_owner = true
 script = ExtResource("7_3fppk")
-
-[node name="SpawnTimer" type="Timer" parent="GameManager"]
 
 [node name="JellyManager" type="Node2D" parent="GameManager"]
 position = Vector2(128, -193)
@@ -173,7 +200,7 @@ position = Vector2(128, -193)
 script = ExtResource("8_byqui")
 
 [node name="PickableSpawnTimer" type="Timer" parent="GameManager/PickableManager"]
-wait_time = 20.0
+wait_time = 5.0
 
 [node name="Pickables" type="Node2D" parent="GameManager/PickableManager"]
 unique_name_in_owner = true
@@ -181,6 +208,56 @@ unique_name_in_owner = true
 [node name="BossManager" type="Node2D" parent="GameManager"]
 position = Vector2(128, -193)
 script = ExtResource("9_itl7y")
+
+[node name="SharkManager" type="Node2D" parent="GameManager"]
+unique_name_in_owner = true
+position = Vector2(-39, -334)
+script = ExtResource("10_d4ovk")
+
+[node name="SharkSpawnTimer" type="Timer" parent="GameManager/SharkManager"]
+wait_time = 10.0
+
+[node name="SharkIndicatorTimer" type="Timer" parent="GameManager/SharkManager"]
+wait_time = 1.5
+
+[node name="Path2DToLeft" type="Path2D" parent="GameManager/SharkManager"]
+position = Vector2(102, 620)
+scale = Vector2(2.12303, 2)
+curve = SubResource("Curve2D_xmf3k")
+
+[node name="SharkPathFollow" parent="GameManager/SharkManager/Path2DToLeft" instance=ExtResource("11_4n1r1")]
+position = Vector2(108.5, -315)
+rotation = 3.13759
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="GameManager/SharkManager/Path2DToLeft"]
+self_modulate = Color(1, 1, 1, 0.784314)
+position = Vector2(81.0163, -308.5)
+rotation = -2.27475
+scale = Vector2(0.2, 0.2)
+emitting = false
+amount = 10
+amount_ratio = 0.3339
+process_material = SubResource("ParticleProcessMaterial_8ri0n")
+texture = ExtResource("12_wjl75")
+
+[node name="Path2DToRight" type="Path2D" parent="GameManager/SharkManager"]
+position = Vector2(-10, 605)
+scale = Vector2(2, 2)
+curve = SubResource("Curve2D_o0y7c")
+
+[node name="SharkPathFollow" parent="GameManager/SharkManager/Path2DToRight" instance=ExtResource("11_4n1r1")]
+position = Vector2(5.5, -157.5)
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="GameManager/SharkManager/Path2DToRight"]
+self_modulate = Color(1, 1, 1, 0.784314)
+position = Vector2(36.5, -157.5)
+rotation = -0.972774
+scale = Vector2(0.2, 0.2)
+emitting = false
+amount = 10
+amount_ratio = 0.3339
+process_material = SubResource("ParticleProcessMaterial_8ri0n")
+texture = ExtResource("12_wjl75")
 
 [node name="UiElements" type="Control" parent="."]
 layout_mode = 3
@@ -230,7 +307,9 @@ scale = Vector2(0.7, 0.7)
 
 [connection signal="body_entered" from="Map/KillzoneRoof/RoofProtect" to="Map/KillzoneRoof/RoofProtect" method="_on_body_entered"]
 [connection signal="body_exited" from="Map/KillzoneRoof/RoofProtect" to="Map/KillzoneRoof/RoofProtect" method="_on_body_exited"]
-[connection signal="timeout" from="GameManager/SpawnTimer" to="GameManager" method="_on_spawn_timer_timeout"]
 [connection signal="boss_dead" from="GameManager/BossManager" to="GameManager" method="_on_boss_manager_boss_dead"]
+[connection signal="timeout" from="GameManager/SharkManager/SharkSpawnTimer" to="GameManager/SharkManager" method="_on_timer_timeout"]
+[connection signal="timeout" from="GameManager/SharkManager/SharkIndicatorTimer" to="GameManager/SharkManager" method="_on_shark_indicator_timer_timeout"]
 [connection signal="octopus_died" from="Octopus" to="GameManager" method="_on_octopus_octopus_died"]
 [connection signal="octopus_started" from="Octopus" to="GameManager" method="_on_octopus_started"]
+[connection signal="octopus_started" from="Octopus" to="GameManager/SharkManager" method="_on_octopus_octopus_started"]

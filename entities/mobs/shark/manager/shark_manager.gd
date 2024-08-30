@@ -27,9 +27,11 @@ const right_max_y = 605
 const left_min_y = 620
 const left_max_y = 920
 
+var is_adventure_mode = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	is_adventure_mode = GameVariables.gamemode == "adventure"
 	shark_spawn_timer.wait_time = GameVariables.SHARK_CD
 	# get a random shark generator (left or right)
 	for number in range(game_manager.nb_sharks):
@@ -82,6 +84,8 @@ func _on_timer_timeout():
 			current_paths_follow.append(current_path_follow)
 			current_paths.append(new_path)
 			
+			if is_adventure_mode:
+				new_path.add_to_group("moving")
 			add_child(new_path)
 	shark_spawn_timer.start()
 
@@ -96,6 +100,7 @@ func apply_pos(current_path, current_path_follow):
 	else : 
 		new_pos_y = randi_range(right_min_y, right_max_y)
 	current_path.position.y = new_pos_y
+	print("shark global position y : ", current_path.global_position.y)
 
 
 func _on_shark_indicator_timer_timeout():
@@ -104,8 +109,14 @@ func _on_shark_indicator_timer_timeout():
 	current_indicators = []
 
 func kill_all_entities():
-	for current_path_follow in current_paths_follow:
-		current_path_follow.get_node("Shark").play_death()
+	for current_path in current_paths:
+		var shark = current_path.get_child(0).get_node("Shark")
+		if is_adventure_mode:
+			if current_path.position.y >= right_min_y && current_path.position.y <= left_max_y:
+				if is_instance_valid(shark):
+					shark.play_death()
+		else:
+			shark.play_death()
 
 func _on_octopus_octopus_started():
 	print("shark timer started")

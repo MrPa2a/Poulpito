@@ -9,7 +9,7 @@ func _on_body_entered(body):
 	# not apply if has shield
 	if body.has_node("Shield"):
 		#wait and remove shield if still had one
-		await get_tree().create_timer(0.3).timeout
+		await get_tree().create_timer(0.2).timeout
 		if body.has_node("Shield") && !body.is_upgraded_shield:
 			body.get_node("Shield").queue_free()
 			body.trigger_invulne()

@@ -76,5 +76,5 @@ func generate_jellies(direction, num_enemies, with_offset = true):
 func kill_all_entities():
 	var jellies = get_children()
 	for jelly in jellies:
-		if jelly.position.y >= -220 && jelly.position.y <= 260:
+		if jelly.position.y >= -240 && jelly.position.y <= 280:
 			jelly.play_death()

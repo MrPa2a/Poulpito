@@ -5,12 +5,11 @@ var moving_elements;
 @onready var score_label = %ScoreLabel
 
 @onready var jelly_manager = $JellyManager
+@onready var shark_manager = %SharkManager
 @onready var pickable_manager = $PickableManager
 @onready var boss_manager = $BossManager
 
 @onready var octopus = %Octopus
-
-@onready var spawn_timer = $SpawnTimer
 
 @onready var tile_map = %TileMap
 
@@ -45,6 +44,22 @@ var jellies_map = {
 	[901,9223372036854775807]: 9
 }
 
+# inital number of sharks
+var nb_sharks = 1
+
+# map of coins range and shark number
+var shark_map = {
+	[0,100]: 1,
+	[101,200]: 2,
+	[201,300]: 2,
+	[301,400]: 3,
+	[401,500]: 3,
+	[501,600]: 4,
+	[601,700]: 4,
+	[701,800]: 5,
+	[801,900]: 5,
+	[901,9223372036854775807]: 6
+}
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -54,7 +69,6 @@ func _ready():
 	GameVariables.has_died = false
 	Engine.time_scale = 1
 	get_tree().paused = false
-	#spawn_timer.wait_time = 34.5
 	jelly_manager.generate_jellies(1, nb_jellies, false)
 	jelly_manager.generate_jellies(-1, nb_jellies, false)
 	generate_tile_and_mobs()
@@ -67,6 +81,7 @@ func generate_tile_and_mobs():
 	tile_map.set_pattern(0, Vector2i(3,tile_y), pattern_right)
 	jelly_manager.generate_jellies(1, nb_jellies)
 	jelly_manager.generate_jellies(-1, nb_jellies)
+	pickable_manager.generate_pickable()
 	tile_y += offset_y
 
 
@@ -74,6 +89,7 @@ func generate_tile_and_mobs():
 func _process(delta):
 	score_label.text = str(GameVariables.score)
 	if started && current_state == GameStates.Diving:
+		shark_manager.play = true;
 		moving_elements = get_tree().get_nodes_in_group("moving")
 		for element in moving_elements:
 			element.position.y -= delta * 15
@@ -84,6 +100,7 @@ func _process(delta):
 			# generate only on multiples of 34 and don't spaw generate at 34 mult
 			if GameVariables.score != 0 && GameVariables.score % 34 == 0 && not generation_done:
 				update_jelly_number()
+				update_shark_number()
 				generate_tile_and_mobs()
 				generation_done = true
 			# reset and allow generate if we passed 34
@@ -101,8 +118,10 @@ func _process(delta):
 		clean_overflow_mobs()
 		clean_overflow_pickables()
 	elif started && current_state == GameStates.Fighting:
+		shark_manager.play = false;
 		if not boss_manager.has_spawned:
 			jelly_manager.kill_all_entities()
+			shark_manager.kill_all_entities()
 			boss_manager.spawn_boss()
 			
 
@@ -141,6 +160,16 @@ func update_jelly_number():
 			print("update jelly nb : ", nb_jellies)
 
 
+# update time of sharks generation
+func update_shark_number():
+	for key in shark_map:
+		var min_range = key[0]
+		var max_range = key[1]
+		if GameVariables.score >= min_range && GameVariables.score <= max_range:
+			nb_sharks = shark_map[key]
+			print("update shark nb : ", nb_sharks)
+
+
 func weighted_random(items, weights):
 	# Accumulate the weights
 	for i in range(1, weights.size()):
@@ -163,23 +192,17 @@ func reset_cooldown():
 
 func nuke_bomb():
 	jelly_manager.kill_all_entities()
-	#shark_manager.kill_all_entities()
+	shark_manager.kill_all_entities()
 
 
 func _on_octopus_started():
 	started = true
-	#spawn_timer.start()
+	shark_manager.play = true;
 
 
 func _on_octopus_octopus_died():
 	started = false
 	died = true
-
-
-func _on_spawn_timer_timeout():
-	if current_state == GameStates.Diving:
-		update_jelly_number()
-		generate_tile_and_mobs()
 
 
 func _on_boss_manager_boss_dead():
