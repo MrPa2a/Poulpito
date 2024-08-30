@@ -27,22 +27,34 @@ var died = false
 var generation_done = false
 var offset_y = 16
 var tile_y = 10
+var base_speed = 15.0
+var moving_speed = 15.0
 
 # inital number of jellies
 var nb_jellies = 2
 
 # map of coins range and jellies number
 var jellies_map = {
-	[0,100]: 3,
-	[101,200]: 4,
-	[201,300]: 5,
-	[301,400]: 6,
-	[401,500]: 7,
-	[501,600]: 5,
-	[601,700]: 6,
-	[701,800]: 7,
-	[801,900]: 8,
-	[901,9223372036854775807]: 9
+	[0,50]: 3,
+	[51,100]: 3,
+	[101,150]: 4,
+	[151,200]: 4,
+	[201,250]: 5,
+	[251,300]: 5,
+	[301,350]: 6,
+	[351,400]: 6,
+	[401,450]: 7,
+	[451,500]: 7,
+	[501,550]: 5,
+	[551,600]: 5,
+	[601,650]: 6,
+	[651,700]: 6,
+	[701,750]: 7,
+	[751,800]: 7,
+	[801,850]: 8,
+	[851,900]: 8,
+	[901,950]: 9,
+	[951,INF]: 9
 }
 
 # inital number of sharks
@@ -50,16 +62,26 @@ var nb_sharks = 1
 
 # map of coins range and shark number
 var shark_map = {
-	[0,100]: 1,
-	[101,200]: 2,
-	[201,300]: 2,
-	[301,400]: 3,
-	[401,500]: 3,
-	[501,600]: 4,
-	[601,700]: 4,
-	[701,800]: 5,
-	[801,900]: 5,
-	[901,9223372036854775807]: 6
+	[0,50]: 1,
+	[51,100]: 1,
+	[101,150]: 2,
+	[151,200]: 2,
+	[201,250]: 2,
+	[251,300]: 2,
+	[301,350]: 3,
+	[351,400]: 3,
+	[401,450]: 3,
+	[451,500]: 3,
+	[501,550]: 4,
+	[551,600]: 4,
+	[601,650]: 4,
+	[651,700]: 4,
+	[701,750]: 5,
+	[751,800]: 5,
+	[801,850]: 5,
+	[851,900]: 5,
+	[901,950]: 6,
+	[951,INF]: 6
 }
 
 # inital number of sharks
@@ -67,16 +89,26 @@ var nb_snakes = 1
 
 # map of coins range and shark number
 var snake_map = {
-	[0,100]: 1,
-	[101,200]: 2,
-	[201,300]: 2,
-	[301,400]: 3,
-	[401,500]: 3,
-	[501,600]: 3,
-	[601,700]: 4,
-	[701,800]: 4,
-	[801,900]: 4,
-	[901,9223372036854775807]: 5
+	[0,50]: 1,
+	[51,100]: 1,
+	[101,150]: 2,
+	[151,200]: 2,
+	[201,250]: 2,
+	[251,300]: 2,
+	[301,350]: 3,
+	[351,400]: 3,
+	[401,450]: 3,
+	[451,500]: 3,
+	[501,550]: 3,
+	[551,600]: 3,
+	[601,650]: 4,
+	[651,700]: 4,
+	[701,750]: 4,
+	[751,800]: 4,
+	[801,850]: 4,
+	[851,900]: 4,
+	[901,950]: 5,
+	[951,INF]: 5
 }
 
 # Called when the node enters the scene tree for the first time.
@@ -103,31 +135,41 @@ func generate_tile_and_mobs():
 	tile_y += offset_y
 
 
+func get_lowest_tile_y():
+	var lowest_y = -INF
+	# Iterate through all the tiles in the TileMap
+	for cell in tile_map.get_used_cells(0):
+		# Get the local position of the cell within the TileMap
+		var cell_position = tile_map.map_to_local(cell)
+		# Convert the local position to global world coordinates
+		var world_position = tile_map.to_global(cell_position)
+		# Check if this Y position is the lowest
+		if world_position.y > lowest_y:
+			lowest_y = world_position.y
+	return lowest_y
+
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	score_label.text = str(GameVariables.score)
 	if started && current_state == GameStates.Diving:
 		shark_manager.play = true;
+		snake_manager.play = true;
 		moving_elements = get_tree().get_nodes_in_group("moving")
 		for element in moving_elements:
-			element.position.y -= delta * 15
-		score += delta
+			element.position.y -= delta * moving_speed
+		score += delta * (moving_speed / base_speed)
 		if not died:
 			GameVariables.score = int(score)
 			
-			# generate only on multiples of 34 and don't spaw generate at 34 mult
-			if GameVariables.score != 0 && GameVariables.score % 34 == 0 && not generation_done:
+			if get_lowest_tile_y() < 120:
 				update_jelly_number()
 				update_shark_number()
 				update_snake_number()
 				generate_tile_and_mobs()
-				generation_done = true
-			# reset and allow generate if we passed 34
-			elif GameVariables.score != 0 && GameVariables.score % 34 == 1 && generation_done:
-				generation_done = false
 				
 			# go in fight mode to generate boss fight on 100's multiple
-			if GameVariables.score != 0 && GameVariables.score % 100 == 0:
+			if GameVariables.score != 0 && GameVariables.score % 50 == 0:
 				current_state = GameStates.Fighting
 				
 			# update best score if increased
@@ -138,11 +180,14 @@ func _process(delta):
 		clean_overflow_pickables()
 	elif started && current_state == GameStates.Fighting:
 		shark_manager.play = false;
+		snake_manager.play = false;
 		if not boss_manager.has_spawned:
 			jelly_manager.kill_all_entities()
 			shark_manager.kill_all_entities()
+			snake_manager.kill_all_entities()
 			boss_manager.spawn_boss()
-			
+			# update moving speed here so it's only triggered once
+			update_moving_speed()
 
 
 func clean_overflow_mobs():
@@ -202,6 +247,12 @@ func update_snake_number():
 		if GameVariables.score >= min_range && GameVariables.score <= max_range:
 			nb_snakes = snake_map[key]
 			print("update snake nb : ", nb_snakes)
+
+
+func update_moving_speed():
+	# update mooving speed base of jellies number for dummy scaling update
+	moving_speed = int(moving_speed * 1.2)
+	print("new moving speed : ", moving_speed)
 
 
 func weighted_random(items, weights):

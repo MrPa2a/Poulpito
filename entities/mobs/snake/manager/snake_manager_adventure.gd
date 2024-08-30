@@ -26,14 +26,14 @@ func _ready():
 func _process(delta):
 	if (play):
 		for snake in snakes.get_children():
-			snake.global_position.y -= delta * 45
+			snake.global_position.y -= delta * game_manager.moving_speed * 2.5
 
 
 func generate_snake():
 	var snake = SNAKE.instantiate()
 	var x_pos = randi_range(min_x, max_x)
 	snakes.add_child(snake)
-	snake.position.y = 0
+	snake.position.y = 20
 	snake.position.x = x_pos
 
 
