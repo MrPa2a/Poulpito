@@ -37,6 +37,8 @@ const leaderboard_id_adventure = "poulpito-poulpito-adventure-dummy"
 
 @export var SHARK_CD = 10
 
+@export var SNAKE_CD = 15
+
 @export var previous_scene = ""
 
 

@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=3 uid="uid://bogentbgwwvmf"]
+[gd_scene load_steps=30 format=3 uid="uid://bogentbgwwvmf"]
 
 [ext_resource type="Texture2D" uid="uid://md7e88tgwgtd" path="res://common/ui/assets/background_at_scale.png" id="2_wy8sb"]
 [ext_resource type="PackedScene" uid="uid://cs3wlj72poswh" path="res://entities/mobs/common/killzone.tscn" id="3_x3cou"]
@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://bal1w3088wl23" path="res://scenes/ui/pause/game_pause_screen.tscn" id="11_vj1cj"]
 [ext_resource type="PackedScene" uid="uid://dh8x6eusl1ur" path="res://scenes/ui/high_score/game_high_score_screen.tscn" id="12_niw25"]
 [ext_resource type="Texture2D" uid="uid://ctb2448n7jsxk" path="res://entities/spells/shield/sprites/bubble.png" id="12_wjl75"]
+[ext_resource type="Script" path="res://entities/mobs/snake/manager/snake_manager_adventure.gd" id="13_jiadr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ab330"]
 size = Vector2(198, 14)
@@ -259,6 +260,15 @@ amount_ratio = 0.3339
 process_material = SubResource("ParticleProcessMaterial_8ri0n")
 texture = ExtResource("12_wjl75")
 
+[node name="SnakeManager" type="Node2D" parent="GameManager"]
+position = Vector2(128, 91)
+script = ExtResource("13_jiadr")
+
+[node name="SnakeSpawnTimer" type="Timer" parent="GameManager/SnakeManager"]
+
+[node name="Snakes" type="Node2D" parent="GameManager/SnakeManager"]
+unique_name_in_owner = true
+
 [node name="UiElements" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 15
@@ -310,6 +320,8 @@ scale = Vector2(0.7, 0.7)
 [connection signal="boss_dead" from="GameManager/BossManager" to="GameManager" method="_on_boss_manager_boss_dead"]
 [connection signal="timeout" from="GameManager/SharkManager/SharkSpawnTimer" to="GameManager/SharkManager" method="_on_timer_timeout"]
 [connection signal="timeout" from="GameManager/SharkManager/SharkIndicatorTimer" to="GameManager/SharkManager" method="_on_shark_indicator_timer_timeout"]
+[connection signal="timeout" from="GameManager/SnakeManager/SnakeSpawnTimer" to="GameManager/SnakeManager" method="_on_timer_timeout"]
 [connection signal="octopus_died" from="Octopus" to="GameManager" method="_on_octopus_octopus_died"]
 [connection signal="octopus_started" from="Octopus" to="GameManager" method="_on_octopus_started"]
 [connection signal="octopus_started" from="Octopus" to="GameManager/SharkManager" method="_on_octopus_octopus_started"]
+[connection signal="octopus_started" from="Octopus" to="GameManager/SnakeManager" method="_on_octopus_octopus_started"]

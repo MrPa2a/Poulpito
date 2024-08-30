@@ -108,6 +108,7 @@ func _on_shark_indicator_timer_timeout():
 		current_indicator.emitting = false
 	current_indicators = []
 
+
 func kill_all_entities():
 	for current_path in current_paths:
 		var shark = current_path.get_child(0).get_node("Shark")
@@ -115,8 +116,9 @@ func kill_all_entities():
 			if current_path.position.y >= right_min_y && current_path.position.y <= left_max_y:
 				if is_instance_valid(shark):
 					shark.play_death()
-		else:
+		elif is_instance_valid(shark):
 			shark.play_death()
+
 
 func _on_octopus_octopus_started():
 	print("shark timer started")

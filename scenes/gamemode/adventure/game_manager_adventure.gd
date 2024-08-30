@@ -7,6 +7,7 @@ var moving_elements;
 @onready var jelly_manager = $JellyManager
 @onready var shark_manager = %SharkManager
 @onready var pickable_manager = $PickableManager
+@onready var snake_manager = $SnakeManager
 @onready var boss_manager = $BossManager
 
 @onready var octopus = %Octopus
@@ -61,6 +62,23 @@ var shark_map = {
 	[901,9223372036854775807]: 6
 }
 
+# inital number of sharks
+var nb_snakes = 1
+
+# map of coins range and shark number
+var snake_map = {
+	[0,100]: 1,
+	[101,200]: 2,
+	[201,300]: 2,
+	[301,400]: 3,
+	[401,500]: 3,
+	[501,600]: 3,
+	[601,700]: 4,
+	[701,800]: 4,
+	[801,900]: 4,
+	[901,9223372036854775807]: 5
+}
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	current_state = GameStates.Diving
@@ -101,6 +119,7 @@ func _process(delta):
 			if GameVariables.score != 0 && GameVariables.score % 34 == 0 && not generation_done:
 				update_jelly_number()
 				update_shark_number()
+				update_snake_number()
 				generate_tile_and_mobs()
 				generation_done = true
 			# reset and allow generate if we passed 34
@@ -131,6 +150,11 @@ func clean_overflow_mobs():
 	for jelly in jellies:
 		if jelly.position.y < -300:
 			jelly.queue_free()
+	
+	var snakes = snake_manager.snakes.get_children()
+	for snake in snakes:
+		if snake.position.y <= -600:
+			snake.queue_free()
 
 
 func clean_overflow_pickables():
@@ -170,6 +194,16 @@ func update_shark_number():
 			print("update shark nb : ", nb_sharks)
 
 
+# update time of snake generation
+func update_snake_number():
+	for key in snake_map:
+		var min_range = key[0]
+		var max_range = key[1]
+		if GameVariables.score >= min_range && GameVariables.score <= max_range:
+			nb_snakes = snake_map[key]
+			print("update snake nb : ", nb_snakes)
+
+
 func weighted_random(items, weights):
 	# Accumulate the weights
 	for i in range(1, weights.size()):
@@ -193,11 +227,13 @@ func reset_cooldown():
 func nuke_bomb():
 	jelly_manager.kill_all_entities()
 	shark_manager.kill_all_entities()
+	snake_manager.kill_all_entities()
 
 
 func _on_octopus_started():
 	started = true
-	shark_manager.play = true;
+	shark_manager.play = true
+	snake_manager.play = true
 
 
 func _on_octopus_octopus_died():
