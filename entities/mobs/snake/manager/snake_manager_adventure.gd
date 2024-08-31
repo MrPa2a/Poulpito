@@ -32,8 +32,9 @@ func _process(delta):
 func generate_snake():
 	var snake = SNAKE.instantiate()
 	var x_pos = randi_range(min_x, max_x)
+	var y_pos = randi_range(20, 60)
 	snakes.add_child(snake)
-	snake.position.y = 20
+	snake.position.y = y_pos
 	snake.position.x = x_pos
 
 

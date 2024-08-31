@@ -155,6 +155,7 @@ func _process(delta):
 	if started && current_state == GameStates.Diving:
 		shark_manager.play = true;
 		snake_manager.play = true;
+		pickable_manager.deactivate_boss_mode()
 		moving_elements = get_tree().get_nodes_in_group("moving")
 		for element in moving_elements:
 			element.position.y -= delta * moving_speed
@@ -179,12 +180,14 @@ func _process(delta):
 		clean_overflow_mobs()
 		clean_overflow_pickables()
 	elif started && current_state == GameStates.Fighting:
-		shark_manager.play = false;
-		snake_manager.play = false;
+		shark_manager.play = false
+		snake_manager.play = false
+		pickable_manager.activate_boss_mode()
 		if not boss_manager.has_spawned:
 			jelly_manager.kill_all_entities()
 			shark_manager.kill_all_entities()
 			snake_manager.kill_all_entities()
+			pickable_manager.clean_pickables()
 			boss_manager.spawn_boss()
 			# update moving speed here so it's only triggered once
 			update_moving_speed()
