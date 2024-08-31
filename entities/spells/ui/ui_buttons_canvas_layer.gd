@@ -25,6 +25,8 @@ func _ready():
 		shield_wrapper_button.visible = false
 		shoot_wrapper_button.visible = false
 		magnet_wrapper_button.visible = false
+	elif GameVariables.gamemode == "adventure":
+		full_screen_container.modulate = Color(1, 1, 1, GameVariables.spellbar_opacity_value/100)
 	
 	fade_control.get_node("AnimationPlayer").play("fade_out")
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -43,6 +45,8 @@ func _process(delta):
 		mute_sound(false)
 	if GameVariables.muted == true && button_sound_play.visible:
 		mute_sound(true)
+	if GameVariables.gamemode == "adventure":
+		full_screen_container.modulate = Color(1, 1, 1, GameVariables.spellbar_opacity_value/100)
 	
 	
 func set_spellbar_and_jump_position():

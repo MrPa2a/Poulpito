@@ -21,8 +21,9 @@ const leaderboard_id_adventure = "poulpito-poulpito-adventure-dummy"
 @export var player_name = ""
 
 @export var muted = false;
-@export var music_bus_value = 100;
-@export var effect_bus_value = 100;
+@export var music_bus_value = 100
+@export var effect_bus_value = 100
+@export var spellbar_opacity_value = 100
 
 @export var master_bus = AudioServer.get_bus_index("Master")
 @export var music_bus = AudioServer.get_bus_index("Music")
@@ -92,11 +93,13 @@ func load_settings():
 	muted = setting_file.get_var()
 	music_bus_value = setting_file.get_var()
 	effect_bus_value = setting_file.get_var()
+	spellbar_opacity_value = setting_file.get_var()
 	
 	# check for nil values :
 	muted = muted if typeof(muted) != TYPE_NIL else false
 	music_bus_value = music_bus_value if typeof(music_bus_value) != TYPE_NIL else 100
 	effect_bus_value = effect_bus_value if typeof(effect_bus_value) != TYPE_NIL else 100
+	spellbar_opacity_value = spellbar_opacity_value if typeof(spellbar_opacity_value) != TYPE_NIL else 100
 	
 	setting_file.close()
 
@@ -109,6 +112,7 @@ func save_settings():
 	setting_file.store_var(muted)
 	setting_file.store_var(music_bus_value)
 	setting_file.store_var(effect_bus_value)
+	setting_file.store_var(spellbar_opacity_value)
 	setting_file.close()
 
 
