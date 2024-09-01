@@ -4,16 +4,16 @@
 [ext_resource type="Texture2D" uid="uid://b8tyou5uyy52u" path="res://entities/mobs/fish/sprites/Attack.png" id="2_df4i4"]
 [ext_resource type="Shader" path="res://common/shaders/blink.gdshader" id="2_u3fds"]
 [ext_resource type="Texture2D" uid="uid://c7adylijj1y0e" path="res://entities/mobs/fish/sprites/Idle.png" id="2_vdovo"]
-[ext_resource type="Script" path="res://entities/bosses/common/attacking_state.gd" id="3_8fnvo"]
 [ext_resource type="Texture2D" uid="uid://deput6b0s37e1" path="res://entities/mobs/fish/sprites/Death.png" id="3_bgbis"]
 [ext_resource type="Texture2D" uid="uid://bjygy6qbuvm4c" path="res://entities/mobs/fish/sprites/Hurt.png" id="4_2fk7y"]
 [ext_resource type="Texture2D" uid="uid://d3mb5whcnof0p" path="res://entities/mobs/fish/sprites/Walk.png" id="4_23tja"]
-[ext_resource type="Script" path="res://entities/bosses/common/idle_state.gd" id="4_os704"]
-[ext_resource type="Script" path="res://entities/bosses/common/spawning_state.gd" id="5_py7r0"]
 [ext_resource type="Texture2D" uid="uid://0udilmjghd6h" path="res://entities/mobs/fish/sprites/Regen.png" id="6_x84np"]
 [ext_resource type="AudioStream" uid="uid://dx40v3pbudmeh" path="res://entities/mobs/shark/sounds/shark_bite.mp3" id="8_uhwge"]
-[ext_resource type="Script" path="res://entities/bosses/common/dead_state.gd" id="10_81hn1"]
-[ext_resource type="Script" path="res://entities/bosses/common/moving_state.gd" id="11_etaxw"]
+[ext_resource type="Script" path="res://entities/bosses/fish_boss/states/attacking_state.gd" id="9_hky42"]
+[ext_resource type="Script" path="res://entities/bosses/fish_boss/states/idle_state.gd" id="10_eo0o2"]
+[ext_resource type="Script" path="res://entities/bosses/fish_boss/states/spawning_state.gd" id="11_frqnh"]
+[ext_resource type="Script" path="res://entities/bosses/fish_boss/states/dead_state.gd" id="12_b85uo"]
+[ext_resource type="Script" path="res://entities/bosses/fish_boss/states/moving_state.gd" id="13_4fmwe"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_33k1n"]
 shader = ExtResource("2_u3fds")
@@ -296,21 +296,21 @@ theme_override_font_sizes/font_size = 8
 value = 100.0
 
 [node name="Attack" type="Node" parent="StateMachine" index="0"]
-script = ExtResource("3_8fnvo")
+script = ExtResource("9_hky42")
 
 [node name="Idle" type="Node" parent="StateMachine" index="1"]
-script = ExtResource("4_os704")
+script = ExtResource("10_eo0o2")
 
 [node name="RegenTimer" type="Timer" parent="StateMachine/Idle" index="0"]
 
 [node name="Spawn" type="Node" parent="StateMachine" index="2"]
-script = ExtResource("5_py7r0")
+script = ExtResource("11_frqnh")
 
 [node name="Dead" type="Node" parent="StateMachine" index="3"]
-script = ExtResource("10_81hn1")
+script = ExtResource("12_b85uo")
 
 [node name="Move" type="Node" parent="StateMachine" index="4"]
-script = ExtResource("11_etaxw")
+script = ExtResource("13_4fmwe")
 
 [node name="Killzone" parent="." index="4"]
 position = Vector2(6, 1.90735e-06)
