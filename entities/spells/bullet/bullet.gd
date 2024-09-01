@@ -2,6 +2,8 @@ extends Area2D
 
 var speed = 300
 
+var can_deal_damage = true;
+
 @onready var bullet_sound = $BulletSound
 
 func _ready():

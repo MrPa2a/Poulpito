@@ -81,7 +81,7 @@ func deactivate_boss_mode():
 
 
 func set_timer_randomness(timer):
-	var random_spawn_timing = randi_range(default_spawn_time - 5, default_spawn_time + 5)
+	var random_spawn_timing = randi_range(default_spawn_time - 4, default_spawn_time + 4)
 	timer.wait_time = random_spawn_timing
 
 

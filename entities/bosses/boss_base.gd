@@ -55,16 +55,21 @@ func _physics_process(delta):
 		for node in nodes:
 			# if there is a weapon overlapping and enemie not already dead
 			if node.is_in_group("weapons") && not dead:
-				take_damage(50)
-				# if node is upgraded shield don't get rid of it
+				if node.can_deal_damage == true:
+					take_damage(50)
+					# start get hit animation
+					animated_sprite.stop()
+					animated_sprite.play("hit")
+					# if node is null, it's coming from a nuke, we don't play the sound to avoid interferance
+					if node != null:
+						hitmarker.play()
+				# if node not upgraded shield get rid of it
 				if node != null && (node.name != "Shield" || not node.is_upgraded_shield):
 					node.queue_free()
-				# start get hit animation
-				animated_sprite.stop()
-				animated_sprite.play("hit")
-				# if node is null, it's coming from a nuke, we don't play the sound to avoid interferance
-				if node != null:
-					hitmarker.play()
+				# if not is upgraded shield, don't not apply anymore damage 
+				elif node != null && node.name == "Shield" && node.is_upgraded_shield:
+					node.can_deal_damage = false
+					
 				break
 
 func take_damage(amount: int):

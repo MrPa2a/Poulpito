@@ -2,7 +2,9 @@ extends Area2D
 
 @onready var timer = $Timer
 @onready var shield_sound = $ShieldSound
+
 var is_upgraded_shield = false
+var can_deal_damage = true;
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
