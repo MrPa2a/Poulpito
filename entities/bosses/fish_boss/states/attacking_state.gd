@@ -2,6 +2,7 @@ extends Node
 
 var state_machine: Node = null
 var player: Node2D = null
+var is_charging = false
 
 @export var projectile_scene = preload("res://entities/bosses/fish_boss/spell/projectile.tscn")
 
@@ -14,26 +15,29 @@ func enter_state():
 	print("Entering Attacking State")
 	# Implement attack behavior, e.g., shooting projectiles
 	state_machine.get_parent().get_node("AnimatedSprite2D").rotation = 0
-	state_machine.get_parent().get_node("AnimatedSprite2D").play("idle")
 	state_machine.get_parent().start_state_timer(state_machine.get_parent().attack_interval, Callable(self, "on_attack_complete"))
+		
+	# Wait for the animation to finish before launching the projectile
+	#state_machine.get_parent().get_node("AnimatedSprite2D").connect("animation_finished", Callable(self, "fire_projectile"))
 	
 	# Play the charging animation
-	state_machine.get_parent().get_node("AnimationPlayer").play("charge_attack")
-	
-	# Wait for the animation to finish before launching the projectile
-	state_machine.get_parent().get_node("AnimationPlayer").connect("animation_finished", Callable(self, "fire_projectile"))
+	state_machine.get_parent().get_node("AnimatedSprite2D").play("charge_attack")
+	is_charging = true
+
 
 func exit_state():
 	# Stop the charging animation if the state changes prematurely
-	state_machine.get_parent().get_node("AnimationPlayer").play("RESET")
-	state_machine.get_parent().get_node("AnimationPlayer").disconnect("animation_finished", Callable(self, "fire_projectile"))
+	state_machine.get_parent().get_node("AnimatedSprite2D").play("idle")
+	state_machine.get_parent().get_node("AnimatedSprite2D").disconnect("animation_finished", Callable(self, "fire_projectile"))
 
 func update_state(delta: float):
 	# Continous behavior during attack (if any)
 	pass
 
-func fire_projectile(animation_name):
-	if animation_name == "charge_attack" && is_instance_valid(player):
+func fire_projectile():
+	is_charging = false
+	state_machine.get_parent().get_node("AnimatedSprite2D").play("idle")
+	if is_instance_valid(player):
 		for i in 3:
 			print("---Firing a projectile")
 			
@@ -78,3 +82,9 @@ func on_attack_complete():
 	print("Attack completed. Switching to Idle State.")
 	state_machine.get_parent().reset_timer()
 	state_machine.change_state("Moving")
+
+
+func _on_animated_sprite_2d_animation_finished():
+	# prevent fire to be called from other context when animation finish 
+	if state_machine.get_current_state_name() == "Attacking":
+		fire_projectile()

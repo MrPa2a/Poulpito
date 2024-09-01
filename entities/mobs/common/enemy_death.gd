@@ -5,13 +5,18 @@ var dead = false
 
 var first_anim = true;
 
+var is_on_screen = false;
+
 @onready var hitbox = $Hitbox
 @onready var killzone = $Killzone
 @onready var hitmarker = $Hitmarker
 
 @onready var animated_sprite = $AnimatedSprite2D
+@onready var visible_on_screen_notifier_2d = $VisibleOnScreenNotifier2D
+
 
 func _physics_process(delta):
+	print("is on screen ? ", is_on_screen)
 	# detect weapons overlapping enemies
 	if is_instance_valid(hitbox):
 		var nodes = hitbox.get_overlapping_areas()
@@ -51,3 +56,11 @@ func _on_animated_sprite_2d_animation_finished():
 		queue_free()
 	else:
 		animated_sprite.play("idle")
+
+
+func _on_visible_on_screen_notifier_2d_screen_entered():
+	is_on_screen = true
+
+
+func _on_visible_on_screen_notifier_2d_screen_exited():
+	is_on_screen = false

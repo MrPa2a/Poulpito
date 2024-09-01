@@ -82,13 +82,16 @@ func take_damage(amount: int):
 		get_node("Hitbox").get_node("CollisionShape2D").disabled = true
 
 func _on_animated_sprite_2d_animation_finished():
-	# when any animation finish
+	# when any animation finish, in case has been hit for exemple
 	if not dead:
 		match state_machine.get_current_state_name():
 			"Idle":
-				animated_sprite.play("regen")
+				animated_sprite.play("idle")
 			"Attacking":
-				animated_sprite.play("attack")
+				if attacking_state.is_charging:
+					animated_sprite.play("charge_attack")
+				else:
+					animated_sprite.play("idle")
 			"Moving":
 				animated_sprite.play('attack')
 			_:

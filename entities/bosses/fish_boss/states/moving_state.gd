@@ -16,7 +16,7 @@ func enter_state():
 	state_machine.get_parent().start_state_timer(move_duration, Callable(self, "on_move_complete"))
 
 func exit_state():
-	pass
+	state_machine.get_parent().get_node("AnimatedSprite2D").stop()
 
 func update_state(delta: float):
 	if player && is_instance_valid(player):
