@@ -157,7 +157,7 @@ script = ExtResource("1_ug0r4")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_84cue")
-animation = &"idle"
+animation = &"death"
 autoplay = "idle"
 
 [node name="Killzone" parent="." instance=ExtResource("2_orpvj")]

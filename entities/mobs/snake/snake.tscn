@@ -186,8 +186,10 @@ script = ExtResource("1_8wb6y")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 rotation = -1.5708
 sprite_frames = SubResource("SpriteFrames_riuay")
-animation = &"attack"
+animation = &"death"
 autoplay = "idle"
+frame = 5
+frame_progress = 1.0
 
 [node name="Killzone" parent="." instance=ExtResource("6_u0jew")]
 
