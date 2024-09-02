@@ -2,7 +2,7 @@ extends Node
 
 var state_machine: Node = null
 @export var move_duration: float = 5.0  # Duration to stay in the Moving state
-@export var move_speed: float = 20.0    # Speed of the boss movement towards the player
+@export var move_speed: float = 25.0    # Speed of the boss movement towards the player
 var player: Node2D = null
 
 func _ready():

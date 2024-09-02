@@ -16,7 +16,6 @@ var is_on_screen = false;
 
 
 func _physics_process(delta):
-	print("is on screen ? ", is_on_screen)
 	# detect weapons overlapping enemies
 	if is_instance_valid(hitbox):
 		var nodes = hitbox.get_overlapping_areas()
