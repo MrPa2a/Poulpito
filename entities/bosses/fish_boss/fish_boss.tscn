@@ -1,13 +1,13 @@
 [gd_scene load_steps=52 format=3 uid="uid://c0l52kh7xt872"]
 
 [ext_resource type="PackedScene" uid="uid://0xnh37t2moqe" path="res://entities/bosses/boss_base.tscn" id="1_tkiuw"]
-[ext_resource type="Texture2D" uid="uid://b8tyou5uyy52u" path="res://entities/mobs/fish/sprites/Attack.png" id="2_df4i4"]
 [ext_resource type="Shader" path="res://common/shaders/blink.gdshader" id="2_u3fds"]
-[ext_resource type="Texture2D" uid="uid://c7adylijj1y0e" path="res://entities/mobs/fish/sprites/Idle.png" id="2_vdovo"]
-[ext_resource type="Texture2D" uid="uid://deput6b0s37e1" path="res://entities/mobs/fish/sprites/Death.png" id="3_bgbis"]
-[ext_resource type="Texture2D" uid="uid://bjygy6qbuvm4c" path="res://entities/mobs/fish/sprites/Hurt.png" id="4_2fk7y"]
-[ext_resource type="Texture2D" uid="uid://d3mb5whcnof0p" path="res://entities/mobs/fish/sprites/Walk.png" id="4_23tja"]
-[ext_resource type="Texture2D" uid="uid://0udilmjghd6h" path="res://entities/mobs/fish/sprites/Regen.png" id="6_x84np"]
+[ext_resource type="Texture2D" uid="uid://b8tyou5uyy52u" path="res://entities/bosses/fish_boss/sprites/Attack.png" id="3_pt2o7"]
+[ext_resource type="Texture2D" uid="uid://0udilmjghd6h" path="res://entities/bosses/fish_boss/sprites/Regen.png" id="4_ppcmm"]
+[ext_resource type="Texture2D" uid="uid://deput6b0s37e1" path="res://entities/bosses/fish_boss/sprites/Death.png" id="5_53hx3"]
+[ext_resource type="Texture2D" uid="uid://bjygy6qbuvm4c" path="res://entities/bosses/fish_boss/sprites/Hurt.png" id="6_mejk3"]
+[ext_resource type="Texture2D" uid="uid://c7adylijj1y0e" path="res://entities/bosses/fish_boss/sprites/Idle.png" id="7_q7oen"]
+[ext_resource type="Texture2D" uid="uid://d3mb5whcnof0p" path="res://entities/bosses/fish_boss/sprites/Walk.png" id="8_scsvt"]
 [ext_resource type="AudioStream" uid="uid://dx40v3pbudmeh" path="res://entities/mobs/shark/sounds/shark_bite.mp3" id="8_uhwge"]
 [ext_resource type="Script" path="res://entities/bosses/fish_boss/states/attacking_state.gd" id="9_hky42"]
 [ext_resource type="Script" path="res://entities/bosses/fish_boss/states/idle_state.gd" id="10_eo0o2"]
@@ -21,123 +21,123 @@ shader_parameter/flash_opacity = 0.0
 shader_parameter/flash_color = Color(1, 1, 1, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_to1vj"]
-atlas = ExtResource("2_df4i4")
+atlas = ExtResource("3_pt2o7")
 region = Rect2(0, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xdcib"]
-atlas = ExtResource("2_df4i4")
+atlas = ExtResource("3_pt2o7")
 region = Rect2(48, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4e1mu"]
-atlas = ExtResource("2_df4i4")
+atlas = ExtResource("3_pt2o7")
 region = Rect2(96, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_00lx3"]
-atlas = ExtResource("2_df4i4")
+atlas = ExtResource("3_pt2o7")
 region = Rect2(144, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_eq40u"]
-atlas = ExtResource("2_df4i4")
+atlas = ExtResource("3_pt2o7")
 region = Rect2(192, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_x3wlr"]
-atlas = ExtResource("2_df4i4")
+atlas = ExtResource("3_pt2o7")
 region = Rect2(240, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_feqj2"]
-atlas = ExtResource("6_x84np")
+atlas = ExtResource("4_ppcmm")
 region = Rect2(0, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5xwc5"]
-atlas = ExtResource("6_x84np")
+atlas = ExtResource("4_ppcmm")
 region = Rect2(48, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g0rmd"]
-atlas = ExtResource("6_x84np")
+atlas = ExtResource("4_ppcmm")
 region = Rect2(96, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_u5ftn"]
-atlas = ExtResource("6_x84np")
+atlas = ExtResource("4_ppcmm")
 region = Rect2(144, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_b0jmx"]
-atlas = ExtResource("6_x84np")
+atlas = ExtResource("4_ppcmm")
 region = Rect2(0, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_27g8c"]
-atlas = ExtResource("6_x84np")
+atlas = ExtResource("4_ppcmm")
 region = Rect2(48, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_oih66"]
-atlas = ExtResource("6_x84np")
+atlas = ExtResource("4_ppcmm")
 region = Rect2(96, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_scivu"]
-atlas = ExtResource("6_x84np")
+atlas = ExtResource("4_ppcmm")
 region = Rect2(144, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8rd03"]
-atlas = ExtResource("3_bgbis")
+atlas = ExtResource("5_53hx3")
 region = Rect2(0, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_s5hli"]
-atlas = ExtResource("3_bgbis")
+atlas = ExtResource("5_53hx3")
 region = Rect2(48, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_46lc6"]
-atlas = ExtResource("3_bgbis")
+atlas = ExtResource("5_53hx3")
 region = Rect2(96, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ullpe"]
-atlas = ExtResource("3_bgbis")
+atlas = ExtResource("5_53hx3")
 region = Rect2(144, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mbms5"]
-atlas = ExtResource("3_bgbis")
+atlas = ExtResource("5_53hx3")
 region = Rect2(192, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_or4yv"]
-atlas = ExtResource("3_bgbis")
+atlas = ExtResource("5_53hx3")
 region = Rect2(240, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3f5br"]
-atlas = ExtResource("4_2fk7y")
+atlas = ExtResource("6_mejk3")
 region = Rect2(0, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xgr1r"]
-atlas = ExtResource("4_2fk7y")
+atlas = ExtResource("6_mejk3")
 region = Rect2(48, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1yjmb"]
-atlas = ExtResource("2_vdovo")
+atlas = ExtResource("7_q7oen")
 region = Rect2(0, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cdl41"]
-atlas = ExtResource("2_vdovo")
+atlas = ExtResource("7_q7oen")
 region = Rect2(48, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pqmee"]
-atlas = ExtResource("2_vdovo")
+atlas = ExtResource("7_q7oen")
 region = Rect2(96, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hicg3"]
-atlas = ExtResource("2_vdovo")
+atlas = ExtResource("7_q7oen")
 region = Rect2(144, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_m4y0d"]
-atlas = ExtResource("4_23tja")
+atlas = ExtResource("8_scsvt")
 region = Rect2(0, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_s7m4o"]
-atlas = ExtResource("4_23tja")
+atlas = ExtResource("8_scsvt")
 region = Rect2(48, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fn17k"]
-atlas = ExtResource("4_23tja")
+atlas = ExtResource("8_scsvt")
 region = Rect2(96, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_urte1"]
-atlas = ExtResource("4_23tja")
+atlas = ExtResource("8_scsvt")
 region = Rect2(144, 0, 48, 48)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_xltjx"]
@@ -306,13 +306,13 @@ _data = {
 "regen": SubResource("Animation_4f4cn")
 }
 
-[node name="Boss" instance=ExtResource("1_tkiuw")]
+[node name="FishBoss" instance=ExtResource("1_tkiuw")]
 
 [node name="AnimatedSprite2D" parent="." index="0"]
 material = SubResource("ShaderMaterial_33k1n")
 position = Vector2(5, -2)
 sprite_frames = SubResource("SpriteFrames_xltjx")
-animation = &"dead"
+animation = &"hit"
 
 [node name="HealthBar" parent="." index="1"]
 offset_left = -42.0

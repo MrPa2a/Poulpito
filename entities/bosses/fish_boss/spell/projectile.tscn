@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://entities/bosses/fish_boss/spell/projectile.gd" id="1_hfag8"]
 [ext_resource type="Texture2D" uid="uid://da6esa3f4xh4v" path="res://entities/bosses/fish_boss/spell/sprites/lightning_ball.png" id="2_d5vsb"]
-[ext_resource type="Script" path="res://entities/mobs/common/killzone.gd" id="3_wmjx3"]
+[ext_resource type="Script" path="res://entities/common/killzone.gd" id="3_wmjx3"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cbiax"]
 atlas = ExtResource("2_d5vsb")

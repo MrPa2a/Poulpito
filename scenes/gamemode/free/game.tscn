@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://dspdmtifarasl" path="res://scenes/gamemode/assets/sea_background.png" id="1_tkhnn"]
 [ext_resource type="Texture2D" uid="uid://md7e88tgwgtd" path="res://common/ui/assets/background_at_scale.png" id="2_o7wcu"]
-[ext_resource type="PackedScene" uid="uid://cs3wlj72poswh" path="res://entities/mobs/common/killzone.tscn" id="3_5m43n"]
+[ext_resource type="PackedScene" uid="uid://cs3wlj72poswh" path="res://entities/common/killzone.tscn" id="3_5m43n"]
 [ext_resource type="Script" path="res://common/scripts/floor_and-roof_protect.gd" id="4_pocij"]
 [ext_resource type="Texture2D" uid="uid://m2jtpj6anism" path="res://scenes/gamemode/assets/underwater_titles_pixel_art.png" id="5_ebqim"]
 [ext_resource type="AudioStream" uid="uid://cbo70ncghlqe" path="res://common/sounds/touch_spikes.mp3" id="6_6e6o0"]

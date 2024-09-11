@@ -1,13 +1,13 @@
 [gd_scene load_steps=32 format=3 uid="uid://bqbqpx7mi0yk5"]
 
 [ext_resource type="Texture2D" uid="uid://bbrlsphldy4ic" path="res://entities/mobs/snake/sprites/Walk.png" id="1_3g65v"]
-[ext_resource type="Script" path="res://entities/mobs/common/enemy_death.gd" id="1_8wb6y"]
+[ext_resource type="Script" path="res://entities/common/enemy_death.gd" id="1_8wb6y"]
 [ext_resource type="Texture2D" uid="uid://dawpwm7lt1m2d" path="res://entities/mobs/snake/sprites/Attack.png" id="1_lo7gf"]
 [ext_resource type="AudioStream" uid="uid://xfgfoyqo6m6j" path="res://entities/mobs/snake/sounds/snake_zap.mp3" id="1_mgyq7"]
 [ext_resource type="Texture2D" uid="uid://1mnjg65164xx" path="res://entities/mobs/snake/sprites/Death.png" id="2_2lb3a"]
 [ext_resource type="AudioStream" uid="uid://gjljxvmsrg5c" path="res://common/sounds/hitmarker.mp3" id="2_b00d0"]
 [ext_resource type="Texture2D" uid="uid://crrsvk2vmbiwu" path="res://entities/mobs/snake/sprites/Hurt.png" id="3_q85p1"]
-[ext_resource type="PackedScene" uid="uid://cs3wlj72poswh" path="res://entities/mobs/common/killzone.tscn" id="6_u0jew"]
+[ext_resource type="PackedScene" uid="uid://cs3wlj72poswh" path="res://entities/common/killzone.tscn" id="6_u0jew"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_45xos"]
 atlas = ExtResource("1_lo7gf")

@@ -1,0 +1,64 @@
+[gd_scene load_steps=10 format=3 uid="uid://dvt6qy5n4thsi"]
+
+[ext_resource type="Script" path="res://entities/bosses/fish_boss/spell/projectile.gd" id="1_hm5vo"]
+[ext_resource type="Texture2D" uid="uid://rbsj5gcbtcbl" path="res://entities/bosses/mage/spell/sprites/magic_ball.png" id="2_r5o72"]
+[ext_resource type="Script" path="res://entities/common/killzone.gd" id="3_pdmv7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fwk7n"]
+atlas = ExtResource("2_r5o72")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a811j"]
+atlas = ExtResource("2_r5o72")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ld8ko"]
+atlas = ExtResource("2_r5o72")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w0tdk"]
+atlas = ExtResource("2_r5o72")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bsps7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fwk7n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a811j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ld8ko")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w0tdk")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_olxtd"]
+radius = 3.0
+
+[node name="Projectile" type="Node2D" groups=["projectile"]]
+script = ExtResource("1_hm5vo")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_bsps7")
+autoplay = "default"
+frame_progress = 0.41405
+
+[node name="Killzone" type="Area2D" parent="."]
+collision_mask = 2
+script = ExtResource("3_pdmv7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone"]
+shape = SubResource("CircleShape2D_olxtd")
+
+[node name="SoundEffect" type="AudioStreamPlayer" parent="."]
+
+[connection signal="body_entered" from="Killzone" to="Killzone" method="_on_body_entered"]

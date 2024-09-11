@@ -1,8 +1,8 @@
 [gd_scene load_steps=28 format=3 uid="uid://coc8noshsk5pb"]
 
-[ext_resource type="Script" path="res://entities/mobs/common/enemy_death.gd" id="1_ug0r4"]
+[ext_resource type="Script" path="res://entities/common/enemy_death.gd" id="1_ug0r4"]
 [ext_resource type="Texture2D" uid="uid://2wnkpb3rvtid" path="res://entities/mobs/jellyfish/sprites/Attack.png" id="2_75rvh"]
-[ext_resource type="PackedScene" uid="uid://cs3wlj72poswh" path="res://entities/mobs/common/killzone.tscn" id="2_orpvj"]
+[ext_resource type="PackedScene" uid="uid://cs3wlj72poswh" path="res://entities/common/killzone.tscn" id="2_orpvj"]
 [ext_resource type="Texture2D" uid="uid://bvo1rxg0444rf" path="res://entities/mobs/jellyfish/sprites/Death.png" id="3_nflbf"]
 [ext_resource type="Texture2D" uid="uid://c48dng7q0ge12" path="res://entities/mobs/jellyfish/sprites/Hurt.png" id="4_w7ius"]
 [ext_resource type="Texture2D" uid="uid://dob5giudjcrlj" path="res://entities/mobs/jellyfish/sprites/Idle.png" id="5_bcxbk"]

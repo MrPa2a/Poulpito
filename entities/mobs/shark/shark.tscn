@@ -1,10 +1,10 @@
 [gd_scene load_steps=28 format=3 uid="uid://cydhcc6wdld32"]
 
 [ext_resource type="Texture2D" uid="uid://d2yfj6dwnlm34" path="res://entities/mobs/shark/sprites/Death.png" id="1_8tbjs"]
-[ext_resource type="Script" path="res://entities/mobs/common/enemy_death.gd" id="1_pxxww"]
+[ext_resource type="Script" path="res://entities/common/enemy_death.gd" id="1_pxxww"]
 [ext_resource type="Texture2D" uid="uid://cxejetpy8sml" path="res://entities/mobs/shark/sprites/Walk.png" id="2_aiu02"]
 [ext_resource type="Texture2D" uid="uid://mx5ehxmbc6hk" path="res://entities/mobs/shark/sprites/Attack.png" id="2_sdcdb"]
-[ext_resource type="PackedScene" uid="uid://cs3wlj72poswh" path="res://entities/mobs/common/killzone.tscn" id="3_3pl6a"]
+[ext_resource type="PackedScene" uid="uid://cs3wlj72poswh" path="res://entities/common/killzone.tscn" id="3_3pl6a"]
 [ext_resource type="Texture2D" uid="uid://bl4ay4lbk3nwa" path="res://entities/mobs/shark/sprites/Hurt.png" id="4_n8bne"]
 [ext_resource type="AudioStream" uid="uid://dx40v3pbudmeh" path="res://entities/mobs/shark/sounds/shark_bite.mp3" id="5_iif10"]
 [ext_resource type="AudioStream" uid="uid://gjljxvmsrg5c" path="res://common/sounds/hitmarker.mp3" id="8_qrqtm"]
