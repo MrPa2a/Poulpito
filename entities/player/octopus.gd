@@ -443,3 +443,8 @@ func _on_dead_anim_timer_timeout():
 	
 	# remove player from scene
 	queue_free()
+
+
+func _on_visible_on_screen_notifier_2d_screen_exited():
+	octopus_died.emit()
+	_on_dead_anim_timer_timeout()

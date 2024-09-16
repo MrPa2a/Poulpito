@@ -14,6 +14,16 @@ extends CanvasLayer
 
 @onready var fade_control = $FullScreenContainer/FadeControl
 
+@onready var health_container = $FullScreenContainer/HealthContainer
+@onready var health_sprite_1 = $FullScreenContainer/HealthContainer/VBoxContainer/HealthSprite1
+@onready var health_sprite_2 = $FullScreenContainer/HealthContainer/VBoxContainer/HealthSprite2
+@onready var health_sprite_3 = $FullScreenContainer/HealthContainer/VBoxContainer/HealthSprite3
+
+@export var full_heart_texture: Texture2D
+@export var empty_heart_texture: Texture2D
+
+var health_sprites = []
+
 var master_bus = AudioServer.get_bus_index("Master")
 
 var actual_y_size = null
@@ -25,8 +35,17 @@ func _ready():
 		shield_wrapper_button.visible = false
 		shoot_wrapper_button.visible = false
 		magnet_wrapper_button.visible = false
+		health_container.visible = false
 	elif GameVariables.gamemode == "adventure":
 		full_screen_container.modulate = Color(1, 1, 1, GameVariables.spellbar_opacity_value/100)
+		health_container.visible = true
+		health_sprites = [
+			health_sprite_1,
+			health_sprite_2,
+			health_sprite_3
+		]
+	else :
+		health_container.visible = false
 	
 	fade_control.get_node("AnimationPlayer").play("fade_out")
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -47,8 +66,20 @@ func _process(delta):
 		mute_sound(true)
 	if GameVariables.gamemode == "adventure":
 		full_screen_container.modulate = Color(1, 1, 1, GameVariables.spellbar_opacity_value/100)
-	
-	
+		update_health_bar(GameVariables.adventure_health)
+
+
+func update_health_bar(current_health: int) -> void:
+	for i in range(3):
+		if is_instance_valid(health_sprites[i]):
+			if i < current_health:
+				# Si l'index est inférieur à la vie courante, afficher un cœur plein
+				health_sprites[i].texture = full_heart_texture
+			else:
+				# Sinon, afficher un cœur vide
+				health_sprites[i].texture = empty_heart_texture
+
+
 func set_spellbar_and_jump_position():
 	var y_pos = full_screen_container.size.y - 190
 	shoot_wrapper_button.position.y = y_pos

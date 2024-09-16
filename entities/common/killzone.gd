@@ -15,14 +15,6 @@ func _on_body_entered(body):
 			body.trigger_invulne()
 		return
 	
-	GameVariables.has_died = true
-	
-	# remove player physics
-	body.get_node("CollisionShape2D").queue_free()
-	body.get_node("RayCastRight").queue_free()
-	
-	# remove ui buttons
-	get_tree().get_first_node_in_group("ui_buttons").queue_free()
 	
 	# play enemy kill sound
 	var sound_effect = get_parent().get_node("SoundEffect")
@@ -36,8 +28,30 @@ func _on_body_entered(body):
 	elif not is_in_group("map_protection"):
 		get_parent().get_node("AnimatedSprite2D").hide()
 	
+	if GameVariables.gamemode == "adventure":
+		GameVariables.adventure_health -= 1
+		var animated_sprite = body.get_node("AnimatedSprite2D")
+		animated_sprite.stop()
+		animated_sprite.play("hit")
+		await get_tree().create_timer(0.2).timeout
+		if GameVariables.adventure_health > 0:
+			return
+	
+	GameVariables.has_died = true
 	print("You died !")
 	Engine.time_scale = 0.5
+	
+	# remove player physics
+	var collision_shape = body.get_node("CollisionShape2D")
+	if collision_shape != null :
+		collision_shape.queue_free()
+
+	var ray_cast = body.get_node("RayCastRight")
+	if ray_cast != null :
+		ray_cast.queue_free()
+	
+	# remove ui buttons
+	get_tree().get_first_node_in_group("ui_buttons").queue_free()
 	
 	# handle animation
 	var animated_sprite = body.get_node("AnimatedSprite2D")

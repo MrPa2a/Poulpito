@@ -134,5 +134,6 @@ func start_state_timer(duration: float, target_callable: Callable):
 
 
 func _on_hitbox_body_entered(body):
-	if body is RigidBody2D && body.is_exploding:
+	if body is RigidBody2D:
+		body.friction = 0.92
 		take_damage(50)

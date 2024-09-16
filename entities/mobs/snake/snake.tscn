@@ -110,7 +110,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_0brc1")
 }],
-"loop": true,
+"loop": false,
 "name": &"attack",
 "speed": 10.0
 }, {
@@ -186,10 +186,8 @@ script = ExtResource("1_8wb6y")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 rotation = -1.5708
 sprite_frames = SubResource("SpriteFrames_riuay")
-animation = &"death"
+animation = &"attack"
 autoplay = "idle"
-frame = 5
-frame_progress = 1.0
 
 [node name="Killzone" parent="." instance=ExtResource("6_u0jew")]
 
@@ -213,5 +211,7 @@ stream = ExtResource("2_b00d0")
 volume_db = -15.0
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(1.5, 2.5)
+scale = Vector2(0.65, 1.95)
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]

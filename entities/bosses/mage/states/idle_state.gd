@@ -16,6 +16,7 @@ func enter_state():
 	regen_timer.start()  # Start health regeneration
 
 func exit_state():
+	state_machine.get_parent().get_node("AnimatedSprite2D").stop()
 	state_machine.get_parent().get_node("AnimationPlayer").play("RESET")
 	regen_timer.stop()  # Stop health regeneration when exiting the state
 

@@ -157,7 +157,7 @@ script = ExtResource("1_ug0r4")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_84cue")
-animation = &"death"
+animation = &"attack"
 autoplay = "idle"
 
 [node name="Killzone" parent="." instance=ExtResource("2_orpvj")]
@@ -184,6 +184,8 @@ stream = ExtResource("8_4vanv")
 volume_db = -15.0
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(0.5, 2)
+scale = Vector2(0.75, 1.2)
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="screen_entered" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_entered"]

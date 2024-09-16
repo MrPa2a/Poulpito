@@ -42,6 +42,7 @@ const leaderboard_id_adventure = "poulpito-poulpito-adventure-dummy"
 
 @export var previous_scene = ""
 
+@export var adventure_health = 3
 
 func _ready():
 	load_score()

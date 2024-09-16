@@ -300,7 +300,7 @@ script = ExtResource("8_pydt8")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone" index="0"]
 visible = false
-position = Vector2(0, 10)
+position = Vector2(-2, 10)
 shape = SubResource("CapsuleShape2D_x4c4l")
 
 [node name="Hitbox" parent="." index="6"]
@@ -308,10 +308,9 @@ collision_layer = 6
 collision_mask = 6
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" index="0"]
-visible = false
 light_mask = 3
 visibility_layer = 3
-position = Vector2(1, 12)
+position = Vector2(-1, 12)
 shape = SubResource("CapsuleShape2D_ypvob")
 
 [node name="StateLabel" type="Label" parent="." index="9"]
@@ -330,6 +329,10 @@ vertical_alignment = 1
 libraries = {
 "": SubResource("AnimationLibrary_ups8b")
 }
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." index="11"]
+position = Vector2(-1.5, 12)
+scale = Vector2(1.15, 2.1)
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="StateMachine/Attack" method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="timeout" from="StateMachine/Idle/RegenTimer" to="StateMachine/Idle" method="_on_regen_timer_timeout"]

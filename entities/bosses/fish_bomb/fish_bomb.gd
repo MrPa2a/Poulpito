@@ -1,6 +1,6 @@
 extends RigidBody2D
 
-@export var friction: float = 0.99  # Valeur de frottement (proche de 1 pour un ralentissement lent)
+@export var friction: float = 0.99  # Valeur de frottement (proche de 1 pour un fiable ralentissement)
 @export var min_speed: float = 10.0  # Vitesse minimale avant l'arrêt
 
 @onready var animated_sprite_2d = $AnimatedSprite2D

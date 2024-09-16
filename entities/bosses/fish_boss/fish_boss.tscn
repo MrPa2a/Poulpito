@@ -378,6 +378,8 @@ libraries = {
 }
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." index="10"]
+position = Vector2(-0.999998, 0)
+scale = Vector2(1.5, 1)
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="StateMachine/Attack" method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="timeout" from="StateMachine/Idle/RegenTimer" to="StateMachine/Idle" method="_on_regen_timer_timeout"]

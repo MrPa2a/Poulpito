@@ -28,7 +28,7 @@ func enter_state():
 func exit_state():
 	# Stop the charging animation if the state changes prematurely
 	state_machine.get_parent().get_node("AnimatedSprite2D").play("idle")
-	state_machine.get_parent().get_node("AnimatedSprite2D").disconnect("animation_finished", Callable(self, "fire_projectile"))
+	#state_machine.get_parent().get_node("AnimatedSprite2D").disconnect("animation_finished", Callable(self, "fire_projectile"))
 
 func update_state(delta: float):
 	# Continous behavior during attack (if any)

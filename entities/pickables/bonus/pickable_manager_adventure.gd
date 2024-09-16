@@ -47,7 +47,6 @@ func generate_pickable(offset = OFFSET_Y):
 	
 	# add coin to the manager
 	pickables.add_child(pickable)
-	pickable_decay_timer.start()
 	
 
 # Called when the node enters the scene tree for the first time.
@@ -78,6 +77,7 @@ func deactivate_boss_mode():
 	boss_mode = false
 	pickable_spawn_timer.stop()
 	pickable_decay_timer.stop()
+	clean_pickables()
 
 
 func set_timer_randomness(timer):
@@ -87,6 +87,9 @@ func set_timer_randomness(timer):
 
 func _on_pickable_spawn_timer_timeout():
 	generate_pickable(0)
+	pickable_decay_timer.start()
+	set_timer_randomness(pickable_spawn_timer)
+	pickable_spawn_timer.start()
 
 
 func _on_pickable_decay_timer_timeout():

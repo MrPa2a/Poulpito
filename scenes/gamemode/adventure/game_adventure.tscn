@@ -145,18 +145,22 @@ position = Vector2(128, -8)
 shape = SubResource("RectangleShape2D_ab330")
 
 [node name="KillzoneOverRoof" parent="Map" groups=["map_protection"] instance=ExtResource("3_x3cou")]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/KillzoneOverRoof"]
 position = Vector2(128, -433)
 rotation = 3.14159
 shape = SubResource("WorldBoundaryShape2D_ujfnm")
+disabled = true
 debug_color = Color(0.933768, 0.203843, 0.40541, 0.42)
 
 [node name="KillzoneUnderFloor" parent="Map" groups=["map_protection"] instance=ExtResource("3_x3cou")]
+visible = false
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Map/KillzoneUnderFloor"]
 position = Vector2(128, 91)
 shape = SubResource("WorldBoundaryShape2D_l3k1r")
+disabled = true
 one_way_collision_margin = 0.0
 debug_color = Color(0.95932, 0.105688, 0.437158, 0.42)
 
@@ -202,6 +206,7 @@ script = ExtResource("8_byqui")
 
 [node name="PickableSpawnTimer" type="Timer" parent="GameManager/PickableManager"]
 wait_time = 10.0
+one_shot = true
 
 [node name="PickableDecayTimer" type="Timer" parent="GameManager/PickableManager"]
 wait_time = 5.0

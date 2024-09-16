@@ -37,20 +37,20 @@ var nb_jellies = 2
 var jellies_map = {
 	[0,50]: 3,
 	[51,100]: 3,
-	[101,150]: 4,
+	[101,150]: 3,
 	[151,200]: 4,
-	[201,250]: 5,
-	[251,300]: 5,
-	[301,350]: 6,
-	[351,400]: 6,
-	[401,450]: 7,
-	[451,500]: 7,
-	[501,550]: 5,
-	[551,600]: 5,
-	[601,650]: 6,
-	[651,700]: 6,
+	[201,250]: 4,
+	[251,300]: 4,
+	[301,350]: 5,
+	[351,400]: 5,
+	[401,450]: 5,
+	[451,500]: 6,
+	[501,550]: 6,
+	[551,600]: 6,
+	[601,650]: 7,
+	[651,700]: 7,
 	[701,750]: 7,
-	[751,800]: 7,
+	[751,800]: 8,
 	[801,850]: 8,
 	[851,900]: 8,
 	[901,950]: 9,
@@ -117,6 +117,7 @@ func _ready():
 	moving_elements = get_tree().get_nodes_in_group("moving")
 	GameVariables.score = 0
 	GameVariables.has_died = false
+	GameVariables.adventure_health = 3
 	Engine.time_scale = 1
 	get_tree().paused = false
 	jelly_manager.generate_jellies(1, nb_jellies, false)
@@ -155,7 +156,6 @@ func _process(delta):
 	if started && current_state == GameStates.Diving:
 		shark_manager.play = true;
 		snake_manager.play = true;
-		pickable_manager.deactivate_boss_mode()
 		moving_elements = get_tree().get_nodes_in_group("moving")
 		for element in moving_elements:
 			element.position.y -= delta * moving_speed
@@ -169,7 +169,7 @@ func _process(delta):
 				update_snake_number()
 				generate_tile_and_mobs()
 				
-			# go in fight mode to generate boss fight on 100's multiple
+			# go in fight mode to generate boss fight on 50's multiple
 			if GameVariables.score != 0 && GameVariables.score % 50 == 0:
 				current_state = GameStates.Fighting
 				
@@ -298,3 +298,4 @@ func _on_octopus_octopus_died():
 func _on_boss_manager_boss_dead():
 	score += 1
 	current_state = GameStates.Diving
+	pickable_manager.deactivate_boss_mode()
