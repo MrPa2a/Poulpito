@@ -1,0 +1,128 @@
+[gd_scene load_steps=11 format=3 uid="uid://dem3cc87oh5b4"]
+
+[ext_resource type="FontFile" uid="uid://84or4n718anx" path="res://assets/font/PixelOperator8-Bold.ttf" id="1_06pdn"]
+[ext_resource type="Texture2D" uid="uid://diqtyddl2ayak" path="res://common/ui/assets/menu_background.png" id="1_i766s"]
+[ext_resource type="Script" path="res://scenes/ui/game_over/game_over_screen.gd" id="1_oahhy"]
+[ext_resource type="FontFile" uid="uid://o3bpaisa7noi" path="res://assets/font/PixelOperator8.ttf" id="3_0itwu"]
+[ext_resource type="PackedScene" uid="uid://cim7inv77yl75" path="res://common/ui/fade_scene_transition.tscn" id="5_i6m2l"]
+[ext_resource type="Texture2D" uid="uid://baufhemwqe2p0" path="res://assets/theme/buttons/button_restart_normal.png" id="5_kogsl"]
+[ext_resource type="Texture2D" uid="uid://bdh5f6bog8dw" path="res://assets/theme/buttons/button_restart_pressed.png" id="6_0idcu"]
+[ext_resource type="Texture2D" uid="uid://chwq0frw2frkt" path="res://assets/theme/buttons/button_menu_normal.png" id="7_npwln"]
+[ext_resource type="Texture2D" uid="uid://cwihc87lavdva" path="res://assets/theme/buttons/button_menu_pressed.png" id="8_g4kyn"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_drr70"]
+texture = ExtResource("1_i766s")
+
+[node name="GameOverScreen" type="CanvasLayer"]
+script = ExtResource("1_oahhy")
+
+[node name="FullScreenContainer" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CardMarginContainer" type="MarginContainer" parent="FullScreenContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 300
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 500
+
+[node name="CardContainer" type="PanelContainer" parent="FullScreenContainer/CardMarginContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_drr70")
+
+[node name="ContentMarginContainer" type="MarginContainer" parent="FullScreenContainer/CardMarginContainer/CardContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 80
+theme_override_constants/margin_top = 110
+theme_override_constants/margin_right = 80
+theme_override_constants/margin_bottom = 75
+
+[node name="Rows" type="VBoxContainer" parent="FullScreenContainer/CardMarginContainer/CardContainer/ContentMarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 35
+
+[node name="GameOverTitle" type="Label" parent="FullScreenContainer/CardMarginContainer/CardContainer/ContentMarginContainer/Rows"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_06pdn")
+theme_override_font_sizes/font_size = 32
+text = "Game Over"
+horizontal_alignment = 1
+
+[node name="ScoreRows" type="VBoxContainer" parent="FullScreenContainer/CardMarginContainer/CardContainer/ContentMarginContainer/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 15
+alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="FullScreenContainer/CardMarginContainer/CardContainer/ContentMarginContainer/Rows/ScoreRows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_0itwu")
+theme_override_font_sizes/font_size = 24
+text = "Score : 0"
+horizontal_alignment = 1
+
+[node name="BestScoreLabel" type="Label" parent="FullScreenContainer/CardMarginContainer/CardContainer/ContentMarginContainer/Rows/ScoreRows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_0itwu")
+theme_override_font_sizes/font_size = 24
+text = "Best Score : 0"
+horizontal_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="FullScreenContainer/CardMarginContainer/CardContainer/ContentMarginContainer/Rows"]
+layout_mode = 2
+
+[node name="RowsButton" type="VBoxContainer" parent="FullScreenContainer/CardMarginContainer/CardContainer/ContentMarginContainer/Rows/CenterContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="RestartButton" type="TextureButton" parent="FullScreenContainer/CardMarginContainer/CardContainer/ContentMarginContainer/Rows/CenterContainer/RowsButton"]
+custom_minimum_size = Vector2(300, 70)
+layout_mode = 2
+keep_pressed_outside = true
+texture_normal = ExtResource("5_kogsl")
+texture_pressed = ExtResource("6_0idcu")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="MenuButton" type="TextureButton" parent="FullScreenContainer/CardMarginContainer/CardContainer/ContentMarginContainer/Rows/CenterContainer/RowsButton"]
+custom_minimum_size = Vector2(300, 70)
+layout_mode = 2
+keep_pressed_outside = true
+texture_normal = ExtResource("7_npwln")
+texture_pressed = ExtResource("8_g4kyn")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Control" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="FadeControl" parent="Control" instance=ExtResource("5_i6m2l")]
+visible = false
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_right = 724.0
+offset_bottom = 1600.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="FadeTimer" type="Timer" parent="Control/FadeControl"]
+wait_time = 0.3
+one_shot = true
+
+[connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
+[connection signal="pressed" from="FullScreenContainer/CardMarginContainer/CardContainer/ContentMarginContainer/Rows/CenterContainer/RowsButton/RestartButton" to="." method="_on_restart_button_pressed"]
+[connection signal="pressed" from="FullScreenContainer/CardMarginContainer/CardContainer/ContentMarginContainer/Rows/CenterContainer/RowsButton/MenuButton" to="." method="_on_quit_button_pressed"]
+[connection signal="timeout" from="Control/FadeControl/FadeTimer" to="." method="_on_fade_timer_timeout"]

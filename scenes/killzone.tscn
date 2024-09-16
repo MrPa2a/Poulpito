@@ -1,9 +1,0 @@
-[gd_scene load_steps=2 format=3 uid="uid://cs3wlj72poswh"]
-
-[ext_resource type="Script" path="res://scripts/killzone.gd" id="1_tqn4v"]
-
-[node name="Killzone" type="Area2D"]
-collision_mask = 2
-script = ExtResource("1_tqn4v")
-
-[connection signal="body_entered" from="." to="." method="_on_body_entered"]

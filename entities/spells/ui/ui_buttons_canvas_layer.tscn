@@ -1,0 +1,361 @@
+[gd_scene load_steps=18 format=3 uid="uid://b6i4iovj1ysgk"]
+
+[ext_resource type="Script" path="res://entities/spells/ui/ui_buttons_canvas_layer.gd" id="1_257my"]
+[ext_resource type="Texture2D" uid="uid://ba557e6fsj74w" path="res://entities/spells/ui/assets/buttons/pause_button.png" id="1_feh4q"]
+[ext_resource type="Texture2D" uid="uid://bxqrof71l3ick" path="res://common/ui/assets/heart_empty.png" id="3_3r7jt"]
+[ext_resource type="Texture2D" uid="uid://dhh2ibcjig8rq" path="res://common/ui/assets/volume_play.png" id="3_pe5lf"]
+[ext_resource type="Texture2D" uid="uid://8pisnoyo38ku" path="res://common/ui/assets/volume_mute.png" id="4_6uscy"]
+[ext_resource type="Texture2D" uid="uid://dsbjk5tmea4sn" path="res://entities/spells/ui/assets/spells/wrapper_button.png" id="5_5552e"]
+[ext_resource type="Texture2D" uid="uid://dc3h5ctv4mj8w" path="res://common/ui/assets/heart_full.png" id="5_bv8n0"]
+[ext_resource type="Texture2D" uid="uid://ctt67ulxjbb7o" path="res://entities/spells/ui/assets/spells/shoot_button.png" id="6_ah88v"]
+[ext_resource type="Texture2D" uid="uid://cn65e1dx2tuwv" path="res://entities/spells/ui/assets/spells/transparent_black_background.png" id="7_dabrd"]
+[ext_resource type="FontFile" uid="uid://o3bpaisa7noi" path="res://assets/font/PixelOperator8.ttf" id="8_okcen"]
+[ext_resource type="Texture2D" uid="uid://bprsal82rkg28" path="res://entities/spells/ui/assets/spells/amo.png" id="9_7w7s7"]
+[ext_resource type="Texture2D" uid="uid://byr1ha5vuf6p6" path="res://entities/spells/ui/assets/spells/spell_buffed.png" id="10_g01gf"]
+[ext_resource type="Texture2D" uid="uid://dnvg1wuw74io1" path="res://entities/spells/ui/assets/spells/shield_button.png" id="11_52kuo"]
+[ext_resource type="Texture2D" uid="uid://cihw4s4mnjdfx" path="res://entities/spells/ui/assets/spells/dash_button.png" id="12_wsk20"]
+[ext_resource type="Texture2D" uid="uid://bbk7n3pbdxo7c" path="res://entities/spells/ui/assets/spells/magnet_button.png" id="13_jlviq"]
+[ext_resource type="PackedScene" uid="uid://cim7inv77yl75" path="res://common/ui/fade_scene_transition.tscn" id="14_iyodt"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_cow0k"]
+
+[node name="UiButtonsCanvasLayer" type="CanvasLayer"]
+script = ExtResource("1_257my")
+full_heart_texture = ExtResource("5_bv8n0")
+empty_heart_texture = ExtResource("3_3r7jt")
+
+[node name="TouchScreenButtonPause" type="TouchScreenButton" parent="." groups=["ui_buttons"]]
+self_modulate = Color(1, 1, 1, 0.462745)
+z_index = 100
+position = Vector2(606, 40)
+scale = Vector2(0.2, 0.2)
+texture_normal = ExtResource("1_feh4q")
+
+[node name="TouchScreenButtonSoundPlay" type="TouchScreenButton" parent="." groups=["ui_buttons"]]
+self_modulate = Color(1, 1, 1, 0.462745)
+z_index = 100
+position = Vector2(46, 40)
+scale = Vector2(0.123047, 0.126953)
+texture_normal = ExtResource("3_pe5lf")
+
+[node name="TouchScreenButtonSoundMute" type="TouchScreenButton" parent="." groups=["ui_buttons"]]
+visible = false
+self_modulate = Color(1, 1, 1, 0.462745)
+z_index = 100
+position = Vector2(46, 40)
+scale = Vector2(0.123047, 0.126953)
+texture_normal = ExtResource("4_6uscy")
+
+[node name="FullScreenContainer" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HealthContainer" type="MarginContainer" parent="FullScreenContainer"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_top = 45
+
+[node name="VBoxContainer" type="HBoxContainer" parent="FullScreenContainer/HealthContainer"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+alignment = 1
+
+[node name="HealthSprite1" type="TextureRect" parent="FullScreenContainer/HealthContainer/VBoxContainer"]
+layout_mode = 2
+texture = ExtResource("5_bv8n0")
+expand_mode = 2
+
+[node name="HealthSprite2" type="TextureRect" parent="FullScreenContainer/HealthContainer/VBoxContainer"]
+layout_mode = 2
+texture = ExtResource("5_bv8n0")
+expand_mode = 2
+
+[node name="HealthSprite3" type="TextureRect" parent="FullScreenContainer/HealthContainer/VBoxContainer"]
+layout_mode = 2
+texture = ExtResource("5_bv8n0")
+expand_mode = 2
+
+[node name="ShootWrapperButton" type="TouchScreenButton" parent="FullScreenContainer"]
+unique_name_in_owner = true
+position = Vector2(19, 1114)
+texture_normal = ExtResource("5_5552e")
+passby_press = true
+action = "shoot"
+
+[node name="ShootButton" type="TouchScreenButton" parent="FullScreenContainer/ShootWrapperButton" groups=["spell_buttons"]]
+unique_name_in_owner = true
+position = Vector2(14.1667, 14.4068)
+scale = Vector2(0.814176, 0.793182)
+texture_normal = ExtResource("6_ah88v")
+passby_press = true
+action = "shoot"
+
+[node name="TextureButton" type="TextureButton" parent="FullScreenContainer/ShootWrapperButton/ShootButton"]
+modulate = Color(0.156863, 0.156863, 0.156863, 0.666667)
+offset_right = 174.0
+offset_bottom = 178.0
+texture_normal = ExtResource("7_dabrd")
+stretch_mode = 0
+
+[node name="ShootProgressBar" type="TextureProgressBar" parent="FullScreenContainer/ShootWrapperButton/ShootButton/TextureButton" groups=["cooldown_bars"]]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+fill_mode = 5
+
+[node name="ShootBufferBar" type="TextureProgressBar" parent="FullScreenContainer/ShootWrapperButton/ShootButton/TextureButton" groups=["buffer_bars"]]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+fill_mode = 5
+
+[node name="MarginContainer" type="MarginContainer" parent="FullScreenContainer/ShootWrapperButton/ShootButton"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -56.0
+offset_top = -64.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="ShootButtonLabel" type="Label" parent="FullScreenContainer/ShootWrapperButton/ShootButton/MarginContainer" groups=["cooldown_labels"]]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("8_okcen")
+theme_override_font_sizes/font_size = 56
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="Amo1" type="Sprite2D" parent="FullScreenContainer/ShootWrapperButton/ShootButton/MarginContainer" groups=["cooldown_icons"]]
+unique_name_in_owner = true
+position = Vector2(42.6941, 34.255)
+scale = Vector2(0.108124, 0.108124)
+texture = ExtResource("9_7w7s7")
+
+[node name="Amo2" type="Sprite2D" parent="FullScreenContainer/ShootWrapperButton/ShootButton/MarginContainer" groups=["cooldown_icons"]]
+unique_name_in_owner = true
+position = Vector2(23.0424, 34.255)
+scale = Vector2(0.108124, 0.108124)
+texture = ExtResource("9_7w7s7")
+
+[node name="Amo3" type="Sprite2D" parent="FullScreenContainer/ShootWrapperButton/ShootButton/MarginContainer" groups=["cooldown_icons"]]
+unique_name_in_owner = true
+position = Vector2(3.39059, 34.255)
+scale = Vector2(0.108124, 0.108124)
+texture = ExtResource("9_7w7s7")
+
+[node name="SpellBuffed" type="Sprite2D" parent="FullScreenContainer/ShootWrapperButton/ShootButton"]
+position = Vector2(26.8164, 33.5272)
+scale = Vector2(0.100754, 0.10342)
+texture = ExtResource("10_g01gf")
+
+[node name="ShieldWrapperButton" type="TouchScreenButton" parent="FullScreenContainer"]
+unique_name_in_owner = true
+position = Vector2(190, 1114)
+texture_normal = ExtResource("5_5552e")
+passby_press = true
+action = "shield"
+
+[node name="ShieldButton" type="TouchScreenButton" parent="FullScreenContainer/ShieldWrapperButton" groups=["spell_buttons"]]
+unique_name_in_owner = true
+position = Vector2(14.4068, 14.9123)
+scale = Vector2(0.811416, 0.790342)
+texture_normal = ExtResource("11_52kuo")
+passby_press = true
+action = "shield"
+
+[node name="TextureButton" type="TextureButton" parent="FullScreenContainer/ShieldWrapperButton/ShieldButton"]
+modulate = Color(0.156863, 0.156863, 0.156863, 0.666667)
+offset_right = 174.0
+offset_bottom = 178.0
+texture_normal = ExtResource("7_dabrd")
+stretch_mode = 0
+
+[node name="ShieldProgressBar" type="TextureProgressBar" parent="FullScreenContainer/ShieldWrapperButton/ShieldButton/TextureButton" groups=["cooldown_bars"]]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+fill_mode = 5
+
+[node name="MarginContainer" type="MarginContainer" parent="FullScreenContainer/ShieldWrapperButton/ShieldButton"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -56.0
+offset_top = -64.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="ShieldButtonLabel" type="Label" parent="FullScreenContainer/ShieldWrapperButton/ShieldButton/MarginContainer" groups=["cooldown_labels"]]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("8_okcen")
+theme_override_font_sizes/font_size = 56
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="SpellBuffed" type="Sprite2D" parent="FullScreenContainer/ShieldWrapperButton/ShieldButton"]
+position = Vector2(26.8164, 33.5272)
+scale = Vector2(0.100754, 0.10342)
+texture = ExtResource("10_g01gf")
+
+[node name="DashWrapperButton" type="TouchScreenButton" parent="FullScreenContainer"]
+unique_name_in_owner = true
+position = Vector2(361, 1114)
+texture_normal = ExtResource("5_5552e")
+passby_press = true
+action = "dash"
+
+[node name="DashButton" type="TouchScreenButton" parent="FullScreenContainer/DashWrapperButton" groups=["spell_buttons"]]
+unique_name_in_owner = true
+position = Vector2(14.1667, 14.4068)
+scale = Vector2(0.814176, 0.793182)
+texture_normal = ExtResource("12_wsk20")
+passby_press = true
+action = "dash"
+
+[node name="TextureButton" type="TextureButton" parent="FullScreenContainer/DashWrapperButton/DashButton"]
+modulate = Color(0.156863, 0.156863, 0.156863, 0.666667)
+offset_right = 174.0
+offset_bottom = 178.0
+texture_normal = ExtResource("7_dabrd")
+stretch_mode = 0
+
+[node name="DashProgressBar" type="TextureProgressBar" parent="FullScreenContainer/DashWrapperButton/DashButton/TextureButton" groups=["cooldown_bars"]]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+fill_mode = 5
+
+[node name="MarginContainer" type="MarginContainer" parent="FullScreenContainer/DashWrapperButton/DashButton"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -56.0
+offset_top = -64.0
+offset_bottom = -1.52588e-05
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="DashButtonLabel" type="Label" parent="FullScreenContainer/DashWrapperButton/DashButton/MarginContainer" groups=["cooldown_labels"]]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("8_okcen")
+theme_override_font_sizes/font_size = 56
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="SpellBuffed" type="Sprite2D" parent="FullScreenContainer/DashWrapperButton/DashButton"]
+position = Vector2(26.8164, 33.5272)
+scale = Vector2(0.100754, 0.10342)
+texture = ExtResource("10_g01gf")
+
+[node name="MagnetWrapperButton" type="TouchScreenButton" parent="FullScreenContainer"]
+unique_name_in_owner = true
+position = Vector2(532, 1114)
+texture_normal = ExtResource("5_5552e")
+passby_press = true
+action = "magnet"
+
+[node name="MagnetButton" type="TouchScreenButton" parent="FullScreenContainer/MagnetWrapperButton" groups=["spell_buttons"]]
+unique_name_in_owner = true
+position = Vector2(14.1666, 14.1667)
+scale = Vector2(0.814177, 0.794531)
+texture_normal = ExtResource("13_jlviq")
+passby_press = true
+action = "magnet"
+
+[node name="TextureButton" type="TextureButton" parent="FullScreenContainer/MagnetWrapperButton/MagnetButton"]
+modulate = Color(0.156863, 0.156863, 0.156863, 0.666667)
+offset_right = 174.0
+offset_bottom = 178.0
+texture_normal = ExtResource("7_dabrd")
+stretch_mode = 0
+
+[node name="MagnetProgressBar" type="TextureProgressBar" parent="FullScreenContainer/MagnetWrapperButton/MagnetButton/TextureButton" groups=["cooldown_bars"]]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+fill_mode = 5
+
+[node name="MarginContainer" type="MarginContainer" parent="FullScreenContainer/MagnetWrapperButton/MagnetButton"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -56.0001
+offset_top = -64.0
+offset_right = -6.10352e-05
+offset_bottom = -3.05176e-05
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="MagnetButtonLabel" type="Label" parent="FullScreenContainer/MagnetWrapperButton/MagnetButton/MarginContainer" groups=["cooldown_labels"]]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("8_okcen")
+theme_override_font_sizes/font_size = 56
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="SpellBuffed" type="Sprite2D" parent="FullScreenContainer/MagnetWrapperButton/MagnetButton"]
+position = Vector2(26.8164, 33.5272)
+scale = Vector2(0.100754, 0.10342)
+texture = ExtResource("10_g01gf")
+
+[node name="JumpButton" type="TouchScreenButton" parent="FullScreenContainer"]
+unique_name_in_owner = true
+modulate = Color(0, 0, 0, 0)
+position = Vector2(0, 110)
+scale = Vector2(720, 715)
+texture_normal = SubResource("CanvasTexture_cow0k")
+passby_press = true
+action = "jump"
+
+[node name="FadeControl" parent="FullScreenContainer" instance=ExtResource("14_iyodt")]
+visible = false
+layout_mode = 1
+offset_left = 2.0
+offset_right = 2.0
+
+[connection signal="pressed" from="TouchScreenButtonPause" to="." method="_on_touch_screen_button_pause_pressed"]
+[connection signal="pressed" from="TouchScreenButtonSoundPlay" to="." method="_on_touch_screen_button_sound_play_pressed"]
+[connection signal="pressed" from="TouchScreenButtonSoundMute" to="." method="_on_touch_screen_button_sound_mute_pressed"]

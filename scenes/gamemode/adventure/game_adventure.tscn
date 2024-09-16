@@ -1,0 +1,338 @@
+[gd_scene load_steps=30 format=3 uid="uid://bogentbgwwvmf"]
+
+[ext_resource type="Texture2D" uid="uid://md7e88tgwgtd" path="res://common/ui/assets/background_at_scale.png" id="2_wy8sb"]
+[ext_resource type="PackedScene" uid="uid://cs3wlj72poswh" path="res://entities/common/killzone.tscn" id="3_x3cou"]
+[ext_resource type="Script" path="res://common/scripts/floor_and-roof_protect.gd" id="4_4bmuk"]
+[ext_resource type="Texture2D" uid="uid://m2jtpj6anism" path="res://scenes/gamemode/assets/underwater_titles_pixel_art.png" id="5_lcyiu"]
+[ext_resource type="AudioStream" uid="uid://cbo70ncghlqe" path="res://common/sounds/touch_spikes.mp3" id="6_ucq68"]
+[ext_resource type="Script" path="res://scenes/gamemode/adventure/game_manager_adventure.gd" id="7_3fppk"]
+[ext_resource type="PackedScene" uid="uid://b6i4iovj1ysgk" path="res://entities/spells/ui/ui_buttons_canvas_layer.tscn" id="7_a618r"]
+[ext_resource type="FontFile" uid="uid://o3bpaisa7noi" path="res://assets/font/PixelOperator8.ttf" id="7_osnr5"]
+[ext_resource type="PackedScene" uid="uid://egfwmsktjq5e" path="res://entities/player/octopus.tscn" id="8_56oon"]
+[ext_resource type="Script" path="res://entities/pickables/bonus/pickable_manager_adventure.gd" id="8_byqui"]
+[ext_resource type="Script" path="res://entities/mobs/jellyfish/manager/jelly_manager_adventure.gd" id="8_jt0dk"]
+[ext_resource type="Script" path="res://entities/bosses/boss_manager.gd" id="9_itl7y"]
+[ext_resource type="PackedScene" uid="uid://dem3cc87oh5b4" path="res://scenes/ui/game_over/game_over_screen.tscn" id="10_b767w"]
+[ext_resource type="Script" path="res://entities/mobs/shark/manager/shark_manager.gd" id="10_d4ovk"]
+[ext_resource type="PackedScene" uid="uid://b8oby55fbc41d" path="res://entities/mobs/shark/utils/shark_path_follow.tscn" id="11_4n1r1"]
+[ext_resource type="PackedScene" uid="uid://bal1w3088wl23" path="res://scenes/ui/pause/game_pause_screen.tscn" id="11_vj1cj"]
+[ext_resource type="PackedScene" uid="uid://dh8x6eusl1ur" path="res://scenes/ui/high_score/game_high_score_screen.tscn" id="12_niw25"]
+[ext_resource type="Texture2D" uid="uid://ctb2448n7jsxk" path="res://entities/spells/shield/sprites/bubble.png" id="12_wjl75"]
+[ext_resource type="Script" path="res://entities/mobs/snake/manager/snake_manager_adventure.gd" id="13_jiadr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ab330"]
+size = Vector2(198, 14)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ujfnm"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_l3k1r"]
+
+[sub_resource type="TileMapPattern" id="TileMapPattern_jcbu8"]
+tile_data = PackedInt32Array(0, 131072, 3, 65536, 131072, 2, 131072, 131072, 3, 196608, 131072, 2, 262144, 131072, 3, 327680, 131072, 2, 393216, 131072, 3, 458752, 131072, 2, 524288, 131072, 3, 589824, 131072, 2, 655360, 131072, 3, 720896, 131072, 2, 786432, 131072, 3, 851968, 131072, 2, 917504, 131072, 3, 983040, 131072, 2)
+
+[sub_resource type="TileMapPattern" id="TileMapPattern_io7g4"]
+tile_data = PackedInt32Array(0, 0, 3, 65536, 0, 2, 131072, 0, 3, 196608, 0, 2, 262144, 0, 3, 327680, 0, 2, 393216, 0, 3, 458752, 0, 2, 524288, 0, 3, 589824, 0, 2, 655360, 0, 3, 720896, 0, 2, 786432, 131072, 268435459, 851968, 131072, 268435458, 917504, 131072, 268435459, 983040, 131072, 268435458)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_31cx2"]
+texture = ExtResource("5_lcyiu")
+texture_region_size = Vector2i(32, 32)
+1:0/0 = 0
+1:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+1:0/0/physics_layer_0/angular_velocity = 0.0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 10.715, -11.1118, 12.6992, -2.3811, 12.6992, 2, 11.5, 5.5, 12.75, 8.53228, 13.6913, 12.6992, 13.6913, 16, 13.6913, 16, -9.92126, 16, -16, -16, -16)
+2:0/0 = 0
+2:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+2:0/0/physics_layer_0/angular_velocity = 0.0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 13.6913, -11.1118, 12.6992, -2.3811, 12.8976, 3.1748, 11.9055, 10.715, 10.1197, 16, 10.715, 16, -9.92126, 16, -16, -16, -16)
+3:0/0 = 0
+3:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+3:0/0/physics_layer_0/angular_velocity = 0.0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 10.715, -9.72284, 10.5165, -4.25, 10.25, 1, 8.75, 7.34173, 10.5165, 16, 10.715, 16, -9.92126, 16, -16, -16, -16)
+0:1/0 = 0
+0:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:1/0/physics_layer_0/angular_velocity = 0.0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -10.715, -8.33386, -10.9134, -7.14331, -9.52441, -0.793701, -9.52441, 0.198425, -8.13543, 3.57165, -8.33386, 6.74645, -8.92913, 8.33385, -10.5165, 10.715, -10.5165, 16, -10.3181, 16, 9.92126, 16, 16, -16, 16)
+1:1/0 = 0
+1:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+1:1/0/physics_layer_0/angular_velocity = 0.0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -10.715, -11.1118, -12.6992, -2.3811, -12.6992, 2, -12.5, 5.5, -11.75, 8.53228, -13.6913, 12.6992, -13.6913, 16, -13.6913, 16, 9.92126, 16, 16, -16, 16)
+2:1/0 = 0
+2:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+2:1/0/physics_layer_0/angular_velocity = 0.0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -13.6913, -11.1118, -12.6992, -2.3811, -12.8976, 3.1748, -11.9055, 10.715, -10.1197, 16, -10.715, 16, 9.92126, 16, 16, -16, 16)
+3:1/0 = 0
+3:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+3:1/0/physics_layer_0/angular_velocity = 0.0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -10.715, -9.72284, -10.5165, -3.75, -9, 1.25, -8.5, 7.34173, -10.5165, 16, -10.715, 16, 9.92126, 16, 16, -16, 16)
+0:2/0 = 0
+0:2/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:2/0/physics_layer_0/angular_velocity = 0.0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-10.5, -16, 6.54803, -16, 16, -16, 16, 16, -14, 16)
+2:2/0 = 0
+2:2/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+2:2/0/physics_layer_0/angular_velocity = 0.0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 10.75, -16, 13.5, 16, -16, 16)
+1:3/0 = 0
+1:3/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+1:3/0/physics_layer_0/angular_velocity = 0.0
+1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 16, -2.75, -1, 2, -1.25, 16, 16)
+2:3/0 = 0
+2:3/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+2:3/0/physics_layer_0/angular_velocity = 0.0
+2:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 13.75, -16, 11, 16, -16, 16)
+0:3/0 = 0
+0:3/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:3/0/physics_layer_0/angular_velocity = 0.0
+0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-14, -16, 16, -16, 16, 16, -10.75, 16)
+0:0/0 = 0
+0:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:0/0/physics_layer_0/angular_velocity = 0.0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 10.715, -8.33386, 10.9134, -7.14331, 9.52441, -0.793701, 9.52441, 0.198425, 8.13543, 3.57165, 8.33386, 6.74645, 8.92913, 8.33385, 10.5165, 10.715, 10.5165, 16, 10.3181, 16, -9.92126, 16, -16, -16, -16)
+1:2/0 = 0
+1:2/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+1:2/0/physics_layer_0/angular_velocity = 0.0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 2.65165, -0.486137, -3.62392, -0.662914)
+
+[sub_resource type="TileSet" id="TileSet_sdwgu"]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_31cx2")
+pattern_0 = SubResource("TileMapPattern_jcbu8")
+pattern_1 = SubResource("TileMapPattern_io7g4")
+
+[sub_resource type="Curve2D" id="Curve2D_xmf3k"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 108.5, -315, 0, 0, 0, 0, -43.529, -314.391)
+}
+point_count = 2
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_8ri0n"]
+particle_flag_rotate_y = true
+spread = 61.875
+initial_velocity_min = 104.16
+initial_velocity_max = 104.16
+gravity = Vector3(0, -40, 0)
+linear_accel_min = -68.76
+linear_accel_max = -33.34
+radial_accel_min = -29.17
+radial_accel_max = -29.17
+scale_min = 0.08
+scale_max = 0.08
+
+[sub_resource type="Curve2D" id="Curve2D_o0y7c"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 5.5, -157.5, 0, 0, 0, 0, 166, -157.5)
+}
+point_count = 2
+
+[node name="AdventureGame" type="Node2D"]
+
+[node name="Map" type="Node" parent="."]
+
+[node name="KillzoneRoof" parent="Map" groups=["map_protection", "moving"] instance=ExtResource("3_x3cou")]
+position = Vector2(128, -376)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Map/KillzoneRoof"]
+polygon = PackedVector2Array(-89, 0, -81, 12, -73, 3, -64, -7, -55, 3, -49, 12, -41, 2, -32, -7, -23, 3, -17, 12, -10, 4, 0, -7, 9, 3, 15, 12, 23, 3, 32, -7, 41, 3, 47, 12, 55, 3, 64, -7, 73, 3, 79, 12, 87, 3, 98, -9, -98, -9)
+
+[node name="RoofProtect" type="Area2D" parent="Map/KillzoneRoof"]
+position = Vector2(-128, 9)
+collision_mask = 2
+script = ExtResource("4_4bmuk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/KillzoneRoof/RoofProtect"]
+position = Vector2(128, -8)
+shape = SubResource("RectangleShape2D_ab330")
+
+[node name="KillzoneOverRoof" parent="Map" groups=["map_protection"] instance=ExtResource("3_x3cou")]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/KillzoneOverRoof"]
+position = Vector2(128, -433)
+rotation = 3.14159
+shape = SubResource("WorldBoundaryShape2D_ujfnm")
+disabled = true
+debug_color = Color(0.933768, 0.203843, 0.40541, 0.42)
+
+[node name="KillzoneUnderFloor" parent="Map" groups=["map_protection"] instance=ExtResource("3_x3cou")]
+visible = false
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Map/KillzoneUnderFloor"]
+position = Vector2(128, 91)
+shape = SubResource("WorldBoundaryShape2D_l3k1r")
+disabled = true
+one_way_collision_margin = 0.0
+debug_color = Color(0.95932, 0.105688, 0.437158, 0.42)
+
+[node name="TileMap" type="TileMap" parent="Map" groups=["moving"]]
+unique_name_in_owner = true
+position = Vector2(128, -193)
+tile_set = SubResource("TileSet_sdwgu")
+rendering_quadrant_size = 32
+format = 2
+layer_0/tile_data = PackedInt32Array(327683, 0, 2, 262147, 0, 3, 196611, 0, 2, 131075, 0, 3, 65539, 0, 2, 3, 0, 3, -65533, 0, 2, -131069, 0, 3, -196605, 0, 2, -262141, 0, 3, -327677, 0, 2, -393213, 0, 3, 393219, 131072, 268435459, 458755, 131072, 268435458, 524291, 131072, 268435459, -327683, 65536, 2, -327682, 65536, 2, -327681, 65536, 2, -393216, 65536, 2, -393215, 65536, 2, -393214, 65536, 2, 589827, 131072, 268435458, -327684, 131072, 3, -262148, 131072, 2, -196612, 131072, 3, -131076, 131072, 2, -65540, 131072, 3, -4, 131072, 2, 65532, 131072, 3, 131068, 131072, 2, 196604, 131072, 3, 262140, 131072, 2, 327676, 131072, 3, 393212, 131072, 2, 458748, 131072, 3, 524284, 131072, 2, 589820, 131072, 3, 655356, 131072, 2)
+
+[node name="SoundEffect" type="AudioStreamPlayer" parent="Map"]
+stream = ExtResource("6_ucq68")
+
+[node name="Backgrounds" type="Node" parent="."]
+
+[node name="SeaBackgroundExtension" type="ColorRect" parent="Backgrounds"]
+z_index = -3
+anchors_preset = -1
+anchor_top = -0.0369231
+offset_top = -385.0
+offset_right = 256.0
+offset_bottom = 126.0
+color = Color(0, 0.658824, 0.92549, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="BackgroundTop" type="Sprite2D" parent="Backgrounds" groups=["moving"]]
+position = Vector2(128, -481)
+texture = ExtResource("2_wy8sb")
+flip_v = true
+
+[node name="GameManager" type="Node" parent="." groups=["game_manager"]]
+unique_name_in_owner = true
+script = ExtResource("7_3fppk")
+
+[node name="JellyManager" type="Node2D" parent="GameManager"]
+position = Vector2(128, -193)
+script = ExtResource("8_jt0dk")
+
+[node name="PickableManager" type="Node2D" parent="GameManager"]
+position = Vector2(128, -193)
+script = ExtResource("8_byqui")
+
+[node name="PickableSpawnTimer" type="Timer" parent="GameManager/PickableManager"]
+wait_time = 10.0
+one_shot = true
+
+[node name="PickableDecayTimer" type="Timer" parent="GameManager/PickableManager"]
+wait_time = 5.0
+one_shot = true
+
+[node name="Pickables" type="Node2D" parent="GameManager/PickableManager"]
+unique_name_in_owner = true
+
+[node name="BossManager" type="Node2D" parent="GameManager"]
+position = Vector2(128, -193)
+script = ExtResource("9_itl7y")
+
+[node name="SharkManager" type="Node2D" parent="GameManager"]
+unique_name_in_owner = true
+position = Vector2(-39, -334)
+script = ExtResource("10_d4ovk")
+
+[node name="SharkSpawnTimer" type="Timer" parent="GameManager/SharkManager"]
+wait_time = 10.0
+
+[node name="SharkIndicatorTimer" type="Timer" parent="GameManager/SharkManager"]
+wait_time = 1.5
+
+[node name="Path2DToLeft" type="Path2D" parent="GameManager/SharkManager"]
+position = Vector2(102, 620)
+scale = Vector2(2.12303, 2)
+curve = SubResource("Curve2D_xmf3k")
+
+[node name="SharkPathFollow" parent="GameManager/SharkManager/Path2DToLeft" instance=ExtResource("11_4n1r1")]
+position = Vector2(108.5, -315)
+rotation = 3.13759
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="GameManager/SharkManager/Path2DToLeft"]
+self_modulate = Color(1, 1, 1, 0.784314)
+position = Vector2(81.0163, -308.5)
+rotation = -2.27475
+scale = Vector2(0.2, 0.2)
+emitting = false
+amount = 10
+amount_ratio = 0.3339
+process_material = SubResource("ParticleProcessMaterial_8ri0n")
+texture = ExtResource("12_wjl75")
+
+[node name="Path2DToRight" type="Path2D" parent="GameManager/SharkManager"]
+position = Vector2(-10, 605)
+scale = Vector2(2, 2)
+curve = SubResource("Curve2D_o0y7c")
+
+[node name="SharkPathFollow" parent="GameManager/SharkManager/Path2DToRight" instance=ExtResource("11_4n1r1")]
+position = Vector2(5.5, -157.5)
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="GameManager/SharkManager/Path2DToRight"]
+self_modulate = Color(1, 1, 1, 0.784314)
+position = Vector2(36.5, -157.5)
+rotation = -0.972774
+scale = Vector2(0.2, 0.2)
+emitting = false
+amount = 10
+amount_ratio = 0.3339
+process_material = SubResource("ParticleProcessMaterial_8ri0n")
+texture = ExtResource("12_wjl75")
+
+[node name="SnakeManager" type="Node2D" parent="GameManager"]
+position = Vector2(128, 91)
+script = ExtResource("13_jiadr")
+
+[node name="SnakeSpawnTimer" type="Timer" parent="GameManager/SnakeManager"]
+
+[node name="Snakes" type="Node2D" parent="GameManager/SnakeManager"]
+unique_name_in_owner = true
+
+[node name="UiElements" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="UiButtonsCanvasLayer" parent="UiElements" instance=ExtResource("7_a618r")]
+
+[node name="ScoreLabel" type="Label" parent="." groups=["score_label"]]
+unique_name_in_owner = true
+z_index = -2
+offset_left = -26.0
+offset_top = -143.0
+offset_right = 282.0
+offset_bottom = -45.0
+pivot_offset = Vector2(154, 44)
+theme_override_colors/font_color = Color(0.156863, 0.882353, 1, 0.537255)
+theme_override_fonts/font = ExtResource("7_osnr5")
+theme_override_font_sizes/font_size = 56
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(128, -168)
+zoom = Vector2(3, 3)
+
+[node name="GameOverScreen" parent="." groups=["ui_screens"] instance=ExtResource("10_b767w")]
+unique_name_in_owner = true
+
+[node name="GamePauseScreen" parent="." groups=["ui_screens"] instance=ExtResource("11_vj1cj")]
+unique_name_in_owner = true
+
+[node name="GameHighScoreScreen" parent="." groups=["ui_screens"] instance=ExtResource("12_niw25")]
+unique_name_in_owner = true
+
+[node name="Octopus" parent="." instance=ExtResource("8_56oon")]
+unique_name_in_owner = true
+z_index = -1
+position = Vector2(128, -193)
+scale = Vector2(0.7, 0.7)
+
+[connection signal="body_entered" from="Map/KillzoneRoof/RoofProtect" to="Map/KillzoneRoof/RoofProtect" method="_on_body_entered"]
+[connection signal="body_exited" from="Map/KillzoneRoof/RoofProtect" to="Map/KillzoneRoof/RoofProtect" method="_on_body_exited"]
+[connection signal="timeout" from="GameManager/PickableManager/PickableSpawnTimer" to="GameManager/PickableManager" method="_on_pickable_spawn_timer_timeout"]
+[connection signal="timeout" from="GameManager/PickableManager/PickableDecayTimer" to="GameManager/PickableManager" method="_on_pickable_decay_timer_timeout"]
+[connection signal="boss_dead" from="GameManager/BossManager" to="GameManager" method="_on_boss_manager_boss_dead"]
+[connection signal="timeout" from="GameManager/SharkManager/SharkSpawnTimer" to="GameManager/SharkManager" method="_on_timer_timeout"]
+[connection signal="timeout" from="GameManager/SharkManager/SharkIndicatorTimer" to="GameManager/SharkManager" method="_on_shark_indicator_timer_timeout"]
+[connection signal="timeout" from="GameManager/SnakeManager/SnakeSpawnTimer" to="GameManager/SnakeManager" method="_on_timer_timeout"]
+[connection signal="octopus_died" from="Octopus" to="GameManager" method="_on_octopus_octopus_died"]
+[connection signal="octopus_started" from="Octopus" to="GameManager" method="_on_octopus_started"]
+[connection signal="octopus_started" from="Octopus" to="GameManager/SharkManager" method="_on_octopus_octopus_started"]
+[connection signal="octopus_started" from="Octopus" to="GameManager/SnakeManager" method="_on_octopus_octopus_started"]

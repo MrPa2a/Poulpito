@@ -1,0 +1,192 @@
+[gd_scene load_steps=28 format=3 uid="uid://coc8noshsk5pb"]
+
+[ext_resource type="Script" path="res://entities/common/enemy_death.gd" id="1_ug0r4"]
+[ext_resource type="Texture2D" uid="uid://2wnkpb3rvtid" path="res://entities/mobs/jellyfish/sprites/Attack.png" id="2_75rvh"]
+[ext_resource type="PackedScene" uid="uid://cs3wlj72poswh" path="res://entities/common/killzone.tscn" id="2_orpvj"]
+[ext_resource type="Texture2D" uid="uid://bvo1rxg0444rf" path="res://entities/mobs/jellyfish/sprites/Death.png" id="3_nflbf"]
+[ext_resource type="Texture2D" uid="uid://c48dng7q0ge12" path="res://entities/mobs/jellyfish/sprites/Hurt.png" id="4_w7ius"]
+[ext_resource type="Texture2D" uid="uid://dob5giudjcrlj" path="res://entities/mobs/jellyfish/sprites/Idle.png" id="5_bcxbk"]
+[ext_resource type="AudioStream" uid="uid://bd6kihmkw8m4d" path="res://entities/mobs/jellyfish/sounds/jelly_zap.mp3" id="5_nx4k1"]
+[ext_resource type="AudioStream" uid="uid://gjljxvmsrg5c" path="res://common/sounds/hitmarker.mp3" id="8_4vanv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2x378"]
+atlas = ExtResource("2_75rvh")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w8g6u"]
+atlas = ExtResource("2_75rvh")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8bigr"]
+atlas = ExtResource("2_75rvh")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ejuwt"]
+atlas = ExtResource("2_75rvh")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_636nq"]
+atlas = ExtResource("3_nflbf")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_anb6g"]
+atlas = ExtResource("3_nflbf")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_khfd3"]
+atlas = ExtResource("3_nflbf")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f7nmc"]
+atlas = ExtResource("3_nflbf")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kcmj8"]
+atlas = ExtResource("3_nflbf")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xhrfo"]
+atlas = ExtResource("3_nflbf")
+region = Rect2(240, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fouhk"]
+atlas = ExtResource("4_w7ius")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i1v1h"]
+atlas = ExtResource("4_w7ius")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3duer"]
+atlas = ExtResource("5_bcxbk")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_me2rq"]
+atlas = ExtResource("5_bcxbk")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_plghj"]
+atlas = ExtResource("5_bcxbk")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jgb54"]
+atlas = ExtResource("5_bcxbk")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_84cue"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2x378")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w8g6u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8bigr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ejuwt")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_636nq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_anb6g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_khfd3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f7nmc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kcmj8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xhrfo")
+}],
+"loop": false,
+"name": &"death",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fouhk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i1v1h")
+}],
+"loop": false,
+"name": &"hit",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3duer")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_me2rq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_plghj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jgb54")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 6.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_uhjs0"]
+radius = 6.0
+height = 22.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gg2j8"]
+radius = 6.0
+height = 26.0
+
+[node name="Jelly" type="Node2D" groups=["mobs"]]
+script = ExtResource("1_ug0r4")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_84cue")
+animation = &"attack"
+autoplay = "idle"
+
+[node name="Killzone" parent="." instance=ExtResource("2_orpvj")]
+position = Vector2(1, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone"]
+position = Vector2(0, -1)
+shape = SubResource("CapsuleShape2D_uhjs0")
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(1, 2)
+shape = SubResource("CapsuleShape2D_gg2j8")
+
+[node name="SoundEffect" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_nx4k1")
+bus = &"Effects"
+
+[node name="Hitmarker" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_4vanv")
+volume_db = -15.0
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(0.5, 2)
+scale = Vector2(0.75, 1.2)
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="screen_entered" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

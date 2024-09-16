@@ -1,0 +1,306 @@
+[gd_scene load_steps=5 format=3 uid="uid://ca7j8rbqyecgg"]
+
+[ext_resource type="Script" path="res://scenes/ui/credits/game_credits_screen.gd" id="1_d0qj0"]
+[ext_resource type="Texture2D" uid="uid://md7e88tgwgtd" path="res://common/ui/assets/background_at_scale.png" id="2_rvhtc"]
+[ext_resource type="FontFile" uid="uid://o3bpaisa7noi" path="res://assets/font/PixelOperator8.ttf" id="3_sig61"]
+[ext_resource type="StyleBox" uid="uid://doc5jeye7x3pg" path="res://common/style/separator.tres" id="4_5k4me"]
+
+[node name="GameCreditsScreen" type="CanvasLayer"]
+script = ExtResource("1_d0qj0")
+
+[node name="Panel" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("2_rvhtc")
+expand_mode = 5
+stretch_mode = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 70
+
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_sig61")
+theme_override_font_sizes/font_size = 64
+text = "Credits"
+horizontal_alignment = 1
+
+[node name="ScrollControl" type="ScrollContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxMainContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollControl"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 50
+
+[node name="GameDev" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer"]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="Title" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/GameDev"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/GameDev/Title"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_sig61")
+theme_override_font_sizes/font_size = 40
+text = "GAME DEVELOPMENT"
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/GameDev/Title"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/GameDev/Title"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/separator = ExtResource("4_5k4me")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/GameDev"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/GameDev/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="EmailLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/GameDev/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/line_separation = 5
+theme_override_fonts/normal_font = ExtResource("3_sig61")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "Developed by : MrPa2a - [url=poulpitogame@gmail.com]poulpitogame@gmail.com[/url]"
+fit_content = true
+
+[node name="ArtSprites" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer"]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="Title" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/ArtSprites"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/ArtSprites/Title"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_sig61")
+theme_override_font_sizes/font_size = 40
+text = "ARTWORK / SPRITES"
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/ArtSprites/Title"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/ArtSprites/Title"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/separator = ExtResource("4_5k4me")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/ArtSprites"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/ArtSprites/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="SeaCreaturesLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/ArtSprites/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/line_separation = 5
+theme_override_fonts/normal_font = ExtResource("3_sig61")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "Sea creature sprites : [url=https://craftpix.net/freebies/octopus-jellyfish-shark-and-turtle-free-sprite-pixel-art/]CraftPix.net[/url]"
+fit_content = true
+
+[node name="UnderwaterTilesLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/ArtSprites/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/line_separation = 5
+theme_override_fonts/normal_font = ExtResource("3_sig61")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "Underwater tiles : Robert Brooks - [url=https://www.gamedeveloperstudio.com/graphics/viewgraphic.php?item=1h457w452s8q7q9y5a]Game Developer Studio.com[/url]"
+fit_content = true
+
+[node name="MusicSounds" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer"]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="Title" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/MusicSounds"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/MusicSounds/Title"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_sig61")
+theme_override_font_sizes/font_size = 40
+text = "MUSIC / SOUNDS"
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/MusicSounds/Title"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/MusicSounds/Title"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/separator = ExtResource("4_5k4me")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/MusicSounds"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/MusicSounds/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="MusicSoundsLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/MusicSounds/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/line_separation = 5
+theme_override_fonts/normal_font = ExtResource("3_sig61")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "All musics and sound effects are coming from : [url=https://pixabay.com/music/]Pixabay.com[/url]"
+fit_content = true
+
+[node name="FrameworkTools" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer"]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="Title" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/FrameworkTools"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/FrameworkTools/Title"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_sig61")
+theme_override_font_sizes/font_size = 40
+text = "FRAMEWORK / TOOLS"
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/FrameworkTools/Title"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/FrameworkTools/Title"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/separator = ExtResource("4_5k4me")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/FrameworkTools"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/FrameworkTools/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="Label" type="RichTextLabel" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/FrameworkTools/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/line_separation = 5
+theme_override_fonts/normal_font = ExtResource("3_sig61")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "Game Engine: Godot Engine"
+fit_content = true
+
+[node name="Label2" type="RichTextLabel" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/FrameworkTools/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/line_separation = 5
+theme_override_fonts/normal_font = ExtResource("3_sig61")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "Tools: Paint.net, Audacity"
+fit_content = true
+
+[node name="Policies" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer"]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="Title" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/Policies"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/Policies/Title"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_sig61")
+theme_override_font_sizes/font_size = 40
+text = "POLICIES"
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/Policies/Title"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/Policies/Title"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/separator = ExtResource("4_5k4me")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/Policies"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/Policies/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="PrivacyLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/Policies/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/line_separation = 5
+theme_override_fonts/normal_font = ExtResource("3_sig61")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "Privacy Policy : [url=https://www.iubenda.com/privacy-policy/10902225]Poulpito policy for privacy[/url]"
+fit_content = true
+
+[node name="CookieLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/Policies/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/line_separation = 5
+theme_override_fonts/normal_font = ExtResource("3_sig61")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "Cookies Policy : [url=https://www.iubenda.com/privacy-policy/10902225/cookie-policy]Poulpito policy for cookies[/url]"
+fit_content = true
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/margin_bottom = 50
+
+[node name="CloseButton" type="Button" parent="MarginContainer/VBoxContainer/MarginContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_sig61")
+theme_override_font_sizes/font_size = 40
+text = "CLOSE"
+
+[connection signal="meta_clicked" from="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/GameDev/MarginContainer/VBoxContainer/EmailLabel" to="." method="_on_email_label_meta_clicked"]
+[connection signal="meta_clicked" from="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/ArtSprites/MarginContainer/VBoxContainer/SeaCreaturesLabel" to="." method="_on_sea_creatures_label_meta_clicked"]
+[connection signal="meta_clicked" from="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/ArtSprites/MarginContainer/VBoxContainer/UnderwaterTilesLabel" to="." method="_on_underwater_tiles_label_meta_clicked"]
+[connection signal="meta_clicked" from="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/MusicSounds/MarginContainer/VBoxContainer/MusicSoundsLabel" to="." method="_on_music_sounds_label_meta_clicked"]
+[connection signal="meta_clicked" from="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/Policies/MarginContainer/VBoxContainer/PrivacyLabel" to="." method="_on_privacy_label_meta_clicked"]
+[connection signal="meta_clicked" from="MarginContainer/VBoxContainer/ScrollControl/VBoxMainContainer/Policies/MarginContainer/VBoxContainer/CookieLabel" to="." method="_on_cookie_label_meta_clicked"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/MarginContainer/CloseButton" to="." method="_on_close_button_pressed"]
