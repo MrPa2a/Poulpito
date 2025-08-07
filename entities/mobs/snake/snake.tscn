@@ -1,4 +1,4 @@
-[gd_scene load_steps=32 format=3 uid="uid://bqbqpx7mi0yk5"]
+[gd_scene load_steps=39 format=3 uid="uid://bqbqpx7mi0yk5"]
 
 [ext_resource type="Texture2D" uid="uid://bbrlsphldy4ic" path="res://entities/mobs/snake/sprites/Walk.png" id="1_3g65v"]
 [ext_resource type="Script" path="res://entities/common/enemy_death.gd" id="1_8wb6y"]
@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://1mnjg65164xx" path="res://entities/mobs/snake/sprites/Death.png" id="2_2lb3a"]
 [ext_resource type="AudioStream" uid="uid://gjljxvmsrg5c" path="res://common/sounds/hitmarker.mp3" id="2_b00d0"]
 [ext_resource type="Texture2D" uid="uid://crrsvk2vmbiwu" path="res://entities/mobs/snake/sprites/Hurt.png" id="3_q85p1"]
+[ext_resource type="Texture2D" uid="uid://d07pc8iu8coiw" path="res://entities/mobs/snake/sprites/Death2.png" id="3_wux33"]
 [ext_resource type="PackedScene" uid="uid://cs3wlj72poswh" path="res://entities/common/killzone.tscn" id="6_u0jew"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_45xos"]
@@ -32,6 +33,30 @@ region = Rect2(192, 0, 48, 48)
 [sub_resource type="AtlasTexture" id="AtlasTexture_0brc1"]
 atlas = ExtResource("1_lo7gf")
 region = Rect2(240, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i1bv5"]
+atlas = ExtResource("3_wux33")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_35nom"]
+atlas = ExtResource("3_wux33")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_20q87"]
+atlas = ExtResource("3_wux33")
+region = Rect2(0, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m6q88"]
+atlas = ExtResource("3_wux33")
+region = Rect2(48, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wbodk"]
+atlas = ExtResource("3_wux33")
+region = Rect2(0, 96, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fdryp"]
+atlas = ExtResource("3_wux33")
+region = Rect2(48, 96, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mvsnm"]
 atlas = ExtResource("2_2lb3a")
@@ -116,6 +141,29 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_i1bv5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_35nom")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_20q87")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m6q88")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wbodk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fdryp")
+}],
+"loop": false,
+"name": &"death",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_mvsnm")
 }, {
 "duration": 1.0,
@@ -134,7 +182,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_swfm2")
 }],
 "loop": false,
-"name": &"death",
+"name": &"death2",
 "speed": 10.0
 }, {
 "frames": [{
@@ -186,8 +234,10 @@ script = ExtResource("1_8wb6y")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 rotation = -1.5708
 sprite_frames = SubResource("SpriteFrames_riuay")
-animation = &"attack"
+animation = &"death"
 autoplay = "idle"
+frame = 5
+frame_progress = 1.0
 
 [node name="Killzone" parent="." instance=ExtResource("6_u0jew")]
 
