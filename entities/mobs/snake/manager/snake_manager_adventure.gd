@@ -26,7 +26,10 @@ func _ready():
 func _process(delta):
 	if (play):
 		for snake in snakes.get_children():
-			snake.global_position.y -= delta * game_manager.moving_speed * 2.5
+			if not snake.dead:
+				snake.global_position.y -= delta * game_manager.moving_speed * 2.5
+			else:
+				snake.global_position.y += delta * game_manager.moving_speed * 1.2
 
 
 func generate_snake():
